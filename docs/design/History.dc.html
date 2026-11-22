@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>History calendar</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.t-light{--bg:#FAF7F0;--sf:#F1EDE1;--ln:#E2DCCB;--ink:#1A1F19;--i2:#4F564D;--i3:#686E64;--pr:#1F4D3A;--onpr:#FAF7F0;--sg:#A9BBA3;--sgs:#E3EADB;--sgt:#41614A}
+.t-dark{--bg:#111512;--sf:#1A201B;--ln:#2C342D;--ink:#EDEAE1;--i2:#B0B7AB;--i3:#939A8E;--pr:#86BC97;--onpr:#0E1A12;--sg:#51695A;--sgs:#212A22;--sgt:#A3BEA4}
+.app{box-sizing:border-box;width:390px;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font:400 14px/1.45 Inter,system-ui,sans-serif;overflow:hidden}
+.app *{box-sizing:border-box}
+:where(.app) a{color:inherit;text-decoration:none}
+.scr{flex:1;display:flex;flex-direction:column;gap:24px;padding:28px 20px 24px}
+.row{display:flex;align-items:center;gap:12px}
+.btw{justify-content:space-between}
+.fl{flex:1;min-width:0}
+.eye{font:600 11px/1.2 Inter;letter-spacing:.12em;text-transform:uppercase;color:var(--i3)}
+.h1{font:800 32px/1.05 Manrope,sans-serif;letter-spacing:-.035em;margin:0}
+.sm{font-size:12px;color:var(--i3)}
+.ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.ib{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;border:1px solid var(--ln)}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));row-gap:4px}
+.cal .w{text-align:center;font:600 11px Inter;letter-spacing:.08em;color:var(--i3);padding-bottom:6px}
+.d{height:52px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:5px;padding-top:6px;border-radius:12px;font:600 14px Manrope;font-variant-numeric:tabular-nums}
+.d.mute{color:var(--i3);font-weight:500}
+.d.today{background:var(--pr);color:var(--onpr)}
+.d.sel{outline:1.5px solid var(--pr);outline-offset:-1.5px}
+.dts{display:flex;gap:2px;height:6px}
+.dts i{width:5px;height:5px;border-radius:50%;background:var(--pr)}
+.dts i.s{background:var(--sg)}
+.d.today .dts i{background:var(--onpr)}
+.lg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:11px;color:var(--i3)}
+.lg span{display:inline-flex;align-items:center;gap:5px}
+.lg i{width:6px;height:6px;border-radius:50%;background:var(--pr)}
+.lg i.s{background:var(--sg)}
+.sum{border-top:1px solid var(--ln);padding-top:16px;display:flex;flex-direction:column;gap:6px}
+</style>
+</helmet>
+<div class="app {{themeClass}}" style="height: 1250px">
+<div class="scr">
+
+<div style="display:flex;flex-direction:column;gap:8px"><span class="eye">History</span><div class="row btw"><h1 class="h1">November</h1><div class="row" style="gap:8px"><span class="ib" aria-label="Previous month"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg></span><span class="ib" aria-label="Next month"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg></span></div></div></div>
+
+<div class="cal">
+<span class="w">M</span><span class="w">T</span><span class="w">W</span><span class="w">T</span><span class="w">F</span><span class="w">S</span><span class="w">S</span>
+<span class="d"><span>1</span><span class="dts"><i></i><i></i><i class="s"></i></span></span>
+<span class="d"><span>2</span><span class="dts"><i></i><i></i></span></span>
+<span class="d"><span>3</span><span class="dts"><i></i><i></i><i class="s"></i><i class="s"></i></span></span>
+<span class="d"><span>4</span><span class="dts"><i></i><i></i></span></span>
+<span class="d"><span>5</span><span class="dts"><i></i><i class="s"></i></span></span>
+<span class="d"><span>6</span><span class="dts"><i></i></span></span>
+<span class="d"><span>7</span><span class="dts"><i></i><i></i><i class="s"></i></span></span>
+<span class="d"><span>8</span><span class="dts"><i></i><i></i><i></i></span></span>
+<span class="d"><span>9</span><span class="dts"><i></i><i class="s"></i></span></span>
+<span class="d"><span>10</span><span class="dts"><i></i><i></i><i class="s"></i></span></span>
+<span class="d"><span>11</span><span class="dts"><i></i><i></i></span></span>
+<span class="d"><span>12</span><span class="dts"><i></i><i></i><i class="s"></i><i class="s"></i></span></span>
+<span class="d"><span>13</span><span class="dts"><i></i></span></span>
+<span class="d"><span>14</span><span class="dts"><i></i><i></i><i class="s"></i></span></span>
+<span class="d"><span>15</span><span class="dts"><i></i><i></i></span></span>
+<span class="d"><span>16</span><span class="dts"><i></i><i></i><i class="s"></i><i class="s"></i></span></span>
+<span class="d"><span>17</span><span class="dts"><i></i><i class="s"></i></span></span>
+<span class="d"><span>18</span><span class="dts"><i></i><i></i><i class="s"></i></span></span>
+<span class="d"><span>19</span><span class="dts"><i></i><i></i></span></span>
+<span class="d"><span>20</span><span class="dts"><i></i><i></i><i class="s"></i><i class="s"></i></span></span>
+<span class="d"><span>21</span><span class="dts"><i></i><i></i><i class="s"></i></span></span>
+<a href="DayJournal.dc.html" class="d today sel"><span>22</span><span class="dts"><i></i><i></i><i></i><i></i></span></a>
+<span class="d mute"><span>23</span></span>
+<span class="d mute"><span>24</span></span>
+<span class="d mute"><span>25</span></span>
+<span class="d mute"><span>26</span></span>
+<span class="d mute"><span>27</span></span>
+<span class="d mute"><span>28</span></span>
+<span class="d mute"><span>29</span></span>
+<span class="d mute"><span>30</span></span>
+</div>
+
+<div class="lg"><span><i></i>Weight, food, water, sleep</span><span><i class="s"></i>Workout, mood, other</span></div>
+
+<div class="sum">
+<div class="row btw"><span class="eye">Today, Sunday 22</span><a href="DayJournal.dc.html" class="sm" style="color:var(--pr);font-weight:600">Open journal</a></div>
+<div class="row btw" style="border-top:1px solid var(--ln);padding:12px 0"><span>Weight</span><b style="font:700 15px Manrope">95.2 kg</b></div>
+<div class="row btw" style="border-top:1px solid var(--ln);padding:12px 0"><span>Food</span><b style="font:700 15px Manrope">1,450 kcal</b></div>
+<div class="row btw" style="border-top:1px solid var(--ln);padding:12px 0"><span>Water</span><b style="font:700 15px Manrope">1.8 L</b></div>
+<div class="row btw" style="border-top:1px solid var(--ln);padding:12px 0"><span>Sleep</span><b style="font:700 15px Manrope">7h 20m</b></div>
+</div>
+
+<div class="sm" style="margin-top:auto;line-height:1.5">One calendar for all six trackers. Tap a day to see its whole journal.</div>
+
+</div>
+<dc-import name="Nav" active="history" theme="{{theme}}" hint-size="390px,76px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light"}}'>
+class Component extends DCLogic {
+renderVals() { const theme = this.props.theme ?? 'light'; return { theme, themeClass: 't-' + theme }; }
+}
+</script>
+</body>
+</html>

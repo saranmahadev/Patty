@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Design system</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.s{box-sizing:border-box;width:1240px;height:1000px;padding:56px;background:#FAF7F0;color:#1A1F19;font:400 14px/1.45 Inter,system-ui,sans-serif;display:flex;flex-direction:column;gap:36px;overflow:hidden}
+.s *{box-sizing:border-box}
+.eye{font:600 11px/1.2 Inter;letter-spacing:.12em;text-transform:uppercase;color:#686E64}
+.sw{height:52px;border-radius:8px;border:1px solid #E2DCCB}
+.swl{font-size:11px;line-height:1.3;color:#4F564D;margin-top:6px}
+.ic{width:22px;height:22px;fill:none;stroke:#1F4D3A;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.ico{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:11px;color:#4F564D;width:72px}
+.kv{display:flex;justify-content:space-between;gap:16px;padding:8px 0;border-top:1px solid #E2DCCB}
+.kv b{font-weight:600}
+.btn{height:44px;padding:0 22px;border-radius:12px;background:#1F4D3A;color:#FAF7F0;font:600 14px Inter;display:inline-flex;align-items:center}
+.btn2{height:44px;padding:0 22px;border-radius:12px;border:1px solid #E2DCCB;font:600 14px Inter;display:inline-flex;align-items:center}
+.chip{height:36px;padding:0 14px;border-radius:18px;border:1px solid #E2DCCB;display:inline-flex;align-items:center;font:500 13px Inter}
+</style>
+</helmet>
+<div class="s">
+
+<div style="display:flex;justify-content:space-between;gap:48px;align-items:flex-end">
+<div style="display:flex;flex-direction:column;gap:14px;width:640px">
+<span class="eye">Patty · Local health tracker · Android</span>
+<h1 style="margin:0;font:800 76px/0.95 Manrope,sans-serif;letter-spacing:-0.045em">Quiet Precision</h1>
+<p style="margin:0;font-size:16px;color:#4F564D;max-width:520px">Measurements come first. Everything else steps back. Warm ivory ground, one forest green, sage for support, hairlines instead of boxes.</p>
+</div>
+<div style="width:440px">
+<div class="kv"><span>Style</span><b>Swiss editorial minimalism</b></div>
+<div class="kv"><span>Type</span><b>Manrope + Inter</b></div>
+<div class="kv"><span>Icons</span><b>Lucide, 1.75 stroke</b></div>
+<div class="kv"><span>Components</span><b>Material 3, customised</b></div>
+<div class="kv"><span>Grid</span><b>390 dp, 20 dp margins, 8 dp base</b></div>
+</div>
+</div>
+
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px">
+<div>
+<span class="eye">Light</span>
+<div style="display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin-top:12px">
+<div><div class="sw" style="background:#FAF7F0"></div><div class="swl">Warm Ivory<br>#FAF7F0</div></div>
+<div><div class="sw" style="background:#F1EDE1"></div><div class="swl">Paper<br>#F1EDE1</div></div>
+<div><div class="sw" style="background:#E2DCCB"></div><div class="swl">Hairline<br>#E2DCCB</div></div>
+<div><div class="sw" style="background:#1A1F19"></div><div class="swl">Ink<br>#1A1F19</div></div>
+<div><div class="sw" style="background:#1F4D3A"></div><div class="swl">Forest Green<br>#1F4D3A</div></div>
+<div><div class="sw" style="background:#A9BBA3"></div><div class="swl">Sage<br>#A9BBA3</div></div>
+</div>
+</div>
+<div>
+<span class="eye">Dark</span>
+<div style="display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin-top:12px">
+<div><div class="sw" style="background:#111512;border-color:#2C342D"></div><div class="swl">Charcoal<br>#111512</div></div>
+<div><div class="sw" style="background:#1A201B;border-color:#2C342D"></div><div class="swl">Surface<br>#1A201B</div></div>
+<div><div class="sw" style="background:#2C342D;border-color:#2C342D"></div><div class="swl">Hairline<br>#2C342D</div></div>
+<div><div class="sw" style="background:#EDEAE1"></div><div class="swl">Ink<br>#EDEAE1</div></div>
+<div><div class="sw" style="background:#86BC97;border-color:#86BC97"></div><div class="swl">Forest, lifted<br>#86BC97</div></div>
+<div><div class="sw" style="background:#51695A;border-color:#51695A"></div><div class="swl">Sage<br>#51695A</div></div>
+</div>
+</div>
+</div>
+
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px">
+<div style="display:flex;flex-direction:column;gap:12px">
+<span class="eye">Typography</span>
+<div style="display:flex;align-items:baseline;gap:16px;border-top:1px solid #E2DCCB;padding-top:12px"><span style="font:800 56px/1 Manrope;letter-spacing:-0.04em">95.2</span><span style="font-size:12px;color:#686E64">Manrope 800 · 40–56 · measurements</span></div>
+<div style="display:flex;align-items:baseline;gap:16px;border-top:1px solid #E2DCCB;padding-top:12px"><span style="font:800 32px/1.05 Manrope;letter-spacing:-0.035em">Today</span><span style="font-size:12px;color:#686E64">Manrope 800 · 32 · screen titles</span></div>
+<div style="display:flex;align-items:baseline;gap:16px;border-top:1px solid #E2DCCB;padding-top:12px"><span style="font:700 17px/1.25 Manrope">Reach target weight</span><span style="font-size:12px;color:#686E64">Manrope 700 · 17 · section heads</span></div>
+<div style="display:flex;align-items:baseline;gap:16px;border-top:1px solid #E2DCCB;padding-top:12px"><span style="font:400 14px/1.45 Inter">Yesterday 95.4 kg · 7-day trend</span><span style="font-size:12px;color:#686E64">Inter 400 · 14 · body</span></div>
+<div style="display:flex;align-items:baseline;gap:16px;border-top:1px solid #E2DCCB;padding-top:12px"><span class="eye">Daily overview</span><span style="font-size:12px;color:#686E64">Inter 600 · 11 · caps, +0.12em</span></div>
+</div>
+<div style="display:flex;flex-direction:column;gap:14px">
+<span class="eye">Components</span>
+<div style="display:flex;gap:10px;flex-wrap:wrap;border-top:1px solid #E2DCCB;padding-top:14px"><span class="btn">Log weight</span><span class="btn2">Save as favourite</span><span class="chip" style="background:#1F4D3A;border-color:#1F4D3A;color:#FAF7F0">250 ml</span><span class="chip">500 ml</span><span class="chip">Custom</span></div>
+<div style="display:flex;flex-direction:column;gap:8px"><div style="display:flex;justify-content:space-between;font-size:12px;color:#686E64"><span>Water</span><span>1.8 of 2.5 L</span></div><div style="height:4px;background:#E2DCCB;border-radius:2px"><div style="width:72%;height:4px;background:#1F4D3A;border-radius:2px"></div></div></div>
+<div style="display:flex;align-items:center;gap:14px;border-top:1px solid #E2DCCB;padding-top:12px"><span style="width:24px;height:24px;border-radius:50%;background:#1F4D3A;display:inline-block"></span><span style="flex:1">Record mood</span><span style="background:#E3EADB;color:#41614A;font:600 11px/1 Inter;letter-spacing:0.06em;text-transform:uppercase;padding:7px 9px;border-radius:6px">On track</span></div>
+<div style="display:flex;align-items:center;gap:14px;border-top:1px solid #E2DCCB;padding-top:12px"><span style="width:24px;height:24px;border-radius:50%;border:1.5px solid #686E64;display:inline-block"></span><span style="flex:1">30-minute walk</span><span style="font-size:12px;color:#686E64">Pending</span></div>
+</div>
+</div>
+
+<div style="display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:48px;margin-top:auto">
+<div style="display:flex;flex-direction:column;gap:12px">
+<span class="eye">Lucide icons</span>
+<div style="display:flex;flex-wrap:wrap;gap:12px 0;border-top:1px solid #E2DCCB;padding-top:14px">
+<div class="ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM6.5 8A2 2 0 0 0 4.6 9.5L2.1 18.5A2 2 0 0 0 4 21h16a2 2 0 0 0 1.9-2.5L19.4 9.5A2 2 0 0 0 17.5 8z"></path></svg>weight</div>
+<div class="ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2M7 2v20M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3zm0 0v7"></path></svg>utensils</div>
+<div class="ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"></path></svg>droplet</div>
+<div class="ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9z"></path></svg>moon</div>
+<div class="ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5v11M17.5 6.5v11M3.5 9v6M20.5 9v6M6.5 12h11"></path></svg>dumbbell</div>
+<div class="ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 1 0 0-20zM8 14s1.5 2 4 2 4-2 4-2M9 9h.01M15 9h.01"></path></svg>smile</div>
+<div class="ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 1 0 0-20zM12 6a6 6 0 1 0 0 12 6 6 0 1 0 0-12zM12 10a2 2 0 1 0 0 4 2 2 0 1 0 0-4z"></path></svg>target</div>
+<div class="ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 7h6v6M22 7l-8.5 8.5-5-5L2 17"></path></svg>trending-up</div>
+<div class="ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 2v4M16 2v4M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM3 10h18"></path></svg>calendar</div>
+<div class="ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m17 2 4 4-4 4M3 11v-1a4 4 0 0 1 4-4h14M7 22l-4-4 4-4M21 13v1a4 4 0 0 1-4 4H3"></path></svg>repeat</div>
+<div class="ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path></svg>shield</div>
+<div class="ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"></path></svg>download</div>
+<div class="ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 4h-7M10 4H3M21 12h-9M8 12H3M21 20h-5M12 20H3M14 2v4M8 10v4M16 18v4"></path></svg>sliders</div>
+</div>
+</div>
+<div style="display:flex;flex-direction:column;gap:12px">
+<span class="eye">Navigation</span>
+<div style="border-top:1px solid #E2DCCB;padding-top:14px;display:flex;flex-direction:column;gap:10px">
+<div style="display:flex;gap:6px;flex-wrap:wrap"><span class="chip" style="background:#1F4D3A;border-color:#1F4D3A;color:#FAF7F0">Today</span><span class="chip">Progress</span><span class="chip">History</span><span class="chip">Goals</span><span class="chip">Settings</span></div>
+<span style="color:#4F564D">Six trackers open from Today and from Progress. No sixth tab, no side drawer. Quick log is always one tap from Today.</span>
+</div>
+</div>
+</div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1240,"height":1000}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

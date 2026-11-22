@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Workout</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.t-light{--bg:#FAF7F0;--sf:#F1EDE1;--ln:#E2DCCB;--ink:#1A1F19;--i2:#4F564D;--i3:#686E64;--pr:#1F4D3A;--onpr:#FAF7F0;--sg:#A9BBA3;--sgs:#E3EADB;--sgt:#41614A}
+.t-dark{--bg:#111512;--sf:#1A201B;--ln:#2C342D;--ink:#EDEAE1;--i2:#B0B7AB;--i3:#939A8E;--pr:#86BC97;--onpr:#0E1A12;--sg:#51695A;--sgs:#212A22;--sgt:#A3BEA4}
+.app{box-sizing:border-box;width:390px;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font:400 14px/1.45 Inter,system-ui,sans-serif;overflow:hidden}
+.app *{box-sizing:border-box}
+:where(.app) button{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;text-align:left;cursor:pointer}
+:where(.app) a{color:inherit;text-decoration:none}
+.scr{flex:1;display:flex;flex-direction:column;gap:28px;padding:28px 20px 24px}
+.sec{display:flex;flex-direction:column;gap:12px}
+.row{display:flex;align-items:center;gap:12px}
+.btw{justify-content:space-between}
+.fl{flex:1;min-width:0}
+.eye{font:600 11px/1.2 Inter;letter-spacing:.12em;text-transform:uppercase;color:var(--i3)}
+.h1{font:800 32px/1.05 Manrope,sans-serif;letter-spacing:-.035em;margin:0}
+.num2{font:800 24px/1 Manrope,sans-serif;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.sm{font-size:12px;color:var(--i3)}
+.ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.btn{height:44px;border-radius:14px;background:var(--pr);color:var(--onpr);font:600 14px Inter;display:flex;align-items:center;justify-content:center;gap:8px;text-align:center}
+.hd{display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
+.tl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.ty{height:76px;border-radius:14px;border:1px solid var(--ln);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;font:500 12px Inter;text-align:center}
+.ty .ic{color:var(--pr)}
+.g3s{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--ln);padding-top:14px}
+.g3s b{font:800 22px Manrope;display:block;letter-spacing:-.02em}
+.it{display:flex;align-items:center;gap:12px;min-height:60px;border-top:1px solid var(--ln)}
+.dd{width:44px;font:700 11px/1.2 Inter;letter-spacing:.06em;text-transform:uppercase;color:var(--i3)}
+.tag{font:600 10px/1 Inter;letter-spacing:.06em;text-transform:uppercase;padding:5px 7px;border-radius:5px;background:var(--sgs);color:var(--sgt)}
+.tpl{flex:none;width:150px;border:1px solid var(--ln);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:6px}
+</style>
+</helmet>
+<div class="app {{themeClass}}" style="height: 1150px">
+<div class="scr">
+
+<div class="hd"><div class="sec" style="gap:8px"><span class="eye">Sunday, November 22</span><h1 class="h1">Workout</h1></div>
+<a href="Exercises.dc.html" class="sm" style="color:var(--pr);font-weight:600;padding-bottom:6px">Exercises</a></div>
+
+<div class="sec">
+<span class="eye">Start logging</span>
+<div class="tl">
+<a href="Strength.dc.html" class="ty"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5v11M17.5 6.5v11M3.5 9v6M20.5 9v6M6.5 12h11"></path></svg>Strength</a>
+<a href="QuickCardio.dc.html" class="ty"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 4a1 1 0 1 0 2 0 1 1 0 0 0-2 0zM4 17l5-1 2-3-3-3 4-3 3 3h3M9 16l3 5"></path></svg>Walk</a>
+<a href="QuickCardio.dc.html" class="ty"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12h-2.5a2 2 0 0 0-1.9 1.5l-2.4 8.4a.25.25 0 0 1-.5 0L9.2 2.2a.25.25 0 0 0-.5 0l-2.4 8.4A2 2 0 0 1 4.5 12H2"></path></svg>Run</a>
+<a href="QuickCardio.dc.html" class="ty"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 17a3.5 3.5 0 1 0 0 .01M18.5 17a3.5 3.5 0 1 0 0 .01M12 17V8l-3 3M15 6h-3M12 8l4 4 2.5 5"></path></svg>Cycle</a>
+<a href="QuickCardio.dc.html" class="ty"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 18c2 0 2-1.5 4-1.5s2 1.5 4 1.5 2-1.5 4-1.5 2 1.5 4 1.5 2-1.5 4-1.5M2 13c2 0 2-1.5 4-1.5s2 1.5 4 1.5 2-1.5 4-1.5 2 1.5 4 1.5 2-1.5 4-1.5"></path></svg>Swim</a>
+<a href="QuickCardio.dc.html" class="ty"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"></path></svg>Other</a>
+</div>
+<span class="sm">Yoga, stretching and custom activities live under Other. A 30-minute walk takes two taps.</span>
+</div>
+
+<div class="sec">
+<span class="eye">Templates and favourites</span>
+<div style="display:flex;gap:10px;overflow:hidden">
+<div class="tpl"><span style="font:700 15px Manrope">Push day</span><span class="sm">5 exercises · 55 min</span><span class="tag" style="align-self:flex-start">Favourite</span></div>
+<div class="tpl"><span style="font:700 15px Manrope">Lunch walk</span><span class="sm">Walking · 30 min</span><span class="sm" style="color:var(--pr);font-weight:600">Repeat</span></div>
+<div class="tpl"><span style="font:700 15px Manrope">Pull day</span><span class="sm">4 exercises · 50 min</span></div>
+</div>
+</div>
+
+<div class="sec">
+<div class="row btw"><span class="eye">This week</span><span class="sm">Mon 16 – Sun 22</span></div>
+<div class="g3s"><div><b>4</b><span class="sm">Sessions</span></div><div><b>3h 05m</b><span class="sm">Active time</span></div><div><b>11.4 km</b><span class="sm">Distance</span></div></div>
+<svg viewBox="0 0 350 90" width="350" height="90" role="img" aria-label="Active minutes per day this week" style="display:block;max-width:100%">
+<line x1="0" y1="64" x2="350" y2="64" style="stroke:var(--ln);stroke-width:1"></line>
+<g style="fill:var(--pr)">
+<rect x="14" y="14" width="30" height="50" rx="4"></rect>
+<rect x="63" y="60" width="30" height="4" rx="2" style="fill:var(--ln)"></rect>
+<rect x="112" y="24" width="30" height="40" rx="4"></rect>
+<rect x="161" y="60" width="30" height="4" rx="2" style="fill:var(--ln)"></rect>
+<rect x="210" y="8" width="30" height="56" rx="4"></rect>
+<rect x="259" y="60" width="30" height="4" rx="2" style="fill:var(--ln)"></rect>
+<rect x="308" y="38" width="30" height="26" rx="4" style="fill-opacity:.55"></rect>
+</g>
+<g style="fill:var(--i3);font:500 10px Inter,sans-serif;text-anchor:middle"><text x="29" y="82">M</text><text x="78" y="82">T</text><text x="127" y="82">W</text><text x="176" y="82">T</text><text x="225" y="82">F</text><text x="274" y="82">S</text><text x="323" y="82" style="fill:var(--ink);font-weight:600">S</text></g>
+</svg>
+<span class="sm">3 active days of 7. Goal: 4 workouts per week.</span>
+</div>
+
+<div class="sec" style="gap:0">
+<span class="eye" style="padding-bottom:8px">History</span>
+<div class="it"><span class="dd">Sun<br>22</span><div class="fl"><div>Lunch walk</div><div class="sm">Walking · 35 min · 3.2 km</div></div><span class="sm">11:50</span></div>
+<div class="it"><span class="dd">Fri<br>20</span><div class="fl"><div>Push day</div><div class="sm">Strength · 5 exercises · 12,480 kg volume</div></div><span class="sm">18:10</span></div>
+<div class="it"><span class="dd">Wed<br>18</span><div class="fl"><div>Easy run</div><div class="sm">Running · 40 min · 6.1 km · 6:33 /km</div></div><span class="sm">07:05</span></div>
+<div class="it"><span class="dd">Mon<br>16</span><div class="fl"><div>Pull day</div><div class="sm">Strength · 4 exercises · 9,920 kg volume</div></div><span class="sm">18:30</span></div>
+</div>
+
+</div>
+<dc-import name="Nav" active="today" theme="{{theme}}" hint-size="390px,76px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light"}}'>
+class Component extends DCLogic {
+renderVals() { const theme = this.props.theme ?? 'light'; return { theme, themeClass: 't-' + theme }; }
+}
+</script>
+</body>
+</html>

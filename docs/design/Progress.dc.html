@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Progress</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.t-light{--bg:#FAF7F0;--sf:#F1EDE1;--ln:#E2DCCB;--ink:#1A1F19;--i2:#4F564D;--i3:#686E64;--pr:#1F4D3A;--onpr:#FAF7F0;--sg:#A9BBA3;--sgs:#E3EADB;--sgt:#41614A}
+.t-dark{--bg:#111512;--sf:#1A201B;--ln:#2C342D;--ink:#EDEAE1;--i2:#B0B7AB;--i3:#939A8E;--pr:#86BC97;--onpr:#0E1A12;--sg:#51695A;--sgs:#212A22;--sgt:#A3BEA4}
+.app{box-sizing:border-box;width:390px;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font:400 14px/1.45 Inter,system-ui,sans-serif;overflow:hidden}
+.app *{box-sizing:border-box}
+:where(.app) button{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;text-align:left;cursor:pointer}
+:where(.app) a{color:inherit;text-decoration:none}
+.scr{flex:1;display:flex;flex-direction:column;gap:26px;padding:28px 20px 24px}
+.sec{display:flex;flex-direction:column;gap:12px}
+.row{display:flex;align-items:center;gap:12px}
+.btw{justify-content:space-between}
+.fl{flex:1;min-width:0}
+.eye{font:600 11px/1.2 Inter;letter-spacing:.12em;text-transform:uppercase;color:var(--i3)}
+.h1{font:800 32px/1.05 Manrope,sans-serif;letter-spacing:-.035em;margin:0}
+.sm{font-size:12px;color:var(--i3)}
+.ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.fchips{display:flex;gap:6px}
+.fc{height:36px;padding:0 12px;border-radius:18px;border:1px solid var(--ln);display:inline-flex;align-items:center;font:500 12px Inter;white-space:nowrap}
+.fc.on{background:var(--pr);border-color:var(--pr);color:var(--onpr)}
+.mod{display:grid;grid-template-columns:76px 1fr 74px;gap:12px;align-items:center;min-height:92px;border-top:1px solid var(--ln)}
+.mod .l{display:flex;flex-direction:column;gap:3px}
+.mod .l b{font:700 15px Manrope;letter-spacing:-.01em}
+.mod .v{text-align:right;display:flex;flex-direction:column;gap:2px}
+.mod .v b{font:800 18px Manrope;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.mod svg.sp{width:100%;height:44px;display:block}
+.dn{color:var(--pr);font:600 12px Inter}
+.ins{border-top:1px solid var(--ln);padding:14px 0;display:flex;flex-direction:column;gap:4px}
+</style>
+</helmet>
+<div class="app {{themeClass}}" style="height: 1250px">
+<div class="scr">
+
+<div class="sec" style="gap:8px"><span class="eye">Progress</span><h1 class="h1">Last 30 days</h1></div>
+<div class="fchips"><span class="fc">7D</span><span class="fc on">30D</span><span class="fc">90D</span><span class="fc">6M</span><span class="fc">1Y</span><span class="fc">All</span><span class="fc">Custom</span></div>
+
+<div class="sec" style="gap:0">
+<a href="Body.dc.html" class="mod"><div class="l"><span class="eye">Body</span><b>Weight</b></div>
+<svg class="sp" viewBox="0 0 150 44" aria-hidden="true"><polyline points="2,8 20,10 40,14 60,16 80,22 100,26 120,30 148,36" style="fill:none;stroke:var(--pr);stroke-width:2;stroke-linecap:round;stroke-linejoin:round"></polyline><circle cx="148" cy="36" r="3.5" style="fill:var(--pr)"></circle></svg>
+<div class="v"><b>95.2 kg</b><span class="dn">−1.8 kg</span></div></a>
+<a href="Nutrition.dc.html" class="mod"><div class="l"><span class="eye">Nutrition</span><b>Calories</b></div>
+<svg class="sp" viewBox="0 0 150 44" aria-hidden="true"><g style="fill:var(--sg)"><rect x="4" y="14" width="8" height="30" rx="2"></rect><rect x="20" y="10" width="8" height="34" rx="2"></rect><rect x="36" y="16" width="8" height="28" rx="2"></rect><rect x="52" y="8" width="8" height="36" rx="2"></rect><rect x="68" y="12" width="8" height="32" rx="2"></rect><rect x="84" y="6" width="8" height="38" rx="2"></rect><rect x="100" y="12" width="8" height="32" rx="2"></rect><rect x="116" y="10" width="8" height="34" rx="2"></rect><rect x="132" y="14" width="8" height="30" rx="2" style="fill:var(--pr)"></rect></g></svg>
+<div class="v"><b>1,720</b><span class="sm">avg kcal</span></div></a>
+<a href="Water.dc.html" class="mod"><div class="l"><span class="eye">Water</span><b>Hydration</b></div>
+<svg class="sp" viewBox="0 0 150 44" aria-hidden="true"><g style="fill:var(--sg)"><rect x="4" y="10" width="8" height="34" rx="2" style="fill:var(--pr)"></rect><rect x="20" y="8" width="8" height="36" rx="2" style="fill:var(--pr)"></rect><rect x="36" y="22" width="8" height="22" rx="2"></rect><rect x="52" y="10" width="8" height="34" rx="2" style="fill:var(--pr)"></rect><rect x="68" y="8" width="8" height="36" rx="2" style="fill:var(--pr)"></rect><rect x="84" y="18" width="8" height="26" rx="2"></rect><rect x="100" y="10" width="8" height="34" rx="2" style="fill:var(--pr)"></rect><rect x="116" y="8" width="8" height="36" rx="2" style="fill:var(--pr)"></rect><rect x="132" y="14" width="8" height="30" rx="2" style="fill:var(--pr);fill-opacity:.55"></rect></g></svg>
+<div class="v"><b>2.4 L</b><span class="sm">21 of 30 days</span></div></a>
+<a href="Sleep.dc.html" class="mod"><div class="l"><span class="eye">Sleep</span><b>Duration</b></div>
+<svg class="sp" viewBox="0 0 150 44" aria-hidden="true"><polyline points="2,22 18,16 34,24 50,14 66,18 82,10 98,20 114,16 130,22 148,12" style="fill:none;stroke:var(--pr);stroke-width:2;stroke-linecap:round;stroke-linejoin:round"></polyline><circle cx="148" cy="12" r="3.5" style="fill:var(--pr)"></circle></svg>
+<div class="v"><b>7h 04m</b><span class="sm">avg</span></div></a>
+<a href="Workout.dc.html" class="mod"><div class="l"><span class="eye">Workout</span><b>Activity</b></div>
+<svg class="sp" viewBox="0 0 150 44" aria-hidden="true"><g style="fill:var(--pr)"><rect x="6" y="14" width="22" height="30" rx="3"></rect><rect x="40" y="6" width="22" height="38" rx="3"></rect><rect x="74" y="20" width="22" height="24" rx="3"></rect><rect x="108" y="8" width="22" height="36" rx="3"></rect></g></svg>
+<div class="v"><b>3.5 / wk</b><span class="sm">sessions</span></div></a>
+<a href="Mood.dc.html" class="mod"><div class="l"><span class="eye">Mood</span><b>Average</b></div>
+<svg class="sp" viewBox="0 0 150 44" aria-hidden="true"><polyline points="2,24 18,14 34,24 50,14 66,14 82,32 98,24 114,14 130,14 148,14" style="fill:none;stroke:var(--pr);stroke-width:2;stroke-linecap:round;stroke-linejoin:round"></polyline><circle cx="148" cy="14" r="3.5" style="fill:var(--pr)"></circle></svg>
+<div class="v"><b>3.6 / 5</b><span class="sm">Okay to good</span></div></a>
+</div>
+
+<div class="sec" style="gap:0">
+<div class="row btw" style="padding-bottom:8px"><span class="eye">Insights</span><a href="Insights.dc.html" class="sm" style="color:var(--pr);font-weight:600">All insights</a></div>
+<div class="ins"><b style="font:700 15px Manrope">Sleep and mood</b><span style="color:var(--i2)">Mood was higher after nights of 7 hours or more.</span></div>
+<div class="ins"><b style="font:700 15px Manrope">Workouts and mood</b><span style="color:var(--i2)">Mood averaged 4.0 on workout days and 3.4 on rest days.</span></div>
+</div>
+
+</div>
+<dc-import name="Nav" active="progress" theme="{{theme}}" hint-size="390px,76px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light"}}'>
+class Component extends DCLogic {
+renderVals() { const theme = this.props.theme ?? 'light'; return { theme, themeClass: 't-' + theme }; }
+}
+</script>
+</body>
+</html>

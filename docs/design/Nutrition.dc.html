@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Nutrition</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.t-light{--bg:#FAF7F0;--sf:#F1EDE1;--ln:#E2DCCB;--ink:#1A1F19;--i2:#4F564D;--i3:#686E64;--pr:#1F4D3A;--onpr:#FAF7F0;--sg:#A9BBA3;--sgs:#E3EADB;--sgt:#41614A}
+.t-dark{--bg:#111512;--sf:#1A201B;--ln:#2C342D;--ink:#EDEAE1;--i2:#B0B7AB;--i3:#939A8E;--pr:#86BC97;--onpr:#0E1A12;--sg:#51695A;--sgs:#212A22;--sgt:#A3BEA4}
+.app{box-sizing:border-box;width:390px;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font:400 14px/1.45 Inter,system-ui,sans-serif;overflow:hidden}
+.app *{box-sizing:border-box}
+:where(.app) button{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;text-align:left;cursor:pointer}
+:where(.app) a{color:inherit;text-decoration:none}
+.scr{flex:1;display:flex;flex-direction:column;gap:26px;padding:28px 20px 24px}
+.sec{display:flex;flex-direction:column;gap:12px}
+.row{display:flex;align-items:center;gap:12px}
+.btw{justify-content:space-between}
+.fl{flex:1;min-width:0}
+.eye{font:600 11px/1.2 Inter;letter-spacing:.12em;text-transform:uppercase;color:var(--i3)}
+.h1{font:800 32px/1.05 Manrope,sans-serif;letter-spacing:-.035em;margin:0}
+.h2{font:700 17px/1.25 Manrope,sans-serif;letter-spacing:-.015em;margin:0}
+.num{font:800 40px/1 Manrope,sans-serif;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.num2{font:800 22px/1 Manrope,sans-serif;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.sm{font-size:12px;color:var(--i3)}
+.ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.btn{height:52px;border-radius:14px;background:var(--pr);color:var(--onpr);font:600 15px Inter;display:flex;align-items:center;justify-content:center;gap:8px;text-align:center}
+.bar{height:4px;border-radius:2px;background:var(--ln);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--pr);border-radius:2px}
+.g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.mc{display:flex;flex-direction:column;gap:6px}
+.mc .bar{height:3px}
+.hd{display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
+.ib{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;border:1px solid var(--ln)}
+.mh{display:flex;align-items:center;gap:12px;padding-bottom:6px}
+.it{display:flex;align-items:center;gap:12px;min-height:52px;border-top:1px solid var(--ln)}
+.rep{display:flex;align-items:center;gap:10px;height:44px;padding:0 14px;border-radius:12px;background:var(--sgs);color:var(--sgt);font:600 13px Inter}
+.kc{font:600 13px Manrope;font-variant-numeric:tabular-nums}
+</style>
+</helmet>
+<div class="app {{themeClass}}" style="height: 1250px">
+<div class="scr">
+
+<div class="hd"><div class="sec" style="gap:8px"><span class="eye">Sunday, November 22</span><h1 class="h1">Nutrition</h1></div>
+<a href="AddFood.dc.html" class="ib" style="background:var(--pr);color:var(--onpr);border-color:var(--pr)" aria-label="Add food"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"></path></svg></a></div>
+
+<div class="sec">
+<div class="row btw" style="align-items:flex-end"><div><span class="num">1,450</span><span class="sm"> kcal</span></div><span class="sm">350 kcal left of 1,800</span></div>
+<div class="bar"><i style="width:81%"></i></div>
+</div>
+
+<div class="g4">
+<div class="mc"><span class="eye">Protein</span><span class="num2">92<span class="sm" style="font-weight:500;letter-spacing:0">g</span></span><div class="bar"><i style="width:92%"></i></div><span class="sm">of 100</span></div>
+<div class="mc"><span class="eye">Carbs</span><span class="num2">168<span class="sm" style="font-weight:500;letter-spacing:0">g</span></span><div class="bar"><i style="width:70%;background:var(--sg)"></i></div><span class="sm">of 240</span></div>
+<div class="mc"><span class="eye">Fat</span><span class="num2">48<span class="sm" style="font-weight:500;letter-spacing:0">g</span></span><div class="bar"><i style="width:66%;background:var(--sg)"></i></div><span class="sm">of 73</span></div>
+<div class="mc"><span class="eye">Fiber</span><span class="num2">21<span class="sm" style="font-weight:500;letter-spacing:0">g</span></span><div class="bar"><i style="width:75%;background:var(--sg)"></i></div><span class="sm">of 28</span></div>
+</div>
+
+<div class="sec" style="gap:4px">
+<div class="mh"><h2 class="h2 fl">Breakfast</h2><span class="kc">420 kcal</span></div>
+<div class="it"><div class="fl"><div>Rolled oats with milk</div><div class="sm">60 g · 200 ml</div></div><span class="kc">310</span></div>
+<div class="it"><div class="fl"><div>Banana</div><div class="sm">1 medium · 118 g</div></div><span class="kc">110</span></div>
+</div>
+
+<div class="sec" style="gap:4px">
+<div class="mh"><h2 class="h2 fl">Lunch</h2><span class="kc">680 kcal</span></div>
+<div class="it"><div class="fl"><div>Chicken and rice bowl</div><div class="sm">Recipe · 1 serving</div></div><span class="kc">540</span></div>
+<div class="it"><div class="fl"><div>Greek yoghurt</div><div class="sm">150 g</div></div><span class="kc">140</span></div>
+</div>
+
+<div class="sec" style="gap:4px">
+<div class="mh"><h2 class="h2 fl">Dinner</h2><span class="sm">Not logged</span></div>
+<div class="rep"><svg class="ic" style="width:18px;height:18px" viewBox="0 0 24 24" aria-hidden="true"><path d="m17 2 4 4-4 4M3 11v-1a4 4 0 0 1 4-4h14M7 22l-4-4 4-4M21 13v1a4 4 0 0 1-4 4H3"></path></svg><span class="fl">Repeat yesterday's dinner</span><span>610 kcal</span></div>
+</div>
+
+<div class="sec" style="gap:4px">
+<div class="mh"><h2 class="h2 fl">Snacks</h2><span class="kc">350 kcal</span></div>
+<div class="it"><div class="fl"><div>Almonds</div><div class="sm">30 g</div></div><span class="kc">175</span></div>
+<div class="it"><div class="fl"><div>Flat white</div><div class="sm">1 cup · 240 ml</div></div><span class="kc">175</span></div>
+</div>
+
+<div class="row" style="margin-top:auto;gap:10px"><a href="AddFood.dc.html" class="btn fl">Add food</a><a href="Recipe.dc.html" class="ib" style="width:52px;height:52px;border-radius:14px" aria-label="Recipes"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2M7 2v20M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3zm0 0v7"></path></svg></a></div>
+
+</div>
+<dc-import name="Nav" active="today" theme="{{theme}}" hint-size="390px,76px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light"}}'>
+class Component extends DCLogic {
+renderVals() { const theme = this.props.theme ?? 'light'; return { theme, themeClass: 't-' + theme }; }
+}
+</script>
+</body>
+</html>

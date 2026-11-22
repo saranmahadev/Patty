@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Goal detail</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.t-light{--bg:#FAF7F0;--sf:#F1EDE1;--ln:#E2DCCB;--ink:#1A1F19;--i2:#4F564D;--i3:#686E64;--pr:#1F4D3A;--onpr:#FAF7F0;--sg:#A9BBA3;--sgs:#E3EADB;--sgt:#41614A}
+.t-dark{--bg:#111512;--sf:#1A201B;--ln:#2C342D;--ink:#EDEAE1;--i2:#B0B7AB;--i3:#939A8E;--pr:#86BC97;--onpr:#0E1A12;--sg:#51695A;--sgs:#212A22;--sgt:#A3BEA4}
+.app{box-sizing:border-box;width:390px;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font:400 14px/1.45 Inter,system-ui,sans-serif;overflow:hidden}
+.app *{box-sizing:border-box}
+:where(.app) a{color:inherit;text-decoration:none}
+.scr{flex:1;display:flex;flex-direction:column;gap:26px;padding:28px 20px 24px}
+.sec{display:flex;flex-direction:column;gap:12px}
+.row{display:flex;align-items:center;gap:12px}
+.btw{justify-content:space-between}
+.eye{font:600 11px/1.2 Inter;letter-spacing:.12em;text-transform:uppercase;color:var(--i3)}
+.h1{font:800 32px/1.05 Manrope,sans-serif;letter-spacing:-.035em;margin:0}
+.num{font:800 56px/1 Manrope,sans-serif;letter-spacing:-.05em;font-variant-numeric:tabular-nums}
+.sm{font-size:12px;color:var(--i3)}
+.ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.bar{height:6px;border-radius:3px;background:var(--ln);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--pr);border-radius:3px}
+.g3s{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--ln);padding-top:14px}
+.g3s b{font:800 20px Manrope;display:block;letter-spacing:-.02em}
+.btn2{height:48px;border-radius:14px;border:1px solid var(--ln);display:flex;align-items:center;justify-content:center;gap:8px;font:600 14px Inter;flex:1}
+.tag{font:600 11px/1 Inter;letter-spacing:.06em;text-transform:uppercase;padding:7px 9px;border-radius:6px;background:var(--sgs);color:var(--sgt)}
+.hx{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-top:1px solid var(--ln);font-size:13px}
+</style>
+</helmet>
+<div class="app {{themeClass}}" style="height: 1100px">
+<div class="scr">
+<div class="row btw"><a href="Goals.dc.html" style="width:44px;height:44px;margin-left:-8px;display:flex;align-items:center;justify-content:center" aria-label="Back"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg></a><span class="tag">In progress</span></div>
+
+<div style="display:flex;flex-direction:column;gap:8px"><span class="eye">Target goal · Weight</span><h1 class="h1">Reach target weight</h1></div>
+
+<div class="sec">
+<div class="row" style="align-items:flex-end;gap:10px"><span class="num">95.2</span><span style="font:500 16px Inter;color:var(--i3);padding-bottom:6px">/ 80 kg target</span></div>
+<div class="bar"><i style="width:55%"></i></div>
+<div class="row btw sm"><span>Started at 114 kg · 1 Jun</span><b style="font:800 18px Manrope;color:var(--ink)">55%</b></div>
+</div>
+
+<div class="sec">
+<span class="eye">Progress from your weight log</span>
+<svg viewBox="0 0 350 150" width="350" height="150" role="img" aria-label="Weight from 114 kilograms falling to 95.2 with a dashed projection towards the 80 kilogram target" style="display:block;max-width:100%">
+<line x1="34" y1="118" x2="342" y2="118" style="stroke:var(--i3);stroke-width:1.25;stroke-dasharray:4 4"></line>
+<g style="fill:var(--i3);font:500 10px Inter,sans-serif"><text x="0" y="121">80</text><text x="0" y="19">114</text><text x="34" y="144">Jun</text><text x="168" y="144">Now</text><text x="316" y="144">Apr</text><text x="296" y="112">Target 80</text></g>
+<polyline points="34,16 63,25 92,35.5 122,49 151,61 180,72.4" style="fill:none;stroke:var(--pr);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round"></polyline>
+<polyline points="180,72.4 342,118" style="fill:none;stroke:var(--pr);stroke-width:2;stroke-dasharray:3 5;stroke-linecap:round;opacity:.7"></polyline>
+<circle cx="180" cy="72.4" r="5" style="fill:var(--pr);stroke:var(--bg);stroke-width:2"></circle>
+</svg>
+<span class="sm">Dashed line continues the last 4 weeks. It is an estimate, not a promise.</span>
+</div>
+
+<div class="g3s"><div><b>15.2 kg</b><span class="sm">To go</span></div><div><b>−0.7 kg</b><span class="sm">Per week, recent</span></div><div><b>174 days</b><span class="sm">Since start</span></div></div>
+
+<div class="sec" style="gap:0">
+<span class="eye" style="padding-bottom:8px">Details</span>
+<div class="hx"><span>Category</span><b>Weight</b></div>
+<div class="hx"><span>Frequency</span><b>Target value</b></div>
+<div class="hx"><span>Target date</span><b>None</b></div>
+<div class="hx"><span>Source</span><b>Latest weigh-in</b></div>
+</div>
+
+<div class="row" style="margin-top:auto;gap:10px"><span class="btn2">Edit</span><span class="btn2">Pause</span><span class="btn2" style="color:var(--pr)">Complete</span></div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light"}}'>
+class Component extends DCLogic {
+renderVals() { return { themeClass: 't-' + (this.props.theme ?? 'light') }; }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Mood</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.t-light{--bg:#FAF7F0;--sf:#F1EDE1;--ln:#E2DCCB;--ink:#1A1F19;--i2:#4F564D;--i3:#686E64;--pr:#1F4D3A;--onpr:#FAF7F0;--sg:#A9BBA3;--sgs:#E3EADB;--sgt:#41614A}
+.t-dark{--bg:#111512;--sf:#1A201B;--ln:#2C342D;--ink:#EDEAE1;--i2:#B0B7AB;--i3:#939A8E;--pr:#86BC97;--onpr:#0E1A12;--sg:#51695A;--sgs:#212A22;--sgt:#A3BEA4}
+.app{box-sizing:border-box;width:390px;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font:400 14px/1.45 Inter,system-ui,sans-serif;overflow:hidden}
+.app *{box-sizing:border-box}
+:where(.app) button{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;text-align:left;cursor:pointer}
+:where(.app) a{color:inherit;text-decoration:none}
+.scr{flex:1;display:flex;flex-direction:column;gap:28px;padding:28px 20px 24px}
+.sec{display:flex;flex-direction:column;gap:12px}
+.row{display:flex;align-items:center;gap:12px}
+.btw{justify-content:space-between}
+.fl{flex:1;min-width:0}
+.eye{font:600 11px/1.2 Inter;letter-spacing:.12em;text-transform:uppercase;color:var(--i3)}
+.h1{font:800 32px/1.05 Manrope,sans-serif;letter-spacing:-.035em;margin:0}
+.num2{font:800 24px/1 Manrope,sans-serif;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.sm{font-size:12px;color:var(--i3)}
+.ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.btn{height:52px;border-radius:14px;background:var(--pr);color:var(--onpr);font:600 15px Inter;display:flex;align-items:center;justify-content:center;gap:8px;text-align:center}
+.faces{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.fa{display:flex;flex-direction:column;align-items:center;gap:6px;font:500 11px Inter;color:var(--i3);text-align:center}
+.fa svg{width:100%;max-width:56px;height:auto;aspect-ratio:1;fill:none;stroke:var(--i3);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;padding:6px;border-radius:50%;border:1px solid var(--ln)}
+.fa.on{color:var(--pr);font-weight:600}
+.fa.on svg{background:var(--pr);stroke:var(--onpr);border-color:var(--pr)}
+.sg5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.sg5 span{height:44px;border-radius:10px;border:1px solid var(--ln);display:flex;align-items:center;justify-content:center;font:700 14px Manrope}
+.sg5 span.on{background:var(--sgs);border-color:var(--sgs);color:var(--sgt)}
+.in{height:52px;border-radius:12px;border:1px solid var(--ln);background:var(--sf);padding:0 14px;display:flex;align-items:center;gap:10px;color:var(--i3)}
+.db{display:grid;grid-template-columns:64px 1fr 24px;align-items:center;gap:10px;font-size:13px}
+.db .bar{height:8px;border-radius:4px;background:var(--ln);overflow:hidden}
+.db .bar i{display:block;height:100%;background:var(--pr);border-radius:4px}
+.obs{border-top:1px solid var(--ln);padding-top:16px;display:flex;flex-direction:column;gap:6px}
+</style>
+</helmet>
+<div class="app {{themeClass}}" style="height: 1200px">
+<div class="scr">
+
+<div class="sec" style="gap:8px"><span class="eye">Sunday, November 22</span><h1 class="h1">Mood</h1></div>
+
+<div class="sec" style="gap:16px">
+<span style="font:700 18px Manrope;letter-spacing:-.01em">How are you feeling?</span>
+<div class="faces">
+<div class="fa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 17.5c1-2.5 2.5-3.5 4-3.5s3 1 4 3.5M8.5 9.5h.01M15.5 9.5h.01"></path></svg>Very low</div>
+<div class="fa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 16.2c1-1 2-1.5 3.5-1.5s2.5.5 3.5 1.5M8.5 9.5h.01M15.5 9.5h.01"></path></svg>Low</div>
+<div class="fa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 15.5h7M8.5 9.5h.01M15.5 9.5h.01"></path></svg>Okay</div>
+<div class="fa on"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 14.5s1.5 2 3.5 2 3.5-2 3.5-2M8.5 9.5h.01M15.5 9.5h.01"></path></svg>Good</div>
+<div class="fa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 13.5h9a4.5 4.5 0 0 1-9 0zM8.5 9h.01M15.5 9h.01"></path></svg>Great</div>
+</div>
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px">
+<div class="sec" style="gap:8px"><span class="eye">Energy</span><div class="sg5"><span>1</span><span>2</span><span class="on">3</span><span>4</span><span>5</span></div></div>
+<div class="sec" style="gap:8px"><span class="eye">Stress</span><div class="sg5"><span>1</span><span class="on">2</span><span>3</span><span>4</span><span>5</span></div></div>
+</div>
+<div class="in"><span>Short note, optional</span></div>
+<a href="Main.dc.html" class="btn">Save mood</a>
+</div>
+
+<div class="sec">
+<div class="row btw"><span class="eye">Last 14 days</span><span class="sm">Average 3.6 · Okay to Good</span></div>
+<svg viewBox="0 0 350 130" width="350" height="130" role="img" aria-label="Daily mood for 14 days, mostly good" style="display:block;max-width:100%">
+<g style="stroke:var(--ln);stroke-width:1"><line x1="26" y1="10" x2="350" y2="10"></line><line x1="26" y1="55" x2="350" y2="55"></line><line x1="26" y1="100" x2="350" y2="100"></line></g>
+<g style="fill:var(--i3);font:500 10px Inter,sans-serif"><text x="0" y="13">Great</text><text x="0" y="58">Okay</text><text x="0" y="103">Low</text></g>
+<polyline points="38,55 61,32.5 84,55 107,32.5 130,32.5 153,77.5 176,55 199,32.5 222,32.5 245,10 268,32.5 291,55 314,32.5 337,32.5" style="fill:none;stroke:var(--pr);stroke-width:2.25;stroke-linecap:round;stroke-linejoin:round"></polyline>
+<circle cx="337" cy="32.5" r="5" style="fill:var(--pr);stroke:var(--bg);stroke-width:2"></circle>
+<g style="fill:var(--i3);font:500 10px Inter,sans-serif"><text x="30" y="122">9 Nov</text><text x="300" y="122">22 Nov</text></g>
+</svg>
+</div>
+
+<div class="sec">
+<span class="eye">Distribution, 14 days</span>
+<div class="db"><span>Great</span><div class="bar"><i style="width:12%"></i></div><b>1</b></div>
+<div class="db"><span>Good</span><div class="bar"><i style="width:100%"></i></div><b>8</b></div>
+<div class="db"><span>Okay</span><div class="bar"><i style="width:50%"></i></div><b>4</b></div>
+<div class="db"><span>Low</span><div class="bar"><i style="width:12%"></i></div><b>1</b></div>
+<div class="db"><span>Very low</span><div class="bar"><i style="width:0"></i></div><b>0</b></div>
+</div>
+
+<div class="obs"><span class="eye">Observation</span><span style="color:var(--i2)">After nights with 7 hours or more, mood averaged 3.9. After shorter nights, 3.2. This is a pattern in your logs, not a cause.</span></div>
+
+</div>
+<dc-import name="Nav" active="today" theme="{{theme}}" hint-size="390px,76px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light"}}'>
+class Component extends DCLogic {
+renderVals() { const theme = this.props.theme ?? 'light'; return { theme, themeClass: 't-' + theme }; }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Exercise library</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.t-light{--bg:#FAF7F0;--sf:#F1EDE1;--ln:#E2DCCB;--ink:#1A1F19;--i2:#4F564D;--i3:#686E64;--pr:#1F4D3A;--onpr:#FAF7F0;--sg:#A9BBA3;--sgs:#E3EADB;--sgt:#41614A}
+.t-dark{--bg:#111512;--sf:#1A201B;--ln:#2C342D;--ink:#EDEAE1;--i2:#B0B7AB;--i3:#939A8E;--pr:#86BC97;--onpr:#0E1A12;--sg:#51695A;--sgs:#212A22;--sgt:#A3BEA4}
+.app{box-sizing:border-box;width:390px;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font:400 14px/1.45 Inter,system-ui,sans-serif;overflow:hidden}
+.app *{box-sizing:border-box}
+:where(.app) button{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;text-align:left;cursor:pointer}
+.scr{flex:1;display:flex;flex-direction:column;gap:22px;padding:28px 20px 24px}
+.row{display:flex;align-items:center;gap:12px}
+.btw{justify-content:space-between}
+.fl{flex:1;min-width:0}
+.eye{font:600 11px/1.2 Inter;letter-spacing:.12em;text-transform:uppercase;color:var(--i3)}
+.h1{font:800 32px/1.05 Manrope,sans-serif;letter-spacing:-.035em;margin:0}
+.sm{font-size:12px;color:var(--i3)}
+.ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.chip{height:40px;padding:0 16px;border-radius:20px;border:1px solid var(--ln);display:inline-flex;align-items:center;gap:6px;font:500 13px Inter;white-space:nowrap}
+.chip.on{background:var(--pr);border-color:var(--pr);color:var(--onpr)}
+.in{height:52px;border-radius:12px;border:1px solid var(--ln);background:var(--sf);padding:0 14px;display:flex;align-items:center;gap:10px;color:var(--i3)}
+.it{display:flex;align-items:center;gap:12px;min-height:64px;border-top:1px solid var(--ln)}
+.tag{font:600 10px/1 Inter;letter-spacing:.06em;text-transform:uppercase;padding:5px 7px;border-radius:5px;background:var(--sgs);color:var(--sgt)}
+</style>
+</helmet>
+<div class="app {{themeClass}}" style="height: 900px">
+<div class="scr">
+<div class="row btw"><h1 class="h1">Exercises</h1><span class="chip on"><svg class="ic" style="width:16px;height:16px" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"></path></svg>New</span></div>
+<div class="in"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 3a8 8 0 1 0 0 16 8 8 0 0 0 0-16zM21 21l-4.3-4.3"></path></svg><span>Search 150 exercises</span></div>
+<div style="display:flex;gap:8px;overflow:hidden"><span class="chip on">All</span><span class="chip">Chest</span><span class="chip">Back</span><span class="chip">Legs</span><span class="chip">Shoulders</span></div>
+<div>
+<div class="it" style="border-top:0"><div class="fl"><div>Bench press</div><div class="sm">Chest · Barbell</div></div><div style="text-align:right"><div style="font:600 13px Manrope">70 kg × 8</div><div class="sm">Best</div></div></div>
+<div class="it"><div class="fl"><div>Overhead press</div><div class="sm">Shoulders · Barbell</div></div><div style="text-align:right"><div style="font:600 13px Manrope">45 kg × 8</div><div class="sm">Best</div></div></div>
+<div class="it"><div class="fl"><div>Barbell row</div><div class="sm">Back · Barbell</div></div><div style="text-align:right"><div style="font:600 13px Manrope">65 kg × 10</div><div class="sm">Best</div></div></div>
+<div class="it"><div class="fl"><div>Goblet squat</div><div class="sm">Legs · Dumbbell</div></div><div style="text-align:right"><div style="font:600 13px Manrope">24 kg × 12</div><div class="sm">Best</div></div></div>
+<div class="it"><div class="fl"><div>Pull-up</div><div class="sm">Back · Bodyweight</div></div><div style="text-align:right"><div style="font:600 13px Manrope">6 reps</div><div class="sm">Best</div></div></div>
+<div class="it"><div class="fl"><div>Cable fly, my version</div><div class="sm">Chest · Cable</div></div><span class="tag">Mine</span></div>
+</div>
+<span class="sm" style="margin-top:auto;line-height:1.5">Instructions and equipment are optional. The library is built in and works offline.</span>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["light","dark"],"default":"light"}}'>
+class Component extends DCLogic {
+renderVals() { return { themeClass: 't-' + (this.props.theme ?? 'light') }; }
+}
+</script>
+</body>
+</html>

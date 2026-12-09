@@ -29,9 +29,9 @@ Legend: `[x]` done, `[ ]` todo.
 **Release 0.3.0. Exit gate:** Water, weight and mood logged, edited and charted over every time filter.
 
 - [x] One-tap water, custom quantity, edit and delete (daily target in settings)
-- [ ] Weigh-in from Today, BMI, 7-day average
-- [ ] Five-level mood with energy, stress and a note
-- [ ] Simple charts and time filters (7d, 30d, 90d, 6m, 1y, all, custom)
+- [x] Weigh-in from Today, BMI, 7-day average, measurements
+- [x] Five-level mood with energy, stress and a note
+- [x] Simple charts and time filters (7d, 30d, 90d, 6m, 1y, all, custom)
 
 ## Phase 3: Sleep and Workouts
 **Release 0.4.0. Exit gate:** A walk in two taps; a strength session with sets; log last night's sleep.

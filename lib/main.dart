@@ -10,6 +10,7 @@ import 'data/database.dart';
 import 'data/key_store.dart';
 import 'data/library_repository.dart';
 import 'data/log_repository.dart';
+import 'data/planner_repository.dart';
 import 'data/secure_database.dart';
 import 'settings/app_settings.dart';
 
@@ -30,7 +31,13 @@ Future<void> main() async {
   await library.seedIfEmpty();
   runApp(
     PattyApp(
-      deps: AppDeps(db: db, repo: repo, settings: settings, library: library),
+      deps: AppDeps(
+        db: db,
+        repo: repo,
+        settings: settings,
+        library: library,
+        planner: PlannerRepository(db),
+      ),
     ),
   );
 }

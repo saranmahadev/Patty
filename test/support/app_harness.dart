@@ -2,6 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:patty/app/deps.dart';
 import 'package:patty/data/library_repository.dart';
+import 'package:patty/data/planner_repository.dart';
 import 'package:patty/app/patty_app.dart';
 import 'package:patty/design/theme.dart';
 import 'package:patty/settings/app_settings.dart';
@@ -16,9 +17,11 @@ class AppHarness {
       repo: repoH.repo,
       settings: AppSettings.inMemory(),
       library: LibraryRepository(repoH.db),
+      planner: PlannerRepository(repoH.db, newId: () => 'p${++_pn}'),
     );
   }
 
+  int _pn = 0;
   final RepoHarness repoH;
   late final AppDeps deps;
 

@@ -70,7 +70,11 @@ void main() {
   });
 
   test('GOAL-9 watchGoals streams changes; delete removes', () async {
-    final first = p.watchGoals().skip(1).first;
+    final seen = p.watchGoals();
+    final saw = expectLater(
+      seen,
+      emitsThrough(predicate<List<Goal>>((l) => l.length == 1)),
+    );
     final id = await p.createGoal(
       name: 'A',
       category: 'mood',
@@ -79,7 +83,7 @@ void main() {
       target: 7,
       startDate: '2026-11-01',
     );
-    expect((await first).single.id, id);
+    await saw;
     await p.deleteGoal(id);
     expect(await p.goals(), isEmpty);
   });

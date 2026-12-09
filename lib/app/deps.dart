@@ -1,6 +1,7 @@
 import '../data/database.dart';
 import '../data/library_repository.dart';
 import '../data/log_repository.dart';
+import '../data/planner_repository.dart';
 import '../domain/log.dart';
 import '../settings/app_settings.dart';
 
@@ -11,12 +12,14 @@ class AppDeps {
     required this.repo,
     required this.settings,
     required this.library,
+    required this.planner,
   });
 
   final AppDatabase db;
   final LogRepository repo;
   final AppSettings settings;
   final LibraryRepository library;
+  final PlannerRepository planner;
 
   int get offsetMinutes => repo.now.toLocal().timeZoneOffset.inMinutes;
 

@@ -10,6 +10,7 @@ import '../domain/units.dart';
 import '../domain/calc.dart';
 import '../settings/app_settings.dart';
 import '../progress/trackers.dart';
+import '../goals/today_planner.dart';
 import 'capture_sheet.dart';
 import 'timeline.dart';
 
@@ -37,6 +38,8 @@ class TodayScreen extends StatelessWidget {
               _Overview(summary: s, deps: deps),
               const SectionTitle('Quick logging'),
               QuickLogRow(deps: deps),
+              TodayHabits(deps: deps),
+              TodayGoal(deps: deps),
               SectionTitle(
                 'Logged today',
                 trailing: Text(

@@ -52,10 +52,10 @@ Legend: `[x]` done, `[ ]` todo.
 ## Phase 5: Goals and Habits
 **Release 0.6.0. Exit gate:** A goal and a habit update from logs; streaks skip-aware.
 
-- [ ] Target, daily, weekly and consistency goals, progress from logs
-- [ ] Pause, resume, complete, goal history
-- [ ] Habits with calendar, skip, undo
-- [ ] Skip-aware streaks and completion rates
+- [x] Target, daily, weekly and consistency goals, progress from logs
+- [x] Pause, resume, complete, goal history
+- [x] Habits with calendar, skip, undo
+- [x] Skip-aware streaks and completion rates
 
 ## Phase 6: History and Insights
 **Release 0.7.0. Exit gate:** Any day opens as a full journal; insights worded as patterns.

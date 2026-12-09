@@ -102,9 +102,7 @@ class _ExerciseLibraryScreenState extends State<ExerciseLibraryScreen> {
         ),
       ),
     );
-    name.dispose();
-    equipment.dispose();
-    how.dispose();
+    // Not disposed here: the dialog is still animating out and uses them.
   }
 
   @override

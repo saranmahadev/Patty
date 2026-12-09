@@ -107,6 +107,7 @@ class _Overview extends StatelessWidget {
         case DashboardMetric.calories:
           tiles.add(
             _Tile(
+              onTap: _open(context, 'nutrition'),
               label: 'Calories',
               value: NumberFormat.decimalPattern().format(
                 summary.nutrition.kcal.round(),

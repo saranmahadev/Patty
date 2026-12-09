@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../app/deps.dart';
 import '../domain/log_type.dart';
 import '../mood/mood_screen.dart';
+import '../nutrition/nutrition_screen.dart';
 import '../sleep/sleep_screen.dart';
 import '../water/water_screen.dart';
 import '../workout/workout_screen.dart';
@@ -24,6 +25,11 @@ final Map<String, TrackerEntry> trackerScreens = {
     'Body',
     Icons.monitor_weight_outlined,
     (d) => BodyScreen(deps: d),
+  ),
+  'nutrition': TrackerEntry(
+    'Nutrition',
+    Icons.restaurant_outlined,
+    (d) => NutritionScreen(deps: d),
   ),
   'water': TrackerEntry(
     'Water',

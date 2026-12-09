@@ -242,6 +242,54 @@ class LogRepository {
     });
   }
 
+  /// Logs again every food of [meal] eaten on [fromDay], at [at] (now).
+  /// Returns how many entries were copied.
+  Future<int> repeatMeal(
+    String fromDay,
+    MealType meal, {
+    MealType? as,
+    DateTime? at,
+  }) async {
+    final src = (await between(
+      fromDay,
+      fromDay,
+      types: {LogType.food},
+    )).whereType<FoodLog>().where((l) => l.meal == meal).toList();
+    for (final l in src.reversed) {
+      await createFood(
+        meal: as ?? meal,
+        name: l.name,
+        grams: l.grams,
+        nutrition: l.nutrition,
+        foodId: l.foodId,
+        at: at,
+      );
+    }
+    return src.length;
+  }
+
+  /// Changes the quantity of a food log, scaling its nutrition to match.
+  Future<void> updateFoodGrams(String id, double grams) async {
+    if (grams <= 0) throw ArgumentError('grams');
+    final row = await (db.select(
+      db.foodLogs,
+    )..where((r) => r.logId.equals(id))).getSingle();
+    final f = grams / row.grams;
+    await db.transaction(() async {
+      await (db.update(db.foodLogs)..where((r) => r.logId.equals(id))).write(
+        FoodLogsCompanion(
+          grams: Value(grams),
+          kcal: Value(row.kcal * f),
+          protein: Value(row.protein * f),
+          carbs: Value(row.carbs * f),
+          fat: Value(row.fat * f),
+          fiber: Value(row.fiber * f),
+        ),
+      );
+      await _touch(id);
+    });
+  }
+
   // ---- update -------------------------------------------------------------
 
   Future<void> _touch(String id) =>

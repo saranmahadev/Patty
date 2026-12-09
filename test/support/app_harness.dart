@@ -1,6 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:patty/app/deps.dart';
+import 'package:patty/data/library_repository.dart';
 import 'package:patty/app/patty_app.dart';
 import 'package:patty/design/theme.dart';
 import 'package:patty/settings/app_settings.dart';
@@ -14,6 +15,7 @@ class AppHarness {
       db: repoH.db,
       repo: repoH.repo,
       settings: AppSettings.inMemory(),
+      library: LibraryRepository(repoH.db),
     );
   }
 

@@ -5,6 +5,8 @@ import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
 
 import 'app/deps.dart';
+import 'backup/backup_io.dart';
+import 'backup/backup_service.dart';
 import 'app/patty_app.dart';
 import 'data/database.dart';
 import 'data/key_store.dart';
@@ -37,6 +39,8 @@ Future<void> main() async {
         settings: settings,
         library: library,
         planner: PlannerRepository(db),
+        backup: BackupService(db, repo, library: library),
+        io: SystemBackupIo(),
       ),
     ),
   );

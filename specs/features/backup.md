@@ -16,7 +16,7 @@ Format: a JSON envelope `{format: "patty-backup", version, schemaVersion, create
 - [x] BAK-10 CSV export gives one file per tracker with local date and time, and text cells that could run as spreadsheet formulas are neutralised
 - [x] BAK-11 ZIP export holds backup.json, csv files and a README; restoring from the ZIP works
 - [x] BAK-12 Delete all data empties every table and resets settings, then the built-in foods and exercises return
-- [ ] BAK-13 The Backup screen exports and restores through a file seam, and restore asks before replacing data
-- [ ] BAK-14 The Trash screen lists deleted logs and can restore one, delete it forever, or empty the trash
-- [ ] BAK-15 Delete all data asks for confirmation and states it cannot be undone
+- [x] BAK-13 The Backup screen exports and restores through a file seam, and restore asks before replacing data
+- [x] BAK-14 The Trash screen lists deleted logs and can restore one, delete it forever, or empty the trash
+- [x] BAK-15 Delete all data asks for confirmation and states it cannot be undone
 - [?] BAK-16 Sharing a file and picking one work on a real device (needs a phone)

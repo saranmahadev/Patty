@@ -4,6 +4,7 @@ import '../app/deps.dart';
 import '../goals/goals_screen.dart';
 import '../history/history_screen.dart';
 import '../progress/progress_screen.dart';
+import '../settings/settings_screen.dart';
 import '../today/today_screen.dart';
 
 const _tabs = [
@@ -31,6 +32,7 @@ class _AppShellState extends State<AppShell> {
     1 => ProgressScreen(deps: widget.deps),
     2 => HistoryScreen(deps: widget.deps),
     3 => GoalsScreen(deps: widget.deps),
+    4 => SettingsScreen(deps: widget.deps),
     _ => Padding(
       padding: const EdgeInsets.all(20),
       child: Text(

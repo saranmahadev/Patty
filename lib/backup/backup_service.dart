@@ -315,6 +315,16 @@ class BackupService {
     return Uint8List.fromList(ZipEncoder().encode(a));
   }
 
+  /// Only the spreadsheet files, zipped.
+  Future<Uint8List> exportCsvZip() async {
+    final a = Archive();
+    for (final e in (await exportCsv()).entries) {
+      final b = utf8.encode(e.value);
+      a.addFile(ArchiveFile(e.key, b.length, b));
+    }
+    return Uint8List.fromList(ZipEncoder().encode(a));
+  }
+
   // ---- restore ------------------------------------------------------------
 
   Future<RestoreResult> restoreBytes(
@@ -414,7 +424,10 @@ class BackupService {
       final j = jsonDecode(text);
       if (j is Map<String, dynamic>) return j;
     } catch (_) {
-      throw BackupException(BackupError.corrupt, 'The file is damaged.');
+      throw BackupException(
+        BackupError.corrupt,
+        'This file is damaged or is not a Patty backup.',
+      );
     }
     throw BackupException(BackupError.notBackup, 'This is not a Patty backup.');
   }

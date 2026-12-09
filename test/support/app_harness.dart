@@ -1,27 +1,38 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:patty/app/deps.dart';
+import 'package:patty/backup/backup_service.dart';
 import 'package:patty/data/library_repository.dart';
 import 'package:patty/data/planner_repository.dart';
 import 'package:patty/app/patty_app.dart';
 import 'package:patty/design/theme.dart';
 import 'package:patty/settings/app_settings.dart';
 
+import 'fake_backup_io.dart';
 import 'repo_harness.dart';
 
 /// The real app on an in-memory database with a fixed clock.
 class AppHarness {
-  AppHarness({DateTime? start}) : repoH = RepoHarness(start: start) {
+  AppHarness({DateTime? start, FakeBackupIo? io})
+    : io = io ?? FakeBackupIo(),
+      repoH = RepoHarness(start: start) {
     deps = AppDeps(
       db: repoH.db,
       repo: repoH.repo,
       settings: AppSettings.inMemory(),
       library: LibraryRepository(repoH.db),
       planner: PlannerRepository(repoH.db, newId: () => 'p${++_pn}'),
+      backup: BackupService(
+        repoH.db,
+        repoH.repo,
+        library: LibraryRepository(repoH.db),
+      ),
+      io: this.io,
     );
   }
 
   int _pn = 0;
+  final FakeBackupIo io;
   final RepoHarness repoH;
   late final AppDeps deps;
 

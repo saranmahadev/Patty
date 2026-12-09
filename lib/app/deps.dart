@@ -1,3 +1,5 @@
+import '../backup/backup_io.dart';
+import '../backup/backup_service.dart';
 import '../data/database.dart';
 import '../data/library_repository.dart';
 import '../data/log_repository.dart';
@@ -13,6 +15,8 @@ class AppDeps {
     required this.settings,
     required this.library,
     required this.planner,
+    required this.backup,
+    required this.io,
   });
 
   final AppDatabase db;
@@ -20,6 +24,8 @@ class AppDeps {
   final AppSettings settings;
   final LibraryRepository library;
   final PlannerRepository planner;
+  final BackupService backup;
+  final BackupIo io;
 
   int get offsetMinutes => repo.now.toLocal().timeZoneOffset.inMinutes;
 

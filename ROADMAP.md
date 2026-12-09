@@ -44,10 +44,10 @@ Legend: `[x]` done, `[ ]` todo.
 ## Phase 4: Nutrition
 **Release 0.5.0. Exit gate:** Log the same breakfast in two taps; a recipe logged per serving.
 
-- [ ] Offline food database, custom foods, favourites, recents
-- [ ] Meals by type, repeat a previous meal
-- [ ] Recipes with automatic per-serving nutrition
-- [ ] Daily totals against targets
+- [x] Offline food database, custom foods, favourites, recents
+- [x] Meals by type, repeat a previous meal
+- [x] Recipes with automatic per-serving nutrition
+- [x] Daily totals against targets
 
 ## Phase 5: Goals and Habits
 **Release 0.6.0. Exit gate:** A goal and a habit update from logs; streaks skip-aware.

@@ -2,6 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:patty/app/deps.dart';
 import 'package:patty/app/patty_app.dart';
+import 'package:patty/design/theme.dart';
 import 'package:patty/settings/app_settings.dart';
 
 import 'repo_harness.dart';
@@ -25,6 +26,17 @@ class AppHarness {
     addTearDown(t.view.reset);
     await t.pumpWidget(PattyApp(deps: deps));
     await t.pump(const Duration(milliseconds: 50));
+  }
+
+  /// Pumps one screen inside the themed app (no shell).
+  Future<void> pumpScreen(WidgetTester t, Widget screen) async {
+    t.view.physicalSize = const Size(800, 2400);
+    t.view.devicePixelRatio = 1;
+    addTearDown(t.view.reset);
+    await t.pumpWidget(
+      MaterialApp(theme: pattyTheme(Brightness.light), home: screen),
+    );
+    await t.pump(const Duration(milliseconds: 100));
   }
 
   /// Runs real async work (database) inside a widget test, then settles.

@@ -18,8 +18,10 @@ void main() {
   });
 
   test('CALC-4 target progress up and down', () {
-    expect(Calc.targetProgress(start: 114, current: 95, target: 80),
-        closeTo(0.559, 0.001));
+    expect(
+      Calc.targetProgress(start: 114, current: 95, target: 80),
+      closeTo(0.559, 0.001),
+    );
     expect(Calc.targetProgress(start: 60, current: 70, target: 80), 0.5);
     expect(Calc.targetProgress(start: 114, current: 120, target: 80), 0);
   });
@@ -33,7 +35,10 @@ void main() {
   test('CALC-6 pace and volume', () {
     expect(Calc.paceMinPerKm(35, 3.5), 10);
     expect(Calc.paceMinPerKm(35, 0), isNull);
-    expect(Calc.volume([(reps: 5, weight: 60), (reps: 5, weight: 62.5)]), 612.5);
+    expect(
+      Calc.volume([(reps: 5, weight: 60), (reps: 5, weight: 62.5)]),
+      612.5,
+    );
   });
 
   test('CALC-7 std dev and mean', () {

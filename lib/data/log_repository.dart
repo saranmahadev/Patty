@@ -447,6 +447,13 @@ class LogRepository {
   Future<List<Log>> all({Set<LogType>? types}) async =>
       _hydrate(await _query(types: types).get());
 
+  /// The most recent live log of [type], or null.
+  Future<Log?> latestOf(LogType type) async {
+    final rows = await (_query(types: {type})..limit(1)).get();
+    final list = await _hydrate(rows);
+    return list.isEmpty ? null : list.first;
+  }
+
   Future<Log?> getById(String id) async {
     final rows = await (db.select(
       db.logs,

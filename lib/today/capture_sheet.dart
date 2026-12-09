@@ -6,16 +6,28 @@ import '../design/widgets.dart';
 import '../domain/log.dart';
 import '../domain/log_type.dart';
 import '../domain/summary.dart';
+import '../mood/mood_sheet.dart';
 import '../water/water_sheet.dart';
+import '../weight/measurement_sheet.dart';
+import '../weight/weight_sheet.dart';
 
 typedef Capture = Future<void> Function(BuildContext, AppDeps);
 typedef Editor = Future<void> Function(BuildContext, AppDeps, Log);
 
 /// Trackers that can be logged from Today. A type joins this map only once
 /// its screen, tests and backup exist.
-final Map<LogType, Capture> captures = {LogType.water: openWaterSheet};
+final Map<LogType, Capture> captures = {
+  LogType.weight: openWeightSheet,
+  LogType.water: openWaterSheet,
+  LogType.mood: openMoodSheet,
+};
 
-final Map<LogType, Editor> editors = {LogType.water: editWater};
+final Map<LogType, Editor> editors = {
+  LogType.weight: editWeight,
+  LogType.measurement: editMeasurement,
+  LogType.water: editWater,
+  LogType.mood: editMood,
+};
 
 const _icons = {
   LogType.water: Icons.water_drop_outlined,

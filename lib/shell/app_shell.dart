@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../app/deps.dart';
+import '../progress/progress_screen.dart';
 import '../today/today_screen.dart';
 
 const _tabs = [
@@ -25,6 +26,7 @@ class _AppShellState extends State<AppShell> {
 
   Widget _page(int i) => switch (i) {
     0 => TodayScreen(deps: widget.deps),
+    1 => ProgressScreen(deps: widget.deps),
     _ => Padding(
       padding: const EdgeInsets.all(20),
       child: Text(

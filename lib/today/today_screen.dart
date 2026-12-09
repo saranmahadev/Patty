@@ -9,6 +9,7 @@ import '../domain/summary.dart';
 import '../domain/units.dart';
 import '../domain/calc.dart';
 import '../settings/app_settings.dart';
+import '../progress/trackers.dart';
 import 'capture_sheet.dart';
 import 'timeline.dart';
 
@@ -27,14 +28,13 @@ class TodayScreen extends StatelessWidget {
         builder: (context, snap) {
           final logs = snap.data ?? const <Log>[];
           final s = DaySummary.of(logs);
-          final st = deps.settings;
           return PattyPage(
             eyebrow: 'Today',
             title: DateFormat('EEEE, MMMM d').format(parseDay(day)),
             children: [
               const Eyebrow('Daily overview'),
               const SizedBox(height: Space.m),
-              _Overview(summary: s, settings: st),
+              _Overview(summary: s, deps: deps),
               const SectionTitle('Quick logging'),
               QuickLogRow(deps: deps),
               SectionTitle(
@@ -63,9 +63,19 @@ class TodayScreen extends StatelessWidget {
 }
 
 class _Overview extends StatelessWidget {
-  const _Overview({required this.summary, required this.settings});
+  const _Overview({required this.summary, required this.deps});
   final DaySummary summary;
-  final AppSettings settings;
+  final AppDeps deps;
+
+  AppSettings get settings => deps.settings;
+
+  VoidCallback? _open(BuildContext context, String key) {
+    final e = trackerScreens[key];
+    if (e == null) return null;
+    return () =>
+        Navigator.of(context)
+            .push(MaterialPageRoute<void>(builder: (_) => e.screen(deps)));
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -76,6 +86,7 @@ class _Overview extends StatelessWidget {
         case DashboardMetric.water:
           tiles.add(
             _Tile(
+              onTap: _open(context, 'water'),
               label: 'Water',
               value: Units.waterText(
                 summary.waterMl,
@@ -130,6 +141,7 @@ class _Overview extends StatelessWidget {
         case DashboardMetric.weight:
           tiles.add(
             _Tile(
+              onTap: _open(context, 'body'),
               label: 'Weight',
               value: summary.weightKg == null
                   ? '–'
@@ -143,6 +155,7 @@ class _Overview extends StatelessWidget {
         case DashboardMetric.mood:
           tiles.add(
             _Tile(
+              onTap: _open(context, 'mood'),
               label: 'Mood',
               value: summary.moodLevel == null
                   ? '–'
@@ -172,23 +185,29 @@ class _Tile extends StatelessWidget {
     this.unit,
     this.sub,
     this.progress,
+    this.onTap,
   });
+  final VoidCallback? onTap;
   final String label, value;
   final String? unit, sub;
   final double? progress;
 
   @override
-  Widget build(BuildContext context) => Column(
-    crossAxisAlignment: CrossAxisAlignment.start,
-    children: [
-      Eyebrow(label),
-      const SizedBox(height: Space.s),
-      BigNumber(value, unit: unit, small: true),
-      if (sub != null) Text(sub!, style: Theme.of(context).textTheme.bodySmall),
-      if (progress != null) ...[
+  Widget build(BuildContext context) => InkWell(
+    onTap: onTap,
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Eyebrow(label),
         const SizedBox(height: Space.s),
-        Meter(progress!, semanticLabel: label),
+        BigNumber(value, unit: unit, small: true),
+        if (sub != null)
+          Text(sub!, style: Theme.of(context).textTheme.bodySmall),
+        if (progress != null) ...[
+          const SizedBox(height: Space.s),
+          Meter(progress!, semanticLabel: label),
+        ],
       ],
-    ],
+    ),
   );
 }

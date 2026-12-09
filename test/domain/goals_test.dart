@@ -75,26 +75,21 @@ void main() {
 
   test('GOAL-1 uses the latest weight, not the lowest', () {
     final g = goal(GoalKind.target, GoalMetric.weight, 80, baseline: 100);
-    final p = evaluateGoal(
-      g,
-      [w('2026-11-10', 90), w('2026-11-20', 95)],
-      today,
-    );
+    final p = evaluateGoal(g, [
+      w('2026-11-10', 90),
+      w('2026-11-20', 95),
+    ], today);
     expect(p.current, 95);
   });
 
   test('GOAL-2 daily goal: today against target and days met in 7', () {
     final g = goal(GoalKind.daily, GoalMetric.water, 2500, category: 'water');
-    final p = evaluateGoal(
-      g,
-      [
-        water(today, 1800),
-        water('2026-11-21', 2500),
-        water('2026-11-20', 3000),
-        water('2026-11-10', 9000),
-      ],
-      today,
-    );
+    final p = evaluateGoal(g, [
+      water(today, 1800),
+      water('2026-11-21', 2500),
+      water('2026-11-20', 3000),
+      water('2026-11-10', 9000),
+    ], today);
     expect(p.current, 1800);
     expect(p.percent, 72);
     expect(p.daysMet, 2);
@@ -107,7 +102,10 @@ void main() {
       100,
       category: 'nutrition',
     );
-    final p = evaluateGoal(g, [food(today, 40, 300), food(today, 35, 200)], today);
+    final p = evaluateGoal(g, [
+      food(today, 40, 300),
+      food(today, 35, 200),
+    ], today);
     expect(p.current, 75);
   });
 
@@ -119,11 +117,10 @@ void main() {
       category: 'water',
       start: '2026-11-21',
     );
-    final p = evaluateGoal(
-      g,
-      [water(today, 2000), water('2026-11-20', 2000)],
-      today,
-    );
+    final p = evaluateGoal(g, [
+      water(today, 2000),
+      water('2026-11-20', 2000),
+    ], today);
     expect(p.daysMet, 1);
   });
 
@@ -141,17 +138,12 @@ void main() {
   });
 
   test('GOAL-4 consistency counts distinct days with a log', () {
-    final g = goal(
-      GoalKind.consistency,
-      GoalMetric.days,
-      7,
-      category: 'mood',
-    );
-    final p = evaluateGoal(
-      g,
-      [mood(today), mood(today), mood('2026-11-21')],
-      today,
-    );
+    final g = goal(GoalKind.consistency, GoalMetric.days, 7, category: 'mood');
+    final p = evaluateGoal(g, [
+      mood(today),
+      mood(today),
+      mood('2026-11-21'),
+    ], today);
     expect(p.current, 2);
   });
 

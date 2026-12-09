@@ -11,7 +11,7 @@ Six health dimensions, one personal health record that never leaves your phone.
 | **Body** weight and measurements | **Nutrition** food and recipes | **Water** hydration |
 | **Sleep** duration and quality | **Activity** workouts and exercise | **Mood** emotional wellbeing |
 
-> **Status: scaffold.** The project skeleton, data model, calculation engine and complete UI design are in place. Features are being built phase by phase, see [ROADMAP.md](ROADMAP.md). Nothing has been compiled or run yet.
+> **Status: scaffold.** The earlier app scaffold and UI designs have been removed and the project is being restarted. See [ROADMAP.md](ROADMAP.md).
 
 ---
 
@@ -50,9 +50,7 @@ Philosophy **Quiet Precision**, visual style **Swiss editorial minimalism**.
 
 Measurements come first. Hairlines replace cards. One accent colour. No health score.
 
-All 37 screens are designed, light and dark, with realistic example data:
-[`docs/design/`](docs/design). The sources are `.dc.html` artboards plus `canvas.json`, which holds the layout. They open in the Claude Design canvas. The design tokens used by the app live in
-[`app/src/main/kotlin/com/patty/app/ui/theme/Theme.kt`](app/src/main/kotlin/com/patty/app/ui/theme/Theme.kt).
+The earlier screen designs have been removed.
 
 | Row | Screens |
 |---|---|

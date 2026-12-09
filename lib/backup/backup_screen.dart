@@ -139,6 +139,7 @@ class _BackupScreenState extends State<BackupScreen> {
         try {
           final r = await deps.backup.restoreBytes(bytes, passphrase: pass);
           if (r.settings != null) await deps.settings.restoreFrom(r.settings!);
+          await deps.reminders.syncAll();
           return 'Restored ${r.rows} records.';
         } on BackupException catch (e) {
           if (e.kind != BackupError.needsPassphrase &&
@@ -165,6 +166,7 @@ class _BackupScreenState extends State<BackupScreen> {
     await _run(() async {
       await deps.backup.deleteAll();
       await deps.settings.reset();
+      await deps.reminders.syncAll();
       return 'All data deleted.';
     });
   }

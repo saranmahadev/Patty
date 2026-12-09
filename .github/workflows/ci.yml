@@ -20,3 +20,5 @@ jobs:
       - run: dart run tool/check_manifest.dart
       - run: scripts/spec_check.sh
       - run: flutter build apk --debug
+      - run: flutter build apk --release
+      - run: scripts/check_apk_permissions.sh build/app/outputs/flutter-apk/app-release.apk

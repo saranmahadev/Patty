@@ -17,6 +17,8 @@ import 'data/secure_database.dart';
 import 'lock/biometric_auth.dart';
 import 'lock/lock_service.dart';
 import 'lock/secret_store.dart';
+import 'reminders/reminder_scheduler.dart';
+import 'reminders/reminder_service.dart';
 import 'settings/app_settings.dart';
 
 Future<void> main() async {
@@ -36,6 +38,12 @@ Future<void> main() async {
   await library.seedIfEmpty();
   final lock = LockService(SecureSecretStore(), LocalAuthBiometrics());
   await lock.load();
+  final planner = PlannerRepository(db);
+  final reminders = ReminderService(
+    settings,
+    planner,
+    LocalNotificationsScheduler(),
+  );
   runApp(
     PattyApp(
       deps: AppDeps(
@@ -43,10 +51,11 @@ Future<void> main() async {
         repo: repo,
         settings: settings,
         library: library,
-        planner: PlannerRepository(db),
+        planner: planner,
         backup: BackupService(db, repo, library: library),
         io: SystemBackupIo(),
         lock: lock,
+        reminders: reminders,
       ),
     ),
   );

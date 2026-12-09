@@ -43,6 +43,7 @@ class _NewHabitScreenState extends State<NewHabitScreen> {
       );
     } else {
       await p.updateHabit(h.id, name: name, icon: _icon, timesPerWeek: _times);
+      await widget.deps.reminders.syncHabit(h.id);
     }
     if (mounted) Navigator.pop(context);
   }

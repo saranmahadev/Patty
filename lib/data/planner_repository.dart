@@ -166,6 +166,12 @@ class PlannerRepository {
     ),
   );
 
+  /// Sets or clears (null) a habit's daily reminder time.
+  Future<void> setHabitReminder(String id, int? minutes) =>
+      (db.update(db.habits)..where((h) => h.id.equals(id))).write(
+        HabitsCompanion(reminderMinutes: Value(minutes)),
+      );
+
   Future<void> archiveHabit(String id, {bool archived = true}) =>
       (db.update(db.habits)..where((h) => h.id.equals(id))).write(
         HabitsCompanion(

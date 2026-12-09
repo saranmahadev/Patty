@@ -15,6 +15,34 @@ class ChartSeries {
   final bool dashed, dots;
 }
 
+/// A spoken summary of a line chart: how many points, the latest, lowest
+/// and highest value.
+String lineSummary(List<ChartSeries> series, String Function(double) f) {
+  final pts = series.isEmpty ? const <Offset>[] : series.first.points;
+  if (pts.isEmpty) return 'No data';
+  final ys = pts.map((p) => p.dy);
+  final lo = ys.reduce((a, b) => a < b ? a : b);
+  final hi = ys.reduce((a, b) => a > b ? a : b);
+  return '${pts.length} points, latest ${f(pts.last.dy)}, '
+      'lowest ${f(lo)}, highest ${f(hi)}';
+}
+
+/// A spoken summary of a bar chart.
+String barSummary(List<double> values, List<String> labels) {
+  if (values.isEmpty) return 'No data';
+  var hi = 0;
+  for (var i = 1; i < values.length; i++) {
+    if (values[i] > values[hi]) hi = i;
+  }
+  String n(double v) =>
+      v.toStringAsFixed(v.abs() >= 100 ? 0 : 1).replaceAll(RegExp(r'\.0$'), '');
+  final at = hi < labels.length && labels[hi].isNotEmpty
+      ? ' on ${labels[hi]}'
+      : '';
+  return '${values.length} bars, latest ${n(values.last)}, '
+      'highest ${n(values[hi])}$at';
+}
+
 /// A quiet line chart: hairline grid, labelled ends, optional target rule.
 class PattyLineChart extends StatelessWidget {
   const PattyLineChart({
@@ -40,6 +68,7 @@ class PattyLineChart extends StatelessWidget {
     final style = Theme.of(context).textTheme.bodySmall!;
     return Semantics(
       label: semanticLabel ?? 'Line chart',
+      value: lineSummary(series, format),
       child: ExcludeSemantics(
         child: SizedBox(
           height: height,
@@ -164,6 +193,7 @@ class PattyBarChart extends StatelessWidget {
     final style = Theme.of(context).textTheme.bodySmall!;
     return Semantics(
       label: semanticLabel ?? 'Bar chart',
+      value: barSummary(values, labels),
       child: ExcludeSemantics(
         child: SizedBox(
           height: height,

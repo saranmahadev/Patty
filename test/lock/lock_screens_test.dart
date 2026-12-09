@@ -1,6 +1,6 @@
 import 'package:flutter/widgets.dart' show AppLifecycleState;
 import 'package:flutter_test/flutter_test.dart';
-import 'package:material_ui/material_ui.dart' show FilledButton, Switch;
+import 'package:material_ui/material_ui.dart' show FilledButton, SwitchListTile;
 
 import '../support/app_harness.dart';
 
@@ -136,7 +136,7 @@ void main() {
     h.bio.has = false;
     await h.run(t, () async => h.deps.lock.setPin('4821'));
     await _openLock(h, t);
-    await t.tap(find.byType(Switch));
+    await t.tap(find.widgetWithText(SwitchListTile, 'Fingerprint or face'));
     await h.run(t, () async {});
     expect(find.textContaining('not set up'), findsOneWidget);
     expect(h.deps.lock.biometricsEnabled, isFalse);

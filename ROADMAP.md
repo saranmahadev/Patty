@@ -75,11 +75,11 @@ Legend: `[x]` done, `[ ]` todo.
 ## Phase 8: Polish and release
 **Release 0.9.0. Exit gate:** All spec screens reachable in light and dark; release build.
 
-- [ ] Optional reminders, off by default
-- [ ] Metric and imperial units
-- [ ] Customisable dashboard
-- [ ] Accessibility pass, release build
-- [ ] Optional Health Connect
+- [x] Optional reminders, off by default
+- [x] Metric and imperial units
+- [x] Customisable dashboard
+- [x] Accessibility pass, release build
+- [x] Optional Health Connect: decided out of 1.0 (`specs/decisions/0004-health-connect.md`); Settings explains why
 
 ## Open decisions
 - Licence

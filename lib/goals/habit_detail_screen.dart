@@ -75,6 +75,7 @@ class _HabitDetailScreenState extends State<HabitDetailScreen> {
                           h.id,
                           archived: !h.archived,
                         );
+                        await deps.reminders.syncHabit(h.id);
                         if (context.mounted && !h.archived) {
                           Navigator.pop(context);
                         }

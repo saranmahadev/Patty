@@ -36,10 +36,10 @@ Legend: `[x]` done, `[ ]` todo.
 ## Phase 3: Sleep and Workouts
 **Release 0.4.0. Exit gate:** A walk in two taps; a strength session with sets; log last night's sleep.
 
-- [ ] One-entry sleep log, log last night, consistency
-- [ ] Quick cardio (a walk in two taps) with calculated pace
-- [ ] Strength sets, templates, repeat last workout
-- [ ] Exercise library
+- [x] One-entry sleep log, log last night, consistency
+- [x] Quick cardio (a walk in two taps) with calculated pace
+- [x] Strength sets, templates, repeat last workout
+- [x] Exercise library
 
 ## Phase 4: Nutrition
 **Release 0.5.0. Exit gate:** Log the same breakfast in two taps; a recipe logged per serving.

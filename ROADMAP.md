@@ -1,11 +1,15 @@
 # Roadmap
 
+Built like Moment: each phase is a release (0.N.0) with an exit gate, built test-first (see [PROCESS.md](PROCESS.md)).
+
 Nine phases. A phase is done when every criterion in its specs is `done` and the gate in [PROCESS.md](PROCESS.md) passes. Finished phases are tagged `phase-N`.
 
 Legend: `[x]` done, `[ ]` todo.
 
 ## Phase 0: Foundation
-- [x] Flutter project (Android), Drift/SQLite, minimal dependencies
+**Release 0.1.0. Exit gate:** Builds; encrypted database opens only with its key.
+
+- [x] Flutter project (Android), Drift on encrypted SQLite (SQLite3 Multiple Ciphers), Moment-style layout
 - [x] Quiet Precision theme, light and dark, fonts bundled
 - [x] Five-tab shell
 - [x] Pure calculation library with tests
@@ -13,47 +17,64 @@ Legend: `[x]` done, `[ ]` todo.
 - [x] Debug APK builds
 
 ## Phase 1: Moments and Today
-- [ ] Moment record that every tracker feeds
-- [ ] Fast-capture sheet with one tap per tracker
-- [ ] Today timeline with daily totals
-- [ ] Today screen matching the design, light and dark
+**Release 0.2.0. Exit gate:** Log water from Today and see it on the timeline; delete with undo.
+
+- [x] `log` table plus typed detail tables; repository with injected clock and ids
+- [x] Settings (units, targets, theme, dashboard)
+- [x] Fast-capture row with one tap per tracker (trackers join as they are built)
+- [x] Today timeline with daily totals, tap to edit or delete, undo from Trash
+- [?] Today screen matching the design, light and dark (needs a visual check)
 
 ## Phase 2: Water, Weight and Mood
-- [ ] One-tap water, custom quantity, edit and delete, daily target
+**Release 0.3.0. Exit gate:** Water, weight and mood logged, edited and charted over every time filter.
+
+- [x] One-tap water, custom quantity, edit and delete (daily target in settings)
 - [ ] Weigh-in from Today, BMI, 7-day average
 - [ ] Five-level mood with energy, stress and a note
 - [ ] Simple charts and time filters (7d, 30d, 90d, 6m, 1y, all, custom)
 
 ## Phase 3: Sleep and Workouts
+**Release 0.4.0. Exit gate:** A walk in two taps; a strength session with sets; log last night's sleep.
+
 - [ ] One-entry sleep log, log last night, consistency
 - [ ] Quick cardio (a walk in two taps) with calculated pace
 - [ ] Strength sets, templates, repeat last workout
 - [ ] Exercise library
 
 ## Phase 4: Nutrition
+**Release 0.5.0. Exit gate:** Log the same breakfast in two taps; a recipe logged per serving.
+
 - [ ] Offline food database, custom foods, favourites, recents
 - [ ] Meals by type, repeat a previous meal
 - [ ] Recipes with automatic per-serving nutrition
 - [ ] Daily totals against targets
 
 ## Phase 5: Goals and Habits
+**Release 0.6.0. Exit gate:** A goal and a habit update from logs; streaks skip-aware.
+
 - [ ] Target, daily, weekly and consistency goals, progress from logs
 - [ ] Pause, resume, complete, goal history
 - [ ] Habits with calendar, skip, undo
 - [ ] Skip-aware streaks and completion rates
 
 ## Phase 6: History and Insights
+**Release 0.7.0. Exit gate:** Any day opens as a full journal; insights worded as patterns.
+
 - [ ] Unified calendar and day journal
 - [ ] Per-tracker progress views
 - [ ] Cross-tracker observations (worded as patterns, not causes)
 
 ## Phase 7: Data ownership
+**Release 0.8.0. Exit gate:** Backup restores everything on a fresh install; app lock works.
+
 - [ ] JSON backup and restore with schema version and checksum
 - [ ] CSV export, ZIP package
 - [ ] Delete a record, delete everything
 - [ ] App lock with biometrics, encrypted database
 
 ## Phase 8: Polish and release
+**Release 0.9.0. Exit gate:** All spec screens reachable in light and dark; release build.
+
 - [ ] Optional reminders, off by default
 - [ ] Metric and imperial units
 - [ ] Customisable dashboard

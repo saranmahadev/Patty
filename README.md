@@ -33,14 +33,14 @@ Quiet Precision: Swiss editorial minimalism. Warm Ivory background, Forest Green
 
 ## Stack
 
-Flutter (Android first), Drift over SQLite, pure-Dart calculations. No network permission. Dependencies are kept to a minimum: `drift`, `sqlite3_flutter_libs`, `path_provider`, `path`, `intl`, `material_ui`.
+Flutter (Android first), Drift on encrypted SQLite (SQLite3 Multiple Ciphers), pure-Dart calculations. No network permission. Architecture and workflow follow the sibling project Moment; see [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md).
 
 ## Repository layout
 
 ```
 lib/
-  core/      theme, database, shared helpers
-  domain/    pure calculations (no Flutter, no I/O)
+  app/ shell/ design/ data/ settings/
+  domain/    Log, calculations, units (no Flutter, no I/O)
   features/  one folder per feature (shell, water, weight, ...)
 specs/       the application, described: product, design, data, features
 test/        tests named after spec criteria
@@ -51,7 +51,7 @@ scripts/     spec and quality checks
 
 ```bash
 flutter pub get
-dart run build_runner build   # generates the Drift code
+dart run build_runner build --delete-conflicting-outputs
 flutter analyze && flutter test
 flutter build apk --debug
 ```

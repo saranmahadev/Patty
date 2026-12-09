@@ -1,50 +1,56 @@
 # Process
 
-The specs describe the application. Code follows the specs. Git records both.
+Specs describe the application, tests pin the behaviour, code follows. This is modelled on the working agreement of the sibling project Moment: strict test-first, small slices, a gate before every phase closes.
 
 ## The loop (one pass per slice)
 
 A slice is the smallest usable piece, for example "log water and see today's total".
 
-1. **Spec.** Write or update the spec in `specs/`. Commit it alone: `spec(water): ...`.
-2. **Test.** Write tests named after the criterion IDs (`WAT-1`, `WAT-2`, ...).
-3. **Build.** Implement in Flutter. Calculations stay in `lib/domain`, pure Dart.
-4. **Gate.** All must pass:
-   - `flutter analyze` with no issues
+1. **Spec.** Write or update the feature spec in `specs/features/`. Commit alone: `spec(water): ...`.
+2. **Red.** Write the tests, named after the criterion IDs (`WAT-1`, ...). Commit: `test(water): ...`. This commit is allowed to fail.
+3. **Green.** Write the least code that passes. Commit: `feat(water): ...`, with the criteria ticked `[x]` in the spec and the roadmap updated. Refactors get their own `refactor:` commit and never change behaviour.
+4. **Gate.** Before pushing, all of these pass:
+   - `dart format --set-exit-if-changed lib test tool`
+   - `flutter analyze` (no issues)
    - `flutter test`
-   - `flutter build apk --debug`
-   - `scripts/spec_check.sh` (every `done` criterion has a test)
-5. **Close.** Mark the criteria `done` in the spec, tick the roadmap, commit `feat(water): ...`, push.
-6. **Check design.** Compare against the board in `specs/design`, light and dark.
+   - `dart run tool/check_manifest.dart`
+   - `scripts/spec_check.sh` (every `[x]` criterion has a test)
+5. **Push** after each green slice.
 
-If code must differ from a spec, change the spec first in its own commit. They never disagree.
+If the code must differ from a spec, change the spec first in its own commit. They never disagree.
 
 ## Spec format
 
-Each feature file has: purpose, screens, data, edge cases and numbered criteria.
+Each feature file: purpose, screens, data, edge cases, numbered criteria.
 
 ```
-- [x] WAT-1 One tap on 250 ml adds a 250 ml entry and updates the total
+- [x] WAT-1 One tap on a serving logs it and the total updates
 - [ ] WAT-2 ...
 ```
 
-`[x]` done, `[ ]` todo, `[?]` implemented but unverified (needs a device).
+`[x]` done and tested, `[ ]` todo, `[?]` built but unverified (needs a device, an emulator or a real person).
+
+## Phase exit gate
+
+A phase closes only when its exit gate in `ROADMAP.md` is met and the full gate above passes, plus `flutter build apk --debug`. Then: update `CHANGELOG.md`, tag `phase-N` (tags may not reach the remote from this environment; say so in the report), and report: what works, what the tests cover, what is `[?]`.
 
 ## Git
 
-- Branch: `claude/health-tracker-design-ku0kwb`. No other branch, no pull request, merge or force-push without being asked.
-- Small commits with prefixes: `spec`, `feat`, `test`, `fix`, `chore`, `docs`.
-- Push after every slice. Tag each finished phase `phase-N`.
+- One branch: `claude/health-tracker-design-ku0kwb`. No other branch, pull request, merge or force-push unless asked.
+- Conventional Commits: `type(scope): summary`, imperative, 72 characters or fewer. Types: `feat fix test refactor spec docs chore ci build`.
+- Never commit generated `*.g.dart` files, keys, user data.
+
+## Rules (enforced by tests where possible)
+
+- No network permission, analytics or tracking. `tool/check_manifest.dart` and `PRIV-*` tests guard it.
+- Screens never write a colour; they read `PattyTokens`.
+- A screen reads a page, a date window or a count, never every log to show a few.
+- Every number on screen comes from stored data; every device-facing package sits behind an interface with a fake in `test/`.
+- A new log type goes into backup, export, history and Trash before it is offered in the capture sheet.
+- Migrations are additive; never drop user tables.
+- Insights are observations, never causes or medical claims. No health score.
+- Anything not verifiable here (device, biometrics) is marked `[?]`.
 
 ## Checkpoints
 
-- Report after each phase: what works, what the tests cover, what could not be verified.
-- Stop and ask only at the end of a phase or for a real decision, recorded in `specs/decisions/`.
-
-## Rules
-
-- No feature outside the roadmap without asking.
-- Every number on screen comes from stored data.
-- No network permission, analytics or tracking libraries.
-- Migrations never drop user data.
-- Anything that cannot be verified here (device, biometrics) is marked `[?]`.
+Report at the end of each phase. Stop and ask only for real decisions, recorded in `specs/decisions/`.

@@ -1,29 +1,39 @@
 # Architecture
 
-Flutter, Android first. Clean layering, kept small.
+Flutter, Android first. Layout and discipline follow the sibling project Moment. See `docs/ARCHITECTURE.md` for the code map.
 
 ```
 lib/
-  core/theme    tokens and ThemeData
-  core/db       Drift database, tables, migrations
-  domain/       pure calculations (no Flutter, no I/O)
-  features/*    UI + state per feature
+  app/        start-up wiring (AppDeps), PattyApp
+  shell/      the five-destination shell
+  design/     PattyTokens (ThemeExtension), theme, shared widgets
+  data/       tables, AppDatabase, LogRepository, key store, encrypted opener
+  domain/     Log, Calc, DaySummary, Units (pure, no Flutter)
+  settings/   AppSettings (JSON), preferences and targets
+  <feature>/  today, water, weight, mood, ... one folder each
 ```
 
-- **Presentation:** widgets per feature; state held with Flutter built-ins (`ValueNotifier`, `StreamBuilder`) over Drift streams.
-- **Domain:** `calc.dart` and later pure rules (goals, streaks, insights).
-- **Data:** Drift/SQLite on device. No network code.
+State is held with Flutter built-ins (`StreamBuilder` over Drift streams, `ListenableBuilder` over `AppSettings`). Dependencies are passed through constructors (`AppDeps`), with interfaces ("seams") and fakes for anything device-facing.
 
-## Dependencies (kept minimal)
+## Dependencies
 | Package | Why |
 |---|---|
-| drift, drift_dev, build_runner | typed SQLite with migrations and streams |
-| sqlite3_flutter_libs | bundled SQLite |
-| path_provider, path | database location |
-| intl | dates and number formatting |
-| material_ui | Material components (`flutter/material.dart` is deprecated) |
+| drift, drift_dev, build_runner | typed SQLite, migrations, streams |
+| sqlite3 (+ `hooks: user_defines: sqlite3: source: sqlite3mc`) | SQLite3 Multiple Ciphers: encrypted database. Do not add sqlite3_flutter_libs beside it |
+| flutter_secure_storage | database key and PIN hash in the Keystore |
+| uuid | log ids |
+| path, path_provider | file locations |
+| intl | date and number formatting |
+| material_ui | Material widgets (`flutter/material.dart` is deprecated in this Flutter) |
+| crypto, cryptography | backup checksums and passphrase-protected backups (Phase 7) |
+| archive | ZIP backup (Phase 7) |
+| share_plus, file_selector | hand a backup to the user; pick one to restore (Phase 7) |
+| local_auth | biometric unlock (Phase 7) |
+| flutter_local_notifications, timezone, flutter_timezone | optional reminders (Phase 8) |
 
-Not used on purpose: state-management frameworks, analytics, networking, Firebase. Revisit when a feature needs one and record why here.
+Dev: flutter_lints, fake_async.
+
+Not used on purpose: state-management frameworks, analytics, networking, Firebase.
 
 ## Decisions pending
-Encryption (Phase 7), food dataset (Phase 4), licence. See `decisions/`.
+Food dataset (Phase 4), licence. See `decisions/`.

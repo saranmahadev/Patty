@@ -5,6 +5,7 @@ import '../backup/backup_screen.dart';
 import '../backup/trash_screen.dart';
 import '../design/tokens.dart';
 import '../design/widgets.dart';
+import '../lock/app_lock_screen.dart';
 
 /// The Settings tab.
 class SettingsScreen extends StatelessWidget {
@@ -22,7 +23,14 @@ class SettingsScreen extends StatelessWidget {
       eyebrow: 'Settings',
       title: 'Settings',
       children: [
-        const Eyebrow('Data'),
+        const Eyebrow('Privacy'),
+        PattyRow(
+          title: 'App lock',
+          subtitle: 'PIN and fingerprint or face',
+          trailing: chevron,
+          onTap: () => _open(context, AppLockScreen(deps: deps)),
+        ),
+        const SectionTitle('Data'),
         PattyRow(
           title: 'Backup and export',
           subtitle: 'JSON, ZIP, CSV, restore and delete all',

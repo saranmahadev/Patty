@@ -67,10 +67,10 @@ Legend: `[x]` done, `[ ]` todo.
 ## Phase 7: Data ownership
 **Release 0.8.0. Exit gate:** Backup restores everything on a fresh install; app lock works.
 
-- [ ] JSON backup and restore with schema version and checksum
-- [ ] CSV export, ZIP package
-- [ ] Delete a record, delete everything
-- [ ] App lock with biometrics, encrypted database
+- [x] JSON backup and restore with schema version and checksum
+- [x] CSV export, ZIP package
+- [x] Delete a record, delete everything
+- [x] App lock with biometrics, encrypted database
 
 ## Phase 8: Polish and release
 **Release 0.9.0. Exit gate:** All spec screens reachable in light and dark; release build.

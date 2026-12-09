@@ -1,27 +1,15 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:patty/lock/biometric_auth.dart';
 import 'package:patty/lock/lock_service.dart';
 import 'package:patty/lock/secret_store.dart';
 
-class FakeBio implements BiometricAuth {
-  FakeBio({this.has = true, this.pass = true});
-  bool has, pass;
-  @override
-  Future<bool> available() async => has;
-  @override
-  Future<bool> authenticate(String reason) async => pass;
-}
+import '../support/fake_bio.dart';
 
 void main() {
   late MemorySecretStore store;
   late FakeBio bio;
   late DateTime now;
-  LockService make() => LockService(
-    store,
-    bio,
-    clock: () => now,
-    iterations: 1000,
-  );
+  LockService make() =>
+      LockService(store, bio, clock: () => now, iterations: 1000);
 
   setUp(() {
     store = MemorySecretStore();
@@ -64,34 +52,37 @@ void main() {
     expect(s.locked, isFalse);
   });
 
-  test('LOCK-4 five wrong PINs start a growing wait, capped at 15 minutes', () async {
-    final s = make();
-    await s.setPin('4821');
-    s.lock();
-    for (var i = 0; i < 4; i++) {
-      expect((await s.unlock('0000')).waitSeconds, 0);
-    }
-    expect((await s.unlock('0000')).waitSeconds, 30);
-    // During the wait even the right PIN is refused.
-    final during = await s.unlock('4821');
-    expect(during.ok, isFalse);
-    expect(during.waitSeconds, 30);
-    now = now.add(const Duration(seconds: 31));
-    expect((await s.unlock('0000')).waitSeconds, 60);
-    now = now.add(const Duration(seconds: 61));
-    expect((await s.unlock('0000')).waitSeconds, 120);
-    for (var i = 0; i < 10; i++) {
+  test(
+    'LOCK-4 five wrong PINs start a growing wait, capped at 15 minutes',
+    () async {
+      final s = make();
+      await s.setPin('4821');
+      s.lock();
+      for (var i = 0; i < 4; i++) {
+        expect((await s.unlock('0000')).waitSeconds, 0);
+      }
+      expect((await s.unlock('0000')).waitSeconds, 30);
+      // During the wait even the right PIN is refused.
+      final during = await s.unlock('4821');
+      expect(during.ok, isFalse);
+      expect(during.waitSeconds, 30);
+      now = now.add(const Duration(seconds: 31));
+      expect((await s.unlock('0000')).waitSeconds, 60);
+      now = now.add(const Duration(seconds: 61));
+      expect((await s.unlock('0000')).waitSeconds, 120);
+      for (var i = 0; i < 10; i++) {
+        now = now.add(const Duration(minutes: 20));
+        await s.unlock('0000');
+      }
       now = now.add(const Duration(minutes: 20));
-      await s.unlock('0000');
-    }
-    now = now.add(const Duration(minutes: 20));
-    expect((await s.unlock('0000')).waitSeconds, 900);
-    now = now.add(const Duration(minutes: 16));
-    expect((await s.unlock('4821')).ok, isTrue);
-    // A right PIN resets the count.
-    s.lock();
-    expect((await s.unlock('0000')).waitSeconds, 0);
-  });
+      expect((await s.unlock('0000')).waitSeconds, 900);
+      now = now.add(const Duration(minutes: 16));
+      expect((await s.unlock('4821')).ok, isTrue);
+      // A right PIN resets the count.
+      s.lock();
+      expect((await s.unlock('0000')).waitSeconds, 0);
+    },
+  );
 
   test('LOCK-4 restarting the app does not reset the wait', () async {
     final s = make();
@@ -115,25 +106,28 @@ void main() {
     expect(next.locked, isTrue);
   });
 
-  test('LOCK-6 a long trip to the background locks, a short one does not', () async {
-    final s = make();
-    await s.setPin('4821');
-    await s.unlock('4821');
-    await s.setDelay(30);
-    s.backgrounded();
-    now = now.add(const Duration(seconds: 10));
-    s.resumed();
-    expect(s.locked, isFalse);
-    s.backgrounded();
-    now = now.add(const Duration(seconds: 40));
-    s.resumed();
-    expect(s.locked, isTrue);
-    await s.unlock('4821');
-    await s.setDelay(0);
-    s.backgrounded();
-    s.resumed();
-    expect(s.locked, isTrue);
-  });
+  test(
+    'LOCK-6 a long trip to the background locks, a short one does not',
+    () async {
+      final s = make();
+      await s.setPin('4821');
+      await s.unlock('4821');
+      await s.setDelay(30);
+      s.backgrounded();
+      now = now.add(const Duration(seconds: 10));
+      s.resumed();
+      expect(s.locked, isFalse);
+      s.backgrounded();
+      now = now.add(const Duration(seconds: 40));
+      s.resumed();
+      expect(s.locked, isTrue);
+      await s.unlock('4821');
+      await s.setDelay(0);
+      s.backgrounded();
+      s.resumed();
+      expect(s.locked, isTrue);
+    },
+  );
 
   test('LOCK-6 with the lock off nothing locks', () async {
     final s = make();
@@ -171,19 +165,22 @@ void main() {
     expect(s.locked, isTrue);
   });
 
-  test('LOCK-8 turning off or changing the PIN needs the current PIN', () async {
-    final s = make();
-    await s.setPin('4821');
-    expect(await s.disable('0000'), isFalse);
-    expect(s.enabled, isTrue);
-    expect(await s.changePin('0000', '5555'), isFalse);
-    expect(await s.changePin('4821', '5555'), isTrue);
-    s.lock();
-    expect((await s.unlock('4821')).ok, isFalse);
-    expect((await s.unlock('5555')).ok, isTrue);
-    expect(await s.disable('5555'), isTrue);
-    expect(s.enabled, isFalse);
-    expect(s.locked, isFalse);
-    expect(await store.read(LockService.storageKey), isNull);
-  });
+  test(
+    'LOCK-8 turning off or changing the PIN needs the current PIN',
+    () async {
+      final s = make();
+      await s.setPin('4821');
+      expect(await s.disable('0000'), isFalse);
+      expect(s.enabled, isTrue);
+      expect(await s.changePin('0000', '5555'), isFalse);
+      expect(await s.changePin('4821', '5555'), isTrue);
+      s.lock();
+      expect((await s.unlock('4821')).ok, isFalse);
+      expect((await s.unlock('5555')).ok, isTrue);
+      expect(await s.disable('5555'), isTrue);
+      expect(s.enabled, isFalse);
+      expect(s.locked, isFalse);
+      expect(await store.read(LockService.storageKey), isNull);
+    },
+  );
 }

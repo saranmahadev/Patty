@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- Phase 7: JSON, passphrase-protected, CSV and ZIP backup with checksummed all-or-nothing restore; trash and delete-all; optional app lock with PIN, wait after wrong tries, biometrics and background lock; Settings tab.
 - Phase 6: unified History calendar and day journal; Insights with five cross-tracker observations worded as patterns, each stating its data and minimum.
 - Phase 5: goals (target, daily, weekly, consistency) that update from logs with pause, resume, complete and history; habits with a calendar, skip, undo, archive and skip-aware streaks; Today shows habits and the active goal.
 - Phase 0: Flutter project, Quiet Precision theme, calculation library.

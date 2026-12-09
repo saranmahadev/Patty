@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../design/theme.dart';
+import '../lock/lock_gate.dart';
 import '../settings/app_settings.dart';
 import '../shell/app_shell.dart';
 import 'deps.dart';
@@ -22,6 +23,8 @@ class PattyApp extends StatelessWidget {
         ThemePref.dark => ThemeMode.dark,
         ThemePref.system => ThemeMode.system,
       },
+      builder: (context, child) =>
+          LockGate(lock: deps.lock, child: child ?? const SizedBox()),
       home: AppShell(deps: deps),
     ),
   );

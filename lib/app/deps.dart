@@ -4,6 +4,7 @@ import '../data/database.dart';
 import '../data/library_repository.dart';
 import '../data/log_repository.dart';
 import '../data/planner_repository.dart';
+import '../lock/lock_service.dart';
 import '../domain/log.dart';
 import '../settings/app_settings.dart';
 
@@ -17,6 +18,7 @@ class AppDeps {
     required this.planner,
     required this.backup,
     required this.io,
+    required this.lock,
   });
 
   final AppDatabase db;
@@ -26,6 +28,7 @@ class AppDeps {
   final PlannerRepository planner;
   final BackupService backup;
   final BackupIo io;
+  final LockService lock;
 
   int get offsetMinutes => repo.now.toLocal().timeZoneOffset.inMinutes;
 

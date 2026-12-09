@@ -14,6 +14,9 @@ import 'data/library_repository.dart';
 import 'data/log_repository.dart';
 import 'data/planner_repository.dart';
 import 'data/secure_database.dart';
+import 'lock/biometric_auth.dart';
+import 'lock/lock_service.dart';
+import 'lock/secret_store.dart';
 import 'settings/app_settings.dart';
 
 Future<void> main() async {
@@ -31,6 +34,8 @@ Future<void> main() async {
   await repo.purgeExpired();
   final library = LibraryRepository(db);
   await library.seedIfEmpty();
+  final lock = LockService(SecureSecretStore(), LocalAuthBiometrics());
+  await lock.load();
   runApp(
     PattyApp(
       deps: AppDeps(
@@ -41,6 +46,7 @@ Future<void> main() async {
         planner: PlannerRepository(db),
         backup: BackupService(db, repo, library: library),
         io: SystemBackupIo(),
+        lock: lock,
       ),
     ),
   );

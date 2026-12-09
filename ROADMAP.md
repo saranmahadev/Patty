@@ -60,9 +60,9 @@ Legend: `[x]` done, `[ ]` todo.
 ## Phase 6: History and Insights
 **Release 0.7.0. Exit gate:** Any day opens as a full journal; insights worded as patterns.
 
-- [ ] Unified calendar and day journal
-- [ ] Per-tracker progress views
-- [ ] Cross-tracker observations (worded as patterns, not causes)
+- [x] Unified calendar and day journal
+- [x] Per-tracker progress views
+- [x] Cross-tracker observations (worded as patterns, not causes)
 
 ## Phase 7: Data ownership
 **Release 0.8.0. Exit gate:** Backup restores everything on a fresh install; app lock works.

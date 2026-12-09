@@ -16,13 +16,11 @@ MoodLog mood(String day, int level) => MoodLog(
   tzOffsetMinutes: 0,
   level: level,
 );
-SleepLog sleep(String day, int hours, {int bed = 23 * 60}) => SleepLog(
+SleepLog sleep(String day, int hours) => SleepLog(
   id: 's${++_n}',
   createdAt: _at(day, 7),
   tzOffsetMinutes: 0,
-  bedMinutes: (7 * 60 - hours * 60 + 1440) % 1440 == 0
-      ? bed
-      : (7 * 60 - hours * 60 + 1440) % 1440,
+  bedMinutes: (7 * 60 - hours * 60) % 1440,
   wakeMinutes: 7 * 60,
 );
 WorkoutLog run(String day) => WorkoutLog(
@@ -62,7 +60,10 @@ void main() {
         mood(d(i), 2 + i % 4),
       ],
     ];
-    final i = pick(buildInsights(logs, range, kcalTarget: 1800), InsightId.sleepMood);
+    final i = pick(
+      buildInsights(logs, range, kcalTarget: 1800),
+      InsightId.sleepMood,
+    );
     expect(i.ready, isTrue);
     expect(i.text, contains('mood tended to be higher'));
     expect(i.text, contains('10 days'));
@@ -72,7 +73,10 @@ void main() {
     final logs = <Log>[
       for (var i = 0; i < 3; i++) ...[sleep(d(i), 7), mood(d(i), 3)],
     ];
-    final i = pick(buildInsights(logs, range, kcalTarget: 1800), InsightId.sleepMood);
+    final i = pick(
+      buildInsights(logs, range, kcalTarget: 1800),
+      InsightId.sleepMood,
+    );
     expect(i.ready, isFalse);
     expect(i.text, contains('7 days'));
     expect(i.text, contains('3 so far'));
@@ -86,7 +90,10 @@ void main() {
         mood(d(i), i.isEven ? 5 : 3),
       ],
     ];
-    final i = pick(buildInsights(logs, range, kcalTarget: 1800), InsightId.workoutMood);
+    final i = pick(
+      buildInsights(logs, range, kcalTarget: 1800),
+      InsightId.workoutMood,
+    );
     expect(i.ready, isTrue);
     expect(i.text, contains('5.0 on workout days'));
     expect(i.text, contains('3.0 on other days'));
@@ -94,7 +101,10 @@ void main() {
 
   test('INS-2 needs three days of each', () {
     final logs = <Log>[run(d(0)), mood(d(0), 4), mood(d(1), 3)];
-    final i = pick(buildInsights(logs, range, kcalTarget: 1800), InsightId.workoutMood);
+    final i = pick(
+      buildInsights(logs, range, kcalTarget: 1800),
+      InsightId.workoutMood,
+    );
     expect(i.ready, isFalse);
   });
 
@@ -110,7 +120,10 @@ void main() {
           wakeMinutes: 7 * 60,
         ),
     ];
-    final i = pick(buildInsights(logs, range, kcalTarget: 1800), InsightId.sleepConsistency);
+    final i = pick(
+      buildInsights(logs, range, kcalTarget: 1800),
+      InsightId.sleepConsistency,
+    );
     expect(i.ready, isTrue);
     expect(i.text, contains('30 minutes'));
     expect(i.text, contains('6 nights'));
@@ -125,7 +138,10 @@ void main() {
       food(d(4), 1850),
       food(d(5), 1790),
     ];
-    final i = pick(buildInsights(logs, range, kcalTarget: 1800), InsightId.nutritionConsistency);
+    final i = pick(
+      buildInsights(logs, range, kcalTarget: 1800),
+      InsightId.nutritionConsistency,
+    );
     expect(i.ready, isTrue);
     expect(i.text, contains('4 of 6'));
     expect(i.text, contains('1,800 kcal'));
@@ -137,11 +153,16 @@ void main() {
     final logs = <Log>[
       for (var w = 0; w < 5; w++) ...[
         weight(addDays('2026-11-02', w * 7 + 1), 90 - w * 0.5 * w),
-        for (var s = 0; s < sessions[w]; s++) run(addDays('2026-11-02', w * 7 + s)),
+        for (var s = 0; s < sessions[w]; s++)
+          run(addDays('2026-11-02', w * 7 + s)),
       ],
     ];
     final i = pick(
-      buildInsights(logs, DayRange('2026-11-02', '2026-12-06'), kcalTarget: 1800),
+      buildInsights(
+        logs,
+        DayRange('2026-11-02', '2026-12-06'),
+        kcalTarget: 1800,
+      ),
       InsightId.weightActivity,
     );
     expect(i.ready, isTrue);

@@ -217,4 +217,12 @@ class PlannerRepository {
     String? from,
     String? to,
   }) => _dayQuery(habitId, from, to).watch().map(_days);
+
+  /// Every habit's record for one day, keyed by habit id (for the journal).
+  Stream<Map<String, HabitState>> watchHabitsOn(String day) =>
+      (db.select(db.habitDays)..where((d) => d.day.equals(day))).watch().map(
+        (rows) => {
+          for (final r in rows) r.habitId: HabitState.values.byName(r.state),
+        },
+      );
 }

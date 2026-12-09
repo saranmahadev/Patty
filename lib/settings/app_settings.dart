@@ -84,39 +84,51 @@ class AppSettings extends ChangeNotifier {
     final raw = await _store.read();
     if (raw == null) return;
     try {
-      final j = jsonDecode(raw) as Map<String, dynamic>;
-      _theme = ThemePref.values.firstWhere(
-        (t) => t.name == j['theme'],
-        orElse: () => ThemePref.system,
-      );
-      _imperial = j['imperial'] as bool? ?? false;
-      _heightCm = (j['heightCm'] as num?)?.toDouble();
-      _birthDate = j['birthDate'] as String?;
-      _waterTargetMl = (j['waterTargetMl'] as num?)?.toInt() ?? 2500;
-      _servingsMl =
-          (j['servingsMl'] as List?)?.map((e) => (e as num).toInt()).toList() ??
-          [150, 250, 500];
-      _kcalTarget = (j['kcalTarget'] as num?)?.toDouble() ?? 1800;
-      _proteinTarget = (j['proteinTarget'] as num?)?.toDouble() ?? 100;
-      _sleepTargetMin = (j['sleepTargetMin'] as num?)?.toInt() ?? 480;
-      _weightTargetKg = (j['weightTargetKg'] as num?)?.toDouble();
-      _graceDays = (j['graceDays'] as num?)?.toInt() ?? 1;
-      final d = (j['dashboard'] as List?)
-          ?.map((e) => DashboardMetric.values.where((m) => m.name == e))
-          .expand((e) => e)
-          .toList();
-      if (d != null && d.isNotEmpty) _dashboard = d;
-      final n = (j['nutrients'] as List?)?.cast<String>();
-      if (n != null && n.isNotEmpty) _nutrients = n.toSet();
-      _reminders.clear();
-      (j['reminders'] as Map?)?.forEach((k, v) {
-        final r = Reminder.values.where((r) => r.name == k);
-        if (r.isNotEmpty) _reminders[r.first] = (v as num).toInt();
-      });
+      _apply(jsonDecode(raw) as Map<String, dynamic>);
       notifyListeners();
     } catch (_) {
       // A damaged file falls back to defaults rather than blocking launch.
     }
+  }
+
+  /// Replaces every preference with the ones in [j] (used by restore).
+  Future<void> restoreFrom(Map<String, dynamic> j) async {
+    await reset();
+    try {
+      _apply(j);
+    } catch (_) {}
+    await _save();
+  }
+
+  void _apply(Map<String, dynamic> j) {
+    _theme = ThemePref.values.firstWhere(
+      (t) => t.name == j['theme'],
+      orElse: () => ThemePref.system,
+    );
+    _imperial = j['imperial'] as bool? ?? false;
+    _heightCm = (j['heightCm'] as num?)?.toDouble();
+    _birthDate = j['birthDate'] as String?;
+    _waterTargetMl = (j['waterTargetMl'] as num?)?.toInt() ?? 2500;
+    _servingsMl =
+        (j['servingsMl'] as List?)?.map((e) => (e as num).toInt()).toList() ??
+        [150, 250, 500];
+    _kcalTarget = (j['kcalTarget'] as num?)?.toDouble() ?? 1800;
+    _proteinTarget = (j['proteinTarget'] as num?)?.toDouble() ?? 100;
+    _sleepTargetMin = (j['sleepTargetMin'] as num?)?.toInt() ?? 480;
+    _weightTargetKg = (j['weightTargetKg'] as num?)?.toDouble();
+    _graceDays = (j['graceDays'] as num?)?.toInt() ?? 1;
+    final d = (j['dashboard'] as List?)
+        ?.map((e) => DashboardMetric.values.where((m) => m.name == e))
+        .expand((e) => e)
+        .toList();
+    if (d != null && d.isNotEmpty) _dashboard = d;
+    final n = (j['nutrients'] as List?)?.cast<String>();
+    if (n != null && n.isNotEmpty) _nutrients = n.toSet();
+    _reminders.clear();
+    (j['reminders'] as Map?)?.forEach((k, v) {
+      final r = Reminder.values.where((r) => r.name == k);
+      if (r.isNotEmpty) _reminders[r.first] = (v as num).toInt();
+    });
   }
 
   Map<String, dynamic> toJson() => {

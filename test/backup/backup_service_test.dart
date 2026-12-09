@@ -19,7 +19,9 @@ BackupService svc(RepoHarness h) => BackupService(
 Future<Map<String, List<Map<String, Object?>>>> dump(RepoHarness h) async {
   final out = <String, List<Map<String, Object?>>>{};
   for (final t in BackupService.tableOrder) {
-    final rows = await h.db.customSelect('SELECT * FROM "$t" ORDER BY 1, 2').get();
+    final rows = await h.db
+        .customSelect('SELECT * FROM "$t" ORDER BY 1, 2')
+        .get();
     out[t] = [for (final r in rows) Map<String, Object?>.of(r.data)];
   }
   return out;
@@ -34,6 +36,7 @@ Future<void> populate(RepoHarness h) async {
   await r.createSleep(
     bedMinutes: 23 * 60,
     wakeMinutes: 7 * 60,
+    wake: DateTime.utc(2026, 11, 22, 7),
     quality: 4,
   );
   await r.createWorkout(
@@ -68,15 +71,18 @@ void main() {
     await b.close();
   });
 
-  test('BAK-1 export has format, schema, time, every table and a checksum', () async {
-    await populate(a);
-    final j = jsonDecode(await svc(a).exportJson()) as Map<String, dynamic>;
-    expect(j['format'], 'patty-backup');
-    expect(j['schemaVersion'], a.db.schemaVersion);
-    expect(j['createdAt'], '2026-11-22T09:00:00.000Z');
-    expect((j['data'] as Map).keys, BackupService.tableOrder);
-    expect((j['sha256'] as String).length, 64);
-  });
+  test(
+    'BAK-1 export has format, schema, time, every table and a checksum',
+    () async {
+      await populate(a);
+      final j = jsonDecode(await svc(a).exportJson()) as Map<String, dynamic>;
+      expect(j['format'], 'patty-backup');
+      expect(j['schemaVersion'], a.db.schemaVersion);
+      expect(j['createdAt'], '2026-11-22T09:00:00.000Z');
+      expect((j['data'] as Map).keys, BackupService.tableOrder);
+      expect((j['sha256'] as String).length, 64);
+    },
+  );
 
   test('BAK-2 restore into an empty database gives identical rows', () async {
     await populate(a);
@@ -121,19 +127,28 @@ void main() {
     expect(await dump(b), before);
   });
 
-  test('BAK-4 a tampered file fails the checksum and changes nothing', () async {
-    await populate(a);
-    await b.repo.createWater(999);
-    final before = await dump(b);
-    final tampered = (await svc(a).exportJson()).replaceFirst('"ml":250', '"ml":251');
-    await expectLater(
-      svc(b).restoreBytes(utf8.encode(tampered)),
-      throwsA(
-        isA<BackupException>().having((e) => e.kind, 'kind', BackupError.checksum),
-      ),
-    );
-    expect(await dump(b), before);
-  });
+  test(
+    'BAK-4 a tampered file fails the checksum and changes nothing',
+    () async {
+      await populate(a);
+      await b.repo.createWater(999);
+      final before = await dump(b);
+      final tampered = (await svc(
+        a,
+      ).exportJson()).replaceFirst('"ml":250', '"ml":251');
+      await expectLater(
+        svc(b).restoreBytes(utf8.encode(tampered)),
+        throwsA(
+          isA<BackupException>().having(
+            (e) => e.kind,
+            'kind',
+            BackupError.checksum,
+          ),
+        ),
+      );
+      expect(await dump(b), before);
+    },
+  );
 
   test('BAK-5 files that are not backups are rejected', () async {
     for (final bad in ['hello', '{"format":"other"}', '{bad', '[]']) {
@@ -152,7 +167,11 @@ void main() {
     await expectLater(
       svc(b).restoreBytes(utf8.encode(jsonEncode(j))),
       throwsA(
-        isA<BackupException>().having((e) => e.kind, 'kind', BackupError.newerSchema),
+        isA<BackupException>().having(
+          (e) => e.kind,
+          'kind',
+          BackupError.newerSchema,
+        ),
       ),
     );
     j['schemaVersion'] = 0;
@@ -175,18 +194,27 @@ void main() {
 
   test('BAK-9 a passphrase backup needs the passphrase', () async {
     await populate(a);
-    final bytes = await svc(a).exportEncrypted('correct horse', iterations: 1000);
+    final bytes = await svc(a)
+        .exportEncrypted('correct horse', iterations: 1000);
     expect(utf8.decode(bytes), isNot(contains('Squat')));
     await expectLater(
       svc(b).restoreBytes(bytes),
       throwsA(
-        isA<BackupException>().having((e) => e.kind, 'kind', BackupError.needsPassphrase),
+        isA<BackupException>().having(
+          (e) => e.kind,
+          'kind',
+          BackupError.needsPassphrase,
+        ),
       ),
     );
     await expectLater(
       svc(b).restoreBytes(bytes, passphrase: 'wrong'),
       throwsA(
-        isA<BackupException>().having((e) => e.kind, 'kind', BackupError.wrongPassphrase),
+        isA<BackupException>().having(
+          (e) => e.kind,
+          'kind',
+          BackupError.wrongPassphrase,
+        ),
       ),
     );
     await svc(b).restoreBytes(bytes, passphrase: 'correct horse');
@@ -229,20 +257,27 @@ void main() {
   test('BAK-11 ZIP holds the backup, csv and readme and restores', () async {
     await populate(a);
     final zip = await svc(a).exportZip();
-    final names = ZipDecoder().decodeBytes(zip).files.map((f) => f.name).toSet();
+    final names = ZipDecoder()
+        .decodeBytes(zip)
+        .files
+        .map((f) => f.name)
+        .toSet();
     expect(names, containsAll(['backup.json', 'README.txt', 'csv/water.csv']));
     await svc(b).restoreBytes(zip);
     expect(await dump(b), await dump(a));
   });
 
-  test('BAK-12 delete all empties the data and brings the catalogues back', () async {
-    await populate(a);
-    await svc(a).deleteAll();
-    final d = await dump(a);
-    expect(d['log'], isEmpty);
-    expect(d['goal'], isEmpty);
-    expect(d['habit'], isEmpty);
-    expect(d['food'], isNotEmpty);
-    expect(d['exercise'], isNotEmpty);
-  });
+  test(
+    'BAK-12 delete all empties the data and brings the catalogues back',
+    () async {
+      await populate(a);
+      await svc(a).deleteAll();
+      final d = await dump(a);
+      expect(d['log'], isEmpty);
+      expect(d['goal'], isEmpty);
+      expect(d['habit'], isEmpty);
+      expect(d['food'], isNotEmpty);
+      expect(d['exercise'], isNotEmpty);
+    },
+  );
 }

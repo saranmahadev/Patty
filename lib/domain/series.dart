@@ -17,8 +17,9 @@ Map<String, double> weightByDay(Iterable<Log> logs) {
   final latest = <String, WeightLog>{};
   for (final l in logs.whereType<WeightLog>()) {
     final cur = latest[l.localDay];
-    if (cur == null || l.createdAt.isAfter(cur.createdAt))
+    if (cur == null || l.createdAt.isAfter(cur.createdAt)) {
       latest[l.localDay] = l;
+    }
   }
   return {for (final e in latest.entries) e.key: e.value.kg};
 }

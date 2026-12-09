@@ -7,7 +7,9 @@ import '../domain/log.dart';
 import '../domain/log_type.dart';
 import '../domain/summary.dart';
 import '../mood/mood_sheet.dart';
+import '../sleep/sleep_sheet.dart';
 import '../water/water_sheet.dart';
+import '../workout/workout_sheet.dart';
 import '../weight/measurement_sheet.dart';
 import '../weight/weight_sheet.dart';
 
@@ -19,6 +21,8 @@ typedef Editor = Future<void> Function(BuildContext, AppDeps, Log);
 final Map<LogType, Capture> captures = {
   LogType.weight: openWeightSheet,
   LogType.water: openWaterSheet,
+  LogType.sleep: openSleepSheet,
+  LogType.workout: openWorkoutSheet,
   LogType.mood: openMoodSheet,
 };
 
@@ -26,6 +30,8 @@ final Map<LogType, Editor> editors = {
   LogType.weight: editWeight,
   LogType.measurement: editMeasurement,
   LogType.water: editWater,
+  LogType.sleep: editSleep,
+  LogType.workout: editWorkout,
   LogType.mood: editMood,
 };
 

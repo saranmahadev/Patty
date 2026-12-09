@@ -8,6 +8,7 @@ import 'app/deps.dart';
 import 'app/patty_app.dart';
 import 'data/database.dart';
 import 'data/key_store.dart';
+import 'data/library_repository.dart';
 import 'data/log_repository.dart';
 import 'data/secure_database.dart';
 import 'settings/app_settings.dart';
@@ -25,9 +26,11 @@ Future<void> main() async {
   await settings.load();
   final repo = LogRepository(db);
   await repo.purgeExpired();
+  final library = LibraryRepository(db);
+  await library.seedIfEmpty();
   runApp(
     PattyApp(
-      deps: AppDeps(db: db, repo: repo, settings: settings),
+      deps: AppDeps(db: db, repo: repo, settings: settings, library: library),
     ),
   );
 }

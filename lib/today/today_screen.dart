@@ -122,6 +122,7 @@ class _Overview extends StatelessWidget {
         case DashboardMetric.sleep:
           tiles.add(
             _Tile(
+              onTap: _open(context, 'sleep'),
               label: 'Sleep',
               value: summary.sleepMinutes == null
                   ? '–'
@@ -132,6 +133,7 @@ class _Overview extends StatelessWidget {
         case DashboardMetric.activity:
           tiles.add(
             _Tile(
+              onTap: _open(context, 'workout'),
               label: 'Activity',
               value: '${summary.activeMinutes}',
               unit: 'min',

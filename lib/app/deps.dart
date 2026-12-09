@@ -1,15 +1,24 @@
 import '../data/database.dart';
+import '../data/library_repository.dart';
 import '../data/log_repository.dart';
 import '../domain/log.dart';
 import '../settings/app_settings.dart';
 
 /// Everything a screen may depend on, handed down from the top.
 class AppDeps {
-  AppDeps({required this.db, required this.repo, required this.settings});
+  AppDeps({
+    required this.db,
+    required this.repo,
+    required this.settings,
+    required this.library,
+  });
 
   final AppDatabase db;
   final LogRepository repo;
   final AppSettings settings;
+  final LibraryRepository library;
+
+  int get offsetMinutes => repo.now.toLocal().timeZoneOffset.inMinutes;
 
   /// Today's local day key, from the repository's clock.
   String get today {

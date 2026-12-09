@@ -111,4 +111,13 @@ class Calc {
     if (da == 0 || db == 0) return null;
     return n / math.sqrt(da * db);
   }
+
+  /// Spread of bedtimes in minutes (population std dev). Times before noon
+  /// are treated as after midnight so 23:30 and 00:30 are one hour apart.
+  static double bedtimeSpreadMinutes(List<int> bedMinutes) =>
+      stdDev([for (final m in bedMinutes) (m < 720 ? m + 1440 : m).toDouble()]);
+
+  /// Bedtime on a continuous axis (after-midnight times continue past 1440).
+  static int bedtimeAxis(int minutes) =>
+      minutes < 720 ? minutes + 1440 : minutes;
 }

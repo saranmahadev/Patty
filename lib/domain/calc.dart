@@ -28,8 +28,11 @@ class Calc {
   static int sleepMinutes(int bed, int wake) => (wake - bed) % 1440;
 
   /// Progress 0..1 toward a target from a baseline (works up or down).
-  static double targetProgress(
-      {required double start, required double current, required double target}) {
+  static double targetProgress({
+    required double start,
+    required double current,
+    required double target,
+  }) {
     if (start == target) return current == target ? 1 : 0;
     return ((current - start) / (target - start)).clamp(0.0, 1.0);
   }
@@ -54,7 +57,8 @@ class Calc {
     if (v.length < 2) return 0;
     final m = mean(v)!;
     return math.sqrt(
-        v.map((x) => (x - m) * (x - m)).reduce((a, b) => a + b) / v.length);
+      v.map((x) => (x - m) * (x - m)).reduce((a, b) => a + b) / v.length,
+    );
   }
 
   /// Nutrition scaled from a per-100g basis to [grams].
@@ -68,7 +72,10 @@ class Calc {
   /// [done] counted, [skipped] neither extend nor break, an unfinished
   /// [today] does not break the current streak.
   static ({int current, int longest}) streak(
-      Set<int> done, Set<int> skipped, int today) {
+    Set<int> done,
+    Set<int> skipped,
+    int today,
+  ) {
     if (done.isEmpty) return (current: 0, longest: 0);
     final first = done.reduce(math.min);
     var run = 0, longest = 0;

@@ -1,0 +1,24 @@
+import '../data/database.dart';
+import '../data/log_repository.dart';
+import '../domain/log.dart';
+import '../settings/app_settings.dart';
+
+/// Everything a screen may depend on, handed down from the top.
+class AppDeps {
+  AppDeps({required this.db, required this.repo, required this.settings});
+
+  final AppDatabase db;
+  final LogRepository repo;
+  final AppSettings settings;
+
+  /// Today's local day key, from the repository's clock.
+  String get today {
+    final utc = repo.now;
+    return dayKey(utc.add(utc.toLocal().timeZoneOffset));
+  }
+
+  DateTime get nowLocal {
+    final utc = repo.now;
+    return utc.add(utc.toLocal().timeZoneOffset);
+  }
+}

@@ -1,18 +1,33 @@
-import 'package:material_ui/material_ui.dart';
-import 'core/theme/theme.dart';
-import 'features/shell/shell.dart';
+import 'dart:io';
 
-void main() => runApp(const PattyApp());
+import 'package:flutter/widgets.dart';
+import 'package:path/path.dart' as p;
+import 'package:path_provider/path_provider.dart';
 
-class PattyApp extends StatelessWidget {
-  const PattyApp({super.key});
+import 'app/deps.dart';
+import 'app/patty_app.dart';
+import 'data/database.dart';
+import 'data/key_store.dart';
+import 'data/log_repository.dart';
+import 'data/secure_database.dart';
+import 'settings/app_settings.dart';
 
-  @override
-  Widget build(BuildContext context) => MaterialApp(
-        title: 'Patty',
-        debugShowCheckedModeBanner: false,
-        theme: buildTheme(Brightness.light),
-        darkTheme: buildTheme(Brightness.dark),
-        home: const Shell(),
-      );
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  final dir = await getApplicationSupportDirectory();
+  final key = await SecureKeyStore().getOrCreateKey();
+  final db = AppDatabase(
+    openEncryptedDatabase(p.join(dir.path, 'patty.db'), key),
+  );
+  final settings = AppSettings(
+    FileSettingsStore(File(p.join(dir.path, 'settings.json'))),
+  );
+  await settings.load();
+  final repo = LogRepository(db);
+  await repo.purgeExpired();
+  runApp(
+    PattyApp(
+      deps: AppDeps(db: db, repo: repo, settings: settings),
+    ),
+  );
 }

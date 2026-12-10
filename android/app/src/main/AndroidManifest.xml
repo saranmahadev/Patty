@@ -2,7 +2,7 @@
     <!-- Reminders only, off by default. No exact-alarm permission. -->
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
     <application
-        android:label="patty"
+        android:label="Patty"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
         <activity

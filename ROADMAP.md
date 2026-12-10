@@ -91,8 +91,8 @@ Legend: `[x]` done, `[ ]` todo.
 ## Phase 9: Identity and first run
 **Exit gate:** a new install is set up through a step-by-step flow and lands on Today with real starting data. The icon is approved by the owner before the rest is built.
 
-- [ ] App icon: a minimal mark that stands for all six trackers, adaptive (background, foreground, monochrome) plus a single-colour notification icon. Three candidates are drawn first (`specs/design/icon`); the owner chooses
-- [ ] Splash screen in Warm Ivory with the mark
+- [x] App icon: orbit mark (six tracker dots around a leaf), chosen by the owner; adaptive with themed monochrome layer, plus a notification icon (`specs/design/icon`)
+- [x] Splash screen in Warm Ivory (dark variant too) with the mark
 - [ ] Onboarding as a step process, not skippable (back allowed, resumes after the app is closed): welcome, about you (units, height, current weight), your aim, what to track, starter habits and goals, reminders with notification and battery steps, ready with a first log
 - [ ] "I already have a backup" on the first screen restores and finishes setup
 - [ ] Onboarding creates the first weight log, the starting goal baseline, dashboard tiles, starter habits and reminders from the answers

@@ -30,6 +30,8 @@ State is held with Flutter built-ins (`StreamBuilder` over Drift streams, `Liste
 | share_plus, file_selector | hand a backup to the user; pick one to restore (Phase 7) |
 | local_auth | biometric unlock (Phase 7) |
 | flutter_local_notifications, timezone, flutter_timezone | optional reminders (Phase 8) |
+| image_picker | take a photo or choose one through the system camera and gallery apps, so Patty needs no camera permission (Phase 11) |
+| image | resize, thumbnail and re-encode photos in pure Dart, which also drops EXIF and location data (Phase 11) |
 
 Dev: flutter_lints, fake_async.
 

@@ -124,11 +124,16 @@ Legend: `[x]` done, `[ ]` todo.
 - [x] Decision recorded: photo attachments are allowed, camera calorie scanning stays excluded
 
 ## Phase 12: Health Connect
-**Exit gate:** opt-in read and write of weight, water, sleep, workouts and food, with no `INTERNET`.
+**Exit gate:** opt-in read and write of weight, body fat, water, sleep, workouts and food, with the user deciding every conflict, and no `INTERNET`. Full plan: `specs/decisions/0004-health-connect.md`; criteria: `specs/features/health-connect.md`.
 
-- [ ] Plan in `specs/decisions/0004-health-connect.md`; reuses the Phase 11 schema work
-- [ ] `HealthSync` seam with a fake, mapping, dedupe by client record id, per-type switches, disconnect
-- [ ] Permission checks extended for the listed health permissions only
+- [ ] Spec, permission allow-list and manifest entries
+- [ ] Schema 3 (source and external id on logs, `hc_inbox`) with an additive migration
+- [ ] Pure mapper and duplicate detector
+- [ ] `HealthStore` seam with a fake; write path (idempotent, edits, Trash)
+- [ ] Read path with change tokens; Incoming inbox; duplicate resolution (Keep mine, Use theirs, Keep both)
+- [ ] Settings screen, rationale screen, Today row, source labels
+- [ ] Backup, CSV, delete all, disconnect
+- [ ] Device pass on Android 14 or newer and on Android 13 with the app installed
 
 ## Not planned
 - AI features (deferred by the owner; see `specs/decisions/0006-no-ai-for-now.md`)

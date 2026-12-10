@@ -14,23 +14,33 @@ class Timeline extends StatelessWidget {
   final List<Log> logs;
 
   @override
-  Widget build(BuildContext context) => Column(
-    children: [
-      for (final l in logs)
-        Builder(
-          builder: (context) {
-            final d = describeLog(l, imperial: deps.settings.imperial);
-            return PattyRow(
-              title: d.title,
-              subtitle: d.detail,
-              trailing: Text(
-                DateFormat('HH:mm').format(l.local),
-                style: Theme.of(context).textTheme.bodySmall,
-              ),
-              onTap: () => openLogActions(context, deps, l),
-            );
-          },
-        ),
-    ],
+  Widget build(BuildContext context) => FutureBuilder<Map<String, String>>(
+    future: deps.health.sourcesFor([for (final l in logs) l.id]),
+    builder: (context, snap) => Column(
+      children: [
+        for (final l in logs)
+          Builder(
+            builder: (context) {
+              final d = describeLog(l, imperial: deps.settings.imperial);
+              final from = snap.data?[l.id];
+              final detail = from == null
+                  ? d.detail
+                  : [
+                      if (d.detail.isNotEmpty) d.detail,
+                      'from $from',
+                    ].join(' · ');
+              return PattyRow(
+                title: d.title,
+                subtitle: detail,
+                trailing: Text(
+                  DateFormat('HH:mm').format(l.local),
+                  style: Theme.of(context).textTheme.bodySmall,
+                ),
+                onTap: () => openLogActions(context, deps, l),
+              );
+            },
+          ),
+      ],
+    ),
   );
 }

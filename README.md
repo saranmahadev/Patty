@@ -15,7 +15,7 @@ Patty is a minimal, offline-first, open-source personal health tracker for Andro
 | Workout | Cardio, strength, templates |
 | Mood | Mood, energy, stress, a short note |
 
-On top of the trackers: a **Today** dashboard, **goals** that update themselves from your logs, **habits** with kind streaks, **progress** charts, one **history** calendar, and **backup** you control.
+On top of the trackers: a **Today** dashboard, **goals** that update themselves from your logs, **habits** with kind streaks, **progress** charts, one **history** calendar, and **backup** you control. Optionally, Patty can share logs with other health apps through **Health Connect** (off by default): what comes in waits for you to accept it, and you decide every conflict.
 
 ## Principles
 

@@ -12,6 +12,7 @@ import '../data/database.dart';
 import '../data/library_repository.dart';
 import '../data/log_repository.dart';
 import '../domain/log.dart';
+import '../photos/photo_service.dart';
 import 'csv.dart';
 
 enum BackupError {
@@ -40,11 +41,17 @@ class RestoreResult {
 /// Export, restore and delete for the whole database. A restore checks the
 /// file first and then replaces everything in one transaction.
 class BackupService {
-  BackupService(this.db, this.repo, {this.library, DateTime Function()? clock})
-    : _clock = clock ?? (() => DateTime.now().toUtc());
+  BackupService(
+    this.db,
+    this.repo, {
+    this.library,
+    this.photos,
+    DateTime Function()? clock,
+  }) : _clock = clock ?? (() => DateTime.now().toUtc());
   final AppDatabase db;
   final LogRepository repo;
   final LibraryRepository? library;
+  final PhotoService? photos;
   final DateTime Function() _clock;
 
   static const format = 'patty-backup';
@@ -55,6 +62,7 @@ class BackupService {
   /// reverse.
   static const tableOrder = [
     'log',
+    'attachment',
     'water_log',
     'weight_log',
     'measurement_log',
@@ -71,6 +79,7 @@ class BackupService {
     'goal',
     'habit',
     'habit_day',
+    'hc_inbox',
   ];
 
   static String checksum(Object? data, Object? settings) => c.sha256
@@ -79,9 +88,18 @@ class BackupService {
 
   // ---- export -------------------------------------------------------------
 
-  Future<String> exportJson({Map<String, dynamic>? settings}) async {
+  /// [includePhotos] keeps the photo rows; only the ZIP package carries the
+  /// image files, so every other format leaves them out.
+  Future<String> exportJson({
+    Map<String, dynamic>? settings,
+    bool includePhotos = false,
+  }) async {
     final data = <String, Object?>{};
     for (final t in tableOrder) {
+      if (t == 'attachment' && !includePhotos) {
+        data[t] = <Object?>[];
+        continue;
+      }
       final rows = await db
           .customSelect('SELECT * FROM "$t" ORDER BY 1, 2')
           .get();
@@ -258,6 +276,21 @@ class BackupService {
       ]);
     }
 
+    files['photos.csv'] = csvTable(
+      ['date', 'tracker', 'file'],
+      [
+        for (final r
+            in await db
+                .customSelect(
+                  'SELECT l.local_day AS d, l.type AS t, a.id AS id '
+                  'FROM attachment a JOIN log l ON l.id = a.log_id '
+                  'WHERE l.deleted_at_ms IS NULL '
+                  'ORDER BY l.created_at_ms, a.created_at_ms',
+                )
+                .get())
+          [r.data['d'], r.data['t'], 'photos/${r.data['id']}.jpg'],
+      ],
+    );
     files['goals.csv'] = await table('goal', [
       'name',
       'category',
@@ -301,15 +334,22 @@ class BackupService {
       a.addFile(ArchiveFile(name, b.length, b));
     }
 
-    add('backup.json', await exportJson(settings: settings));
+    add(
+      'backup.json',
+      await exportJson(settings: settings, includePhotos: true),
+    );
     for (final e in (await exportCsv()).entries) {
       add('csv/${e.key}', e.value);
+    }
+    for (final e in (await photos?.exportFull() ?? {}).entries) {
+      a.addFile(ArchiveFile('photos/${e.key}.jpg', e.value.length, e.value));
     }
     add(
       'README.txt',
       'Patty backup\n\n'
           'backup.json  everything, restorable in Patty (Settings, Backup).\n'
-          'csv/         one spreadsheet file per tracker.\n\n'
+          'csv/         one spreadsheet file per tracker.\n'
+          'photos/      your weigh-in and meal photos (JPEG, no location).\n\n'
           'Dates are your local dates. Nothing in this file left your device.\n',
     );
     return Uint8List.fromList(ZipEncoder().encode(a));
@@ -388,10 +428,27 @@ class BackupService {
         }
       }
     });
+    await photos?.afterRestore(_zipPhotos(bytes));
     return RestoreResult(
       rows: n,
       settings: settings is Map ? Map<String, dynamic>.from(settings) : null,
     );
+  }
+
+  /// Photo files inside a ZIP backup, keyed by attachment id.
+  Map<String, Uint8List> _zipPhotos(List<int> bytes) {
+    if (bytes.length < 4 || bytes[0] != 0x50 || bytes[1] != 0x4b) return {};
+    try {
+      return {
+        for (final f in ZipDecoder().decodeBytes(bytes).files)
+          if (f.isFile && RegExp(r'^photos/[^/]+\.jpg$').hasMatch(f.name))
+            f.name.substring(7, f.name.length - 4): Uint8List.fromList(
+              f.content as List<int>,
+            ),
+      };
+    } catch (_) {
+      return {};
+    }
   }
 
   String _text(List<int> bytes) {
@@ -504,6 +561,7 @@ class BackupService {
         await db.customStatement('DELETE FROM "$t"');
       }
     });
+    await photos?.sweep();
     await library?.seedIfEmpty();
   }
 }

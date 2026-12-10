@@ -10,6 +10,7 @@ import '../domain/log_type.dart';
 import '../domain/series.dart';
 import '../domain/summary.dart';
 import '../domain/units.dart';
+import '../photos/photo_widgets.dart';
 import '../progress/tracker_scaffold.dart';
 import '../today/log_actions.dart';
 import 'measurement_sheet.dart';
@@ -138,6 +139,7 @@ class BodyScreen extends StatelessWidget {
               ],
             ),
           ],
+          ProgressPhotosSection(deps: deps),
           const SectionTitle('Measurements'),
           if (trends.isEmpty)
             Text(

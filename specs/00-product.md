@@ -16,7 +16,7 @@ Every feature must let the user record something easily, produce a measurable re
 - Whole app works offline; all data can be exported and restored.
 
 ## Excluded
-Social, leaderboards, AI coach or meal suggestions, public profiles, camera calorie scanning, diagnosis, complex programming, subscriptions, cloud accounts, gamification, challenges, health scores.
+Social, leaderboards, AI coach or meal suggestions, public profiles, camera calorie scanning (photos may be attached to a weigh-in or a meal, but never analysed), diagnosis, complex programming, subscriptions, cloud accounts, gamification, challenges, health scores.
 
 ## Optional, separate from core
 Health Connect, wearable import, user-selected backup destinations.

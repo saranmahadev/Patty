@@ -18,6 +18,11 @@ water_log(ml) · weight_log(kg, body_fat_pct, note) · measurement_log(site, cm,
 ## Catalogues and planners (added by phase)
 food, recipe, recipe_item, exercise, workout_template (Phases 3-4); goal, habit, habit_day (Phase 5).
 
+## Photos and Health Connect (schema 2 and 3)
+- attachment(id, log_id, width, height, created_at_ms): photos on weigh-ins and meals (files live encrypted in the vault).
+- log gains `source` ('patty' or 'healthconnect'), `external_id`, `external_origin` (the app's name) and `hc_written_ms` (the version last written to Health Connect, so a save is written once and an edit again).
+- hc_inbox(id, type, external_id, origin, origin_name, start_ms, payload, state pending/accepted/skipped, duplicate_of, received_ms): records waiting for the user. They are in no total until accepted.
+
 ## Rules
 - Store metric originals; convert only for display (`Units`).
 - Keep UTC time and the user's local day.

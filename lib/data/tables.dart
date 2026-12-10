@@ -11,6 +11,56 @@ class Logs extends Table {
   TextColumn get localDay => text()();
   IntColumn get editedAtMs => integer().nullable()();
   IntColumn get deletedAtMs => integer().nullable()();
+
+  /// 'patty' for logs made here, 'healthconnect' for accepted imports.
+  TextColumn get source => text().withDefault(const Constant('patty'))();
+
+  /// The Health Connect record id of an imported log, and the app it came from.
+  TextColumn get externalId => text().nullable()();
+  TextColumn get externalOrigin => text().nullable()();
+
+  /// When this log was last written to Health Connect (null: never).
+  IntColumn get hcWrittenMs => integer().nullable()();
+  @override
+  Set<Column> get primaryKey => {id};
+}
+
+/// Records seen in Health Connect that wait for the user's decision.
+/// Nothing in here counts in any total until it is accepted.
+@DataClassName('HcInboxRow')
+class HcInbox extends Table {
+  @override
+  String get tableName => 'hc_inbox';
+  TextColumn get id => text()();
+  TextColumn get type => text()();
+  TextColumn get externalId => text()();
+  TextColumn get origin => text()();
+  TextColumn get originName => text().nullable()();
+  IntColumn get startMs => integer()();
+  TextColumn get payload => text()();
+
+  /// pending, accepted or skipped.
+  TextColumn get state => text().withDefault(const Constant('pending'))();
+
+  /// The existing log this record looks like, when there is one.
+  TextColumn get duplicateOf => text().nullable()();
+  IntColumn get receivedMs => integer()();
+  @override
+  Set<Column> get primaryKey => {id};
+}
+
+/// A photo attached to a weigh-in or a meal. The image itself lives
+/// encrypted in the photo vault; this row says which log it belongs to.
+@DataClassName('AttachmentRow')
+class Attachments extends Table {
+  @override
+  String get tableName => 'attachment';
+  TextColumn get id => text()();
+  TextColumn get logId =>
+      text().references(Logs, #id, onDelete: KeyAction.cascade)();
+  IntColumn get width => integer()();
+  IntColumn get height => integer()();
+  IntColumn get createdAtMs => integer()();
   @override
   Set<Column> get primaryKey => {id};
 }

@@ -22,4 +22,48 @@ void main() {
         .readAsStringSync();
     expect(findForbiddenPermissions(xml), isEmpty);
   });
+
+  test('ONB-19 onboarding adds no network or camera permission', () {
+    final xml = File('android/app/src/main/AndroidManifest.xml')
+        .readAsStringSync();
+    expect(xml, isNot(contains('android.permission.INTERNET')));
+    expect(xml, isNot(contains('android.permission.CAMERA')));
+    expect(
+      xml,
+      contains('android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS'),
+    );
+    expect(
+      allowedPermissions.keys,
+      contains('android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS'),
+    );
+  });
+
+  test('PHO-17 photos add no network or camera permission', () {
+    final xml = File('android/app/src/main/AndroidManifest.xml')
+        .readAsStringSync();
+    expect(findForbiddenPermissions(xml), isEmpty);
+    expect(xml, isNot(contains('android.permission.CAMERA')));
+    expect(xml, isNot(contains('READ_MEDIA')));
+    expect(xml, isNot(contains('READ_EXTERNAL_STORAGE')));
+  });
+
+  test('HC-3 only the listed health permissions, no network, no extras', () {
+    final xml = File('android/app/src/main/AndroidManifest.xml')
+        .readAsStringSync();
+    expect(declaredHealthPermissions(xml), healthPermissions);
+    expect(healthPermissions, hasLength(14));
+    expect(xml, isNot(contains('android.permission.INTERNET')));
+    expect(xml, isNot(contains('READ_HEALTH_DATA_IN_BACKGROUND')));
+    expect(xml, isNot(contains('READ_HEALTH_DATA_HISTORY')));
+    expect(xml, contains('androidx.health.ACTION_SHOW_PERMISSIONS_RATIONALE'));
+    expect(xml, contains('android.intent.action.VIEW_PERMISSION_USAGE'));
+  });
+
+  test('HC-3 an unlisted health permission is reported', () {
+    const xml =
+        '<manifest><uses-permission android:name="android.permission.health.READ_HEART_RATE"/></manifest>';
+    expect(declaredHealthPermissions(xml).difference(healthPermissions), {
+      'android.permission.health.READ_HEART_RATE',
+    });
+  });
 }

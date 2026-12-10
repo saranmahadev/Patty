@@ -5,7 +5,9 @@ import '../backup/backup_screen.dart';
 import '../backup/trash_screen.dart';
 import '../design/tokens.dart';
 import '../design/widgets.dart';
+import '../health/health_screens.dart';
 import '../lock/app_lock_screen.dart';
+import '../onboarding/onboarding_flow.dart';
 import 'about_screen.dart';
 import 'app_settings.dart';
 import 'dashboard_settings_screen.dart';
@@ -21,25 +23,6 @@ class SettingsScreen extends StatelessWidget {
   void _open(BuildContext context, Widget screen) =>
       Navigator.of(context)
           .push(MaterialPageRoute<void>(builder: (_) => screen));
-
-  Future<void> _healthConnect(BuildContext context) => showDialog<void>(
-    context: context,
-    builder: (ctx) => AlertDialog(
-      title: const Text('Health Connect'),
-      content: const Text(
-        'Importing from and exporting to Health Connect is optional and is '
-        'not part of this version. It would need extra health permissions, '
-        'and Patty keeps its permission list short. Everything works '
-        'without it.',
-      ),
-      actions: [
-        TextButton(
-          onPressed: () => Navigator.pop(ctx),
-          child: const Text('Close'),
-        ),
-      ],
-    ),
-  );
 
   @override
   Widget build(BuildContext context) {
@@ -124,9 +107,17 @@ class SettingsScreen extends StatelessWidget {
             const SectionTitle('Integrations'),
             PattyRow(
               title: 'Health Connect',
-              subtitle: 'Optional, not part of this version',
+              subtitle: 'Share logs with other health apps, off by default',
               trailing: chevron,
-              onTap: () => _healthConnect(context),
+              onTap: () => _open(context, HealthConnectScreen(deps: deps)),
+            ),
+            const SectionTitle('Setup'),
+            PattyRow(
+              title: 'Set up again',
+              subtitle: 'Units, aim, trackers, targets and reminders',
+              trailing: chevron,
+              onTap: () =>
+                  _open(context, OnboardingFlow(deps: deps, rerun: true)),
             ),
             const SectionTitle('About'),
             PattyRow(

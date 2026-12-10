@@ -82,13 +82,61 @@ Legend: `[x]` done, `[ ]` todo.
 - [x] Optional Health Connect: decided out of 1.0 (`specs/decisions/0004-health-connect.md`); Settings explains why
 
 ## Release 1.0 (beta)
-**Exit gate:** a beta on a real phone, then release signing.
+**Status:** `v1.0.0-rc.1` is published as a debug-signed beta. Nothing ships again until the owner says so.
 
 - [x] MIT licence
-- [x] GitHub Actions builds and publishes the APK on every merge to `main`
-- [ ] Walk every `[?]` item on a real device (reminders, biometrics, share and restore, visual match)
+- [x] GitHub Actions builds and publishes the APK
+- [ ] Release workflow made manual-only and CI limited to pull requests, to spend Actions minutes wisely (waiting for approval)
+
+## Phase 9: Identity and first run
+**Exit gate:** a new install is set up through a step-by-step flow and lands on Today with real starting data. The icon is approved by the owner before the rest is built.
+
+- [x] App icon: orbit mark (six tracker dots around a leaf), chosen by the owner; adaptive with themed monochrome layer, plus a notification icon (`specs/design/icon`)
+- [x] Splash screen in Warm Ivory (dark variant too) with the mark
+- [x] Onboarding as a step process, not skippable (back allowed, resumes after the app is closed): welcome, about you (units, height, current weight), your aim, what to track, starter habits and goals, reminders with notification and battery steps, ready with a first log
+- [x] "I already have a backup" on the first screen restores and finishes setup
+- [x] Onboarding creates the first weight log, the starting goal baseline, dashboard tiles, starter habits and reminders from the answers
+- [x] Can be re-run from Settings without deleting data
+
+## Phase 10: Reminders 2.0 and reliability
+**Exit gate:** reminders are configurable per time and weekday, can act from the notification, and Patty can explain and fix battery restrictions.
+
+- [x] Several times per reminder, chosen weekdays, quiet hours, snooze, "not today"
+- [x] Skip a reminder when the thing is already logged today (schedule a few days ahead and re-plan on log or app open; no exact alarms)
+- [x] Notification actions that log without opening the app (for example Log 250 ml, one-tap mood)
+- [x] One notification channel per reminder type
+- [x] Battery: status row, direct "allow background" dialog (`REQUEST_IGNORE_BATTERY_OPTIMIZATIONS`, added to the permission allow-list with its reason), guide for maker-specific auto-start pages, test reminder in one minute
+- [ ] Device pass for delivery (cannot be verified in the container)
+
+## Checkpoint: device testing and signing
+- [ ] Walk every `[?]` item on a real phone
 - [ ] Release signing with a real keystore
-- [ ] Health Connect, if wanted (plan in `specs/decisions/0004-health-connect.md`)
+- [ ] Stable `v1.0.0`
+
+## Phase 11: Photos (weight and food)
+**Exit gate:** a progress photo on a weigh-in and a photo on a meal, encrypted, backed up and deleted with their log.
+
+- [x] Schema v2: `attachment` table (additive migration), also carrying what Health Connect needs
+- [x] Capture through the system camera or gallery, no camera permission
+- [x] Encrypted app-private files, location data stripped, resized, thumbnails
+- [x] Trash and the 30-day purge cover photos; ZIP backup and restore include them
+- [x] Progress-photo strip and before/after comparison; meal photo in the diary
+- [x] Decision recorded: photo attachments are allowed, camera calorie scanning stays excluded
+
+## Phase 12: Health Connect
+**Exit gate:** opt-in read and write of weight, body fat, water, sleep, workouts and food, with the user deciding every conflict, and no `INTERNET`. Full plan: `specs/decisions/0004-health-connect.md`; criteria: `specs/features/health-connect.md`.
+
+- [x] Spec, permission allow-list and manifest entries
+- [x] Schema 3 (source and external id on logs, `hc_inbox`) with an additive migration
+- [x] Pure mapper and duplicate detector
+- [x] `HealthStore` seam with a fake; write path (idempotent, edits, Trash)
+- [x] Read path (last 30 days, de-duplicated by record id); Incoming inbox; duplicate resolution (Keep mine, Use theirs, Keep both)
+- [x] Settings screen, rationale screen, Today row, source labels
+- [x] Backup, CSV, delete all, disconnect
+- [ ] Device pass on Android 14 or newer and on Android 13 with the app installed
+
+## Not planned
+- AI features (deferred by the owner; see `specs/decisions/0006-no-ai-for-now.md`)
 
 ## Decided
 - Licence: MIT (`specs/decisions/0005-licence-and-releases.md`)

@@ -65,9 +65,14 @@ class TrashScreen extends StatelessWidget {
                         subtitle: '${l.localDay} · ${d.detail}',
                         trailing: PopupMenuButton<String>(
                           tooltip: 'Actions for ${d.title}',
-                          onSelected: (v) => v == 'restore'
-                              ? deps.repo.restore(l.id)
-                              : deps.repo.deletePermanently(l.id),
+                          onSelected: (v) async {
+                            if (v == 'restore') {
+                              await deps.repo.restore(l.id);
+                            } else {
+                              await deps.repo.deletePermanently(l.id);
+                              await deps.photos.sweep();
+                            }
+                          },
                           itemBuilder: (_) => const [
                             PopupMenuItem(
                               value: 'restore',

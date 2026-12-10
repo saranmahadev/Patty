@@ -19,6 +19,8 @@ import '../lock/secret_store.dart';
 
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 
+import '../health/health_store.dart';
+import '../health/health_sync.dart';
 import '../photos/photo_picker.dart';
 import '../photos/photo_processor.dart';
 import '../photos/photo_service.dart';
@@ -81,6 +83,7 @@ Future<AppDeps> openDeps({
     battery: SystemBatteryOptimizer(),
     photos: photos,
     picker: SystemPhotoPicker(),
+    health: HealthSync(db, repo, settings, ChannelHealthStore()),
   );
 }
 

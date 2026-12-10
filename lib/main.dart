@@ -12,6 +12,13 @@ Future<void> main() async {
   final actions = ReminderActions(deps.reminders, deps.repo, deps.settings);
   foregroundReminderResponse = actions.handle;
   await deps.reminders.start();
-  AppLifecycleListener(onResume: deps.reminders.resume);
+  deps.health.start();
+  deps.health.syncNow().catchError((Object _) {});
+  AppLifecycleListener(
+    onResume: () {
+      deps.reminders.resume();
+      deps.health.syncNow().catchError((Object _) {});
+    },
+  );
   runApp(PattyApp(deps: deps));
 }

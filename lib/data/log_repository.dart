@@ -31,6 +31,9 @@ class LogRepository {
   /// The wall-clock time the user sees now (as a UTC-flagged DateTime).
   DateTime get nowLocal => now.add(_offsetOf(now));
 
+  /// The offset (minutes) the user's clock had at [utc].
+  int offsetMinutesAt(DateTime utc) => _offsetOf(utc.toUtc()).inMinutes;
+
   // ---- create -------------------------------------------------------------
 
   Future<String> _insertBase(LogType type, DateTime? at) async {

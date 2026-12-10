@@ -5,13 +5,27 @@ import android.net.Uri
 import android.os.Build
 import android.os.PowerManager
 import android.provider.Settings
+import androidx.activity.result.ActivityResultLauncher
+import androidx.health.connect.client.PermissionController
 import io.flutter.embedding.android.FlutterFragmentActivity
 import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugin.common.MethodChannel
 
 class MainActivity : FlutterFragmentActivity() {
+    private var health: HealthConnectChannel? = null
+
+    // Registered before the activity starts, as the result API requires.
+    private val healthPermissions: ActivityResultLauncher<Set<String>> =
+        registerForActivityResult(PermissionController.createRequestPermissionResultContract()) {
+            health?.onPermissionResult(it)
+        }
+
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
+        health = HealthConnectChannel(this) { healthPermissions }.also {
+            MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "patty/health")
+                .setMethodCallHandler(it)
+        }
         MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "patty/battery")
             .setMethodCallHandler { call, result ->
                 when (call.method) {

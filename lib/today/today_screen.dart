@@ -11,6 +11,7 @@ import '../domain/calc.dart';
 import '../settings/app_settings.dart';
 import '../progress/trackers.dart';
 import '../goals/today_planner.dart';
+import '../health/health_screens.dart';
 import 'capture_sheet.dart';
 import 'timeline.dart';
 
@@ -38,6 +39,27 @@ class TodayScreen extends StatelessWidget {
               _Overview(summary: s, deps: deps),
               const SectionTitle('Quick logging'),
               QuickLogRow(deps: deps),
+              StreamBuilder<int>(
+                stream: deps.health.watchPending(),
+                builder: (context, p) {
+                  final n = p.data ?? 0;
+                  if (n == 0) return const SizedBox.shrink();
+                  return PattyRow(
+                    key: const Key('hc-today-row'),
+                    title: '$n new from Health Connect',
+                    subtitle: 'Waiting for you to accept or skip',
+                    trailing: Icon(
+                      Icons.chevron_right,
+                      color: context.tokens.ink3,
+                    ),
+                    onTap: () => Navigator.of(context).push(
+                      MaterialPageRoute<void>(
+                        builder: (_) => IncomingScreen(deps: deps),
+                      ),
+                    ),
+                  );
+                },
+              ),
               TodayHabits(deps: deps),
               TodayGoal(deps: deps),
               SectionTitle(

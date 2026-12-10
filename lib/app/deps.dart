@@ -4,6 +4,7 @@ import '../data/database.dart';
 import '../data/library_repository.dart';
 import '../data/log_repository.dart';
 import '../data/planner_repository.dart';
+import '../health/health_sync.dart';
 import '../lock/lock_service.dart';
 import '../photos/photo_picker.dart';
 import '../photos/photo_service.dart';
@@ -27,6 +28,7 @@ class AppDeps {
     required this.battery,
     required this.photos,
     required this.picker,
+    required this.health,
   });
 
   final AppDatabase db;
@@ -41,6 +43,7 @@ class AppDeps {
   final BatteryOptimizer battery;
   final PhotoService photos;
   final PhotoPicker picker;
+  final HealthSync health;
 
   int get offsetMinutes => repo.now.toLocal().timeZoneOffset.inMinutes;
 

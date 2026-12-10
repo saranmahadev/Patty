@@ -79,6 +79,7 @@ class BackupService {
     'goal',
     'habit',
     'habit_day',
+    'hc_inbox',
   ];
 
   static String checksum(Object? data, Object? settings) => c.sha256

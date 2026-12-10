@@ -3,6 +3,8 @@ import 'dart:io';
 
 import 'package:flutter/foundation.dart';
 
+import '../health/hc_models.dart';
+
 /// Where settings JSON is kept. Tests use [MemorySettingsStore].
 abstract class SettingsStore {
   Future<String?> read();
@@ -114,6 +116,9 @@ class AppSettings extends ChangeNotifier {
   int? _quietStart; // minutes after midnight; both null = off
   int? _quietEnd;
   bool _skipIfLogged = true;
+  Set<HcType> _hcRead = {}, _hcWrite = {};
+  final Map<String, String> _hcRules = {};
+  int? _hcLastSyncMs;
   final Map<Reminder, String> _skippedDay = {}; // "Not today" per reminder
 
   /// False on a fresh install until the setup steps are finished. Settings
@@ -144,6 +149,14 @@ class AppSettings extends ChangeNotifier {
   int? get quietStart => _quietStart;
   int? get quietEnd => _quietEnd;
   bool get skipIfLogged => _skipIfLogged;
+
+  /// Health Connect: what Patty may read and write. Everything starts off.
+  Set<HcType> get hcRead => Set.unmodifiable(_hcRead);
+  Set<HcType> get hcWrite => Set.unmodifiable(_hcWrite);
+
+  /// Standing choices, keyed `<type>|<source app>`: 'accept' or 'skip'.
+  Map<String, String> get hcRules => Map.unmodifiable(_hcRules);
+  int? get hcLastSyncMs => _hcLastSyncMs;
   Map<Reminder, String> get skippedDay => Map.unmodifiable(_skippedDay);
 
   Future<void> load() async {
@@ -215,6 +228,17 @@ class AppSettings extends ChangeNotifier {
       _quietEnd = null;
     }
     _skipIfLogged = j['skipIfLogged'] as bool? ?? true;
+    Set<HcType> hcSet(Object? v) => {
+      for (final e in (v as List?) ?? const [])
+        ...HcType.values.where((t) => t.name == e),
+    };
+    _hcRead = hcSet(j['hcRead']);
+    _hcWrite = hcSet(j['hcWrite']);
+    _hcRules.clear();
+    (j['hcRules'] as Map?)?.forEach((k, v) {
+      if (k is String && v is String) _hcRules[k] = v;
+    });
+    _hcLastSyncMs = (j['hcLastSyncMs'] as num?)?.toInt();
     _skippedDay.clear();
     (j['skippedDay'] as Map?)?.forEach((k, v) {
       final r = Reminder.values.where((r) => r.name == k);
@@ -245,6 +269,10 @@ class AppSettings extends ChangeNotifier {
     'quietStart': _quietStart,
     'quietEnd': _quietEnd,
     'skipIfLogged': _skipIfLogged,
+    'hcRead': _hcRead.map((e) => e.name).toList(),
+    'hcWrite': _hcWrite.map((e) => e.name).toList(),
+    'hcRules': _hcRules,
+    'hcLastSyncMs': _hcLastSyncMs,
     'skippedDay': {for (final e in _skippedDay.entries) e.key.name: e.value},
   };
 
@@ -370,6 +398,31 @@ class AppSettings extends ChangeNotifier {
     await _save();
   }
 
+  Future<void> setHcRead(Set<HcType> v) async {
+    _hcRead = {...v};
+    await _save();
+  }
+
+  Future<void> setHcWrite(Set<HcType> v) async {
+    _hcWrite = {...v};
+    await _save();
+  }
+
+  /// Sets a standing choice ('accept' or 'skip'); null clears it.
+  Future<void> setHcRule(String key, String? v) async {
+    if (v == null) {
+      _hcRules.remove(key);
+    } else {
+      _hcRules[key] = v;
+    }
+    await _save();
+  }
+
+  Future<void> setHcLastSync(int? ms) async {
+    _hcLastSyncMs = ms;
+    await _save();
+  }
+
   Future<void> setSkipIfLogged(bool v) async {
     _skipIfLogged = v;
     await _save();
@@ -406,6 +459,10 @@ class AppSettings extends ChangeNotifier {
     _quietEnd = null;
     _skipIfLogged = true;
     _skippedDay.clear();
+    _hcRead = {};
+    _hcWrite = {};
+    _hcRules.clear();
+    _hcLastSyncMs = null;
     _onboarded = false;
     _onboardingDraft = null;
     await _save();

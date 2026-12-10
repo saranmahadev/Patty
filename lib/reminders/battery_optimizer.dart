@@ -8,6 +8,10 @@ abstract class BatteryOptimizer {
 
   /// Opens the system dialog. Call [isExempt] afterwards for the outcome.
   Future<void> requestExemption();
+
+  /// Opens Patty's page in the phone's settings, where maker-specific
+  /// background and auto-start lists can be reached.
+  Future<void> openAppSettings();
 }
 
 class SystemBatteryOptimizer implements BatteryOptimizer {
@@ -30,6 +34,17 @@ class SystemBatteryOptimizer implements BatteryOptimizer {
       await _channel.invokeMethod<void>('requestExemption');
     } on PlatformException {
       // The system dialog was unavailable; the status row says so.
+    } on MissingPluginException {
+      // Not running on Android.
+    }
+  }
+
+  @override
+  Future<void> openAppSettings() async {
+    try {
+      await _channel.invokeMethod<void>('openAppSettings');
+    } on PlatformException {
+      // Nothing to open.
     } on MissingPluginException {
       // Not running on Android.
     }

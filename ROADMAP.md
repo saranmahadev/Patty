@@ -101,11 +101,11 @@ Legend: `[x]` done, `[ ]` todo.
 ## Phase 10: Reminders 2.0 and reliability
 **Exit gate:** reminders are configurable per time and weekday, can act from the notification, and Patty can explain and fix battery restrictions.
 
-- [ ] Several times per reminder, chosen weekdays, quiet hours, snooze, "not today"
-- [ ] Skip a reminder when the thing is already logged today (schedule a few days ahead and re-plan on log or app open; no exact alarms)
-- [ ] Notification actions that log without opening the app (for example Log 250 ml, one-tap mood)
-- [ ] One notification channel per reminder type
-- [ ] Battery: status row, direct "allow background" dialog (`REQUEST_IGNORE_BATTERY_OPTIMIZATIONS`, added to the permission allow-list with its reason), guide for maker-specific auto-start pages, test reminder in one minute
+- [x] Several times per reminder, chosen weekdays, quiet hours, snooze, "not today"
+- [x] Skip a reminder when the thing is already logged today (schedule a few days ahead and re-plan on log or app open; no exact alarms)
+- [x] Notification actions that log without opening the app (for example Log 250 ml, one-tap mood)
+- [x] One notification channel per reminder type
+- [x] Battery: status row, direct "allow background" dialog (`REQUEST_IGNORE_BATTERY_OPTIMIZATIONS`, added to the permission allow-list with its reason), guide for maker-specific auto-start pages, test reminder in one minute
 - [ ] Device pass for delivery (cannot be verified in the container)
 
 ## Checkpoint: device testing and signing

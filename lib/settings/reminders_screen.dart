@@ -24,6 +24,8 @@ const _defaults = {
   Reminder.mood: 21 * 60,
 };
 
+const _dayNames = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+
 /// Optional reminders. All off until switched on.
 class RemindersScreen extends StatefulWidget {
   const RemindersScreen({super.key, required this.deps});
@@ -34,8 +36,21 @@ class RemindersScreen extends StatefulWidget {
 
 class _RemindersScreenState extends State<RemindersScreen> {
   String? _message;
+  bool _exempt = true;
   AppDeps get deps => widget.deps;
   ReminderService get svc => deps.reminders;
+  AppSettings get settings => deps.settings;
+
+  @override
+  void initState() {
+    super.initState();
+    _refreshBattery();
+  }
+
+  Future<void> _refreshBattery() async {
+    final v = await deps.battery.isExempt();
+    if (mounted) setState(() => _exempt = v);
+  }
 
   Future<int?> _pick(int initial) async {
     final t = await showTimePicker(
@@ -62,6 +77,50 @@ class _RemindersScreenState extends State<RemindersScreen> {
     if (res == ReminderResult.denied && mounted) _denied();
   }
 
+  Future<void> _editTime(Reminder r, int index) async {
+    final plan = settings.reminderPlans[r]!;
+    final m = await _pick(plan.times[index]);
+    if (m == null || plan.times.contains(m)) return;
+    final times = [...plan.times]..[index] = m;
+    await svc.setPlan(r, plan.copyWith(times: times..sort()));
+  }
+
+  Future<void> _addTime(Reminder r) async {
+    final plan = settings.reminderPlans[r]!;
+    final last = plan.times.last;
+    final m = await _pick((last + 4 * 60) % 1440);
+    if (m == null || plan.times.contains(m)) return;
+    await svc.setPlan(r, plan.copyWith(times: [...plan.times, m]..sort()));
+  }
+
+  Future<void> _removeTime(Reminder r, int index) async {
+    final plan = settings.reminderPlans[r]!;
+    if (plan.times.length < 2) return;
+    final times = [...plan.times]..removeAt(index);
+    await svc.setPlan(r, plan.copyWith(times: times));
+  }
+
+  Future<void> _toggleDay(Reminder r, int day) async {
+    final plan = settings.reminderPlans[r]!;
+    final days = {...plan.days};
+    if (days.contains(day)) {
+      if (days.length < 2) return;
+      days.remove(day);
+    } else {
+      days.add(day);
+    }
+    await svc.setPlan(r, plan.copyWith(days: days));
+  }
+
+  Future<void> _quiet() async {
+    final start = await _pick(settings.quietStart ?? 22 * 60);
+    if (start == null || !mounted) return;
+    final end = await _pick(settings.quietEnd ?? 7 * 60);
+    if (end == null) return;
+    await settings.setQuietHours(start, end);
+    await svc.replan();
+  }
+
   Future<void> _habit(Habit h) async {
     final m = await _pick(h.reminderMinutes ?? 8 * 60);
     if (m == null) return;
@@ -69,16 +128,95 @@ class _RemindersScreenState extends State<RemindersScreen> {
     if (res == ReminderResult.denied && mounted) _denied();
   }
 
+  Future<void> _allow() async {
+    await deps.battery.requestExemption();
+    await _refreshBattery();
+  }
+
+  Future<void> _test() async {
+    final ok = await svc.sendTest();
+    if (!mounted) return;
+    if (ok) {
+      setState(
+        () => _message =
+            'A test reminder is coming in a minute. If it does not arrive, '
+            'allow background running below.',
+      );
+    } else {
+      _denied();
+    }
+  }
+
+  Widget _plan(BuildContext context, Reminder r, ReminderPlan plan) {
+    final x = context.tokens;
+    final t = Theme.of(context).textTheme;
+    final qs = settings.quietStart, qe = settings.quietEnd;
+    final silenced = [
+      if (qs != null && qe != null)
+        for (final m in plan.times)
+          if (ReminderService.inQuiet(m, qs, qe)) clock(m),
+    ];
+    return Padding(
+      padding: const EdgeInsets.only(bottom: Space.m),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Wrap(
+            spacing: Space.s,
+            runSpacing: Space.s,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            children: [
+              for (var i = 0; i < plan.times.length; i++) ...[
+                QuickChip(clock(plan.times[i]), onTap: () => _editTime(r, i)),
+                if (plan.times.length > 1)
+                  IconButton(
+                    tooltip: 'Remove ${clock(plan.times[i])}',
+                    icon: const Icon(Icons.close, size: 18),
+                    onPressed: () => _removeTime(r, i),
+                  ),
+              ],
+              if (plan.times.length < ReminderPlan.maxTimes)
+                QuickChip('+ Add time', onTap: () => _addTime(r)),
+            ],
+          ),
+          const SizedBox(height: Space.s),
+          Wrap(
+            spacing: Space.xs,
+            runSpacing: Space.xs,
+            children: [
+              for (var d = 1; d <= 7; d++)
+                QuickChip(
+                  _dayNames[d - 1],
+                  key: Key('day-${r.name}-$d'),
+                  selected: plan.days.contains(d),
+                  onTap: () => _toggleDay(r, d),
+                ),
+            ],
+          ),
+          if (silenced.isNotEmpty) ...[
+            const SizedBox(height: Space.s),
+            Text(
+              'Silenced by quiet hours: ${silenced.join(', ')}',
+              style: t.bodySmall?.copyWith(color: x.ink3),
+            ),
+          ],
+        ],
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final t = Theme.of(context).textTheme;
+    final x = context.tokens;
     return Scaffold(
       appBar: AppBar(title: const Text('Reminders')),
       body: SafeArea(
         child: ListenableBuilder(
-          listenable: deps.settings,
+          listenable: settings,
           builder: (context, _) {
-            final on = deps.settings.reminders;
+            final plans = settings.reminderPlans;
+            final qs = settings.quietStart, qe = settings.quietEnd;
             return ListView(
               padding: const EdgeInsets.all(Space.gutter),
               children: [
@@ -87,15 +225,90 @@ class _RemindersScreenState extends State<RemindersScreen> {
                   'prompts to log, nothing else.',
                   style: t.bodyMedium,
                 ),
+                if (plans.isNotEmpty && !_exempt) ...[
+                  const SizedBox(height: Space.m),
+                  Text(
+                    'Reminders may be late: Android is limiting Patty in the '
+                    'background. See Reliability below.',
+                    style: t.bodyMedium?.copyWith(color: x.danger),
+                  ),
+                ],
                 const SizedBox(height: Space.m),
-                for (final r in Reminder.values)
+                for (final r in Reminder.values) ...[
                   SwitchListTile(
                     contentPadding: EdgeInsets.zero,
                     title: Text(_names[r]!),
-                    subtitle: on[r] == null ? null : Text(clock(on[r]!)),
-                    value: on[r] != null,
+                    value: plans[r] != null,
                     onChanged: (v) => _toggle(r, v),
                   ),
+                  if (plans[r] != null) _plan(context, r, plans[r]!),
+                ],
+                const SectionTitle('Quiet hours'),
+                PattyRow(
+                  title: 'Quiet hours',
+                  subtitle: 'No reminders between these times',
+                  trailing: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Text(
+                        qs == null || qe == null
+                            ? 'Not set'
+                            : '${clock(qs)} to ${clock(qe)}',
+                      ),
+                      if (qs != null)
+                        IconButton(
+                          tooltip: 'Clear quiet hours',
+                          icon: const Icon(Icons.close),
+                          onPressed: () async {
+                            await settings.setQuietHours(null, null);
+                            await svc.replan();
+                          },
+                        ),
+                    ],
+                  ),
+                  onTap: _quiet,
+                ),
+                SwitchListTile(
+                  contentPadding: EdgeInsets.zero,
+                  title: const Text('Skip when already logged'),
+                  subtitle: const Text(
+                    'No reminder today once you have logged that tracker',
+                  ),
+                  value: settings.skipIfLogged,
+                  onChanged: (v) async {
+                    await settings.setSkipIfLogged(v);
+                    await svc.replan();
+                  },
+                ),
+                const SectionTitle('Reliability'),
+                PattyRow(
+                  title: 'Keep reminders reliable',
+                  subtitle: _exempt
+                      ? 'Allowed. Patty can run in the background.'
+                      : 'Not allowed yet. Some phones delay reminders to '
+                            'save battery.',
+                  trailing: _exempt
+                      ? null
+                      : TextButton(
+                          onPressed: _allow,
+                          child: const Text('Allow'),
+                        ),
+                ),
+                PattyRow(
+                  title: "Open Patty's phone settings",
+                  subtitle:
+                      'Some phones (Xiaomi, Oppo, Vivo, Samsung, OnePlus) '
+                      'also have an auto-start or sleeping-apps list. Allow '
+                      'Patty there.',
+                  trailing: Icon(Icons.chevron_right, color: x.ink3),
+                  onTap: deps.battery.openAppSettings,
+                ),
+                PattyRow(
+                  title: 'Send a test reminder',
+                  subtitle: 'Arrives in about a minute',
+                  trailing: Icon(Icons.chevron_right, color: x.ink3),
+                  onTap: _test,
+                ),
                 const SectionTitle('Habits'),
                 StreamBuilder<List<Habit>>(
                   stream: deps.planner.watchHabits(),
@@ -138,9 +351,7 @@ class _RemindersScreenState extends State<RemindersScreen> {
                     liveRegion: true,
                     child: Text(
                       _message!,
-                      style: t.bodyLarge?.copyWith(
-                        color: context.tokens.danger,
-                      ),
+                      style: t.bodyLarge?.copyWith(color: x.danger),
                     ),
                   ),
                 ],

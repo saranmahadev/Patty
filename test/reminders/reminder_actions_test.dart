@@ -31,7 +31,9 @@ void main() {
     final l = await h.repo.latestOf(LogType.water);
     expect((l! as WaterLog).ml, 250);
     expect(
-      sched.once.containsKey(ReminderService.occurrenceId(Reminder.water, 0, 0)),
+      sched.once.containsKey(
+        ReminderService.occurrenceId(Reminder.water, 0, 0),
+      ),
       isFalse,
       reason: 'today is skipped once water is logged',
     );
@@ -47,7 +49,10 @@ void main() {
   test('REM-18 REM-17 snooze and Not today go through the service', () async {
     await svc.enable(Reminder.water, 600);
     await actions.handle(ReminderActions.snooze, 'water');
-    expect(sched.once.containsKey(ReminderService.snoozeId(Reminder.water)), isTrue);
+    expect(
+      sched.once.containsKey(ReminderService.snoozeId(Reminder.water)),
+      isTrue,
+    );
     await actions.handle(ReminderActions.skipToday, 'water');
     expect(settings.skippedDay[Reminder.water], '2026-11-22');
   });

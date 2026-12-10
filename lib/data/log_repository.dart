@@ -28,6 +28,9 @@ class LogRepository {
 
   DateTime get now => _clock().toUtc();
 
+  /// The wall-clock time the user sees now (as a UTC-flagged DateTime).
+  DateTime get nowLocal => now.add(_offsetOf(now));
+
   // ---- create -------------------------------------------------------------
 
   Future<String> _insertBase(LogType type, DateTime? at) async {

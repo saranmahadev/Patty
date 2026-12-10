@@ -37,6 +37,48 @@ enum DashboardMetric { water, calories, sleep, activity, weight, mood }
 
 enum Reminder { weight, water, meals, sleep, mood }
 
+/// When one reminder fires: one to three times a day on chosen weekdays
+/// (1 = Monday ... 7 = Sunday).
+class ReminderPlan {
+  ReminderPlan({required List<int> times, required Set<int> days})
+    : times = List.unmodifiable(times),
+      days = Set.unmodifiable(days);
+
+  /// A single time on every day.
+  ReminderPlan.everyDay(int minutes) : this(times: [minutes], days: allDays);
+
+  static const allDays = {1, 2, 3, 4, 5, 6, 7};
+  static const maxTimes = 3;
+
+  final List<int> times; // minutes after midnight, sorted, unique
+  final Set<int> days;
+
+  bool get valid =>
+      times.isNotEmpty &&
+      times.length <= maxTimes &&
+      times.every((m) => m >= 0 && m < 1440) &&
+      times.toSet().length == times.length &&
+      days.isNotEmpty &&
+      days.every((d) => d >= 1 && d <= 7);
+
+  ReminderPlan copyWith({List<int>? times, Set<int>? days}) =>
+      ReminderPlan(times: times ?? this.times, days: days ?? this.days);
+
+  Map<String, dynamic> toJson() => {
+    'times': times,
+    'days': days.toList()..sort(),
+  };
+
+  static ReminderPlan? fromJson(Object? j) {
+    if (j is! Map) return null;
+    final t = (j['times'] as List?)?.map((e) => (e as num).toInt()).toList();
+    final d = (j['days'] as List?)?.map((e) => (e as num).toInt()).toSet();
+    if (t == null || d == null) return null;
+    final p = ReminderPlan(times: (t..sort()), days: d);
+    return p.valid ? p : null;
+  }
+}
+
 /// User preferences and targets. Every setter notifies at once, then writes.
 class AppSettings extends ChangeNotifier {
   AppSettings(this._store);
@@ -68,8 +110,11 @@ class AppSettings extends ChangeNotifier {
     DashboardMetric.activity,
   ];
   Set<String> _nutrients = {'kcal', 'protein', 'carbs', 'fat'};
-  final Map<Reminder, int> _reminders =
-      {}; // minutes since midnight; off if absent
+  final Map<Reminder, ReminderPlan> _plans = {}; // off if absent
+  int? _quietStart; // minutes after midnight; both null = off
+  int? _quietEnd;
+  bool _skipIfLogged = true;
+  final Map<Reminder, String> _skippedDay = {}; // "Not today" per reminder
 
   /// False on a fresh install until the setup steps are finished. Settings
   /// written before onboarding existed count as finished.
@@ -90,7 +135,16 @@ class AppSettings extends ChangeNotifier {
   int get graceDays => _graceDays;
   List<DashboardMetric> get dashboard => List.unmodifiable(_dashboard);
   Set<String> get nutrients => Set.unmodifiable(_nutrients);
-  Map<Reminder, int> get reminders => Map.unmodifiable(_reminders);
+
+  /// First time of each reminder that is on (kept for older code and files).
+  Map<Reminder, int> get reminders => {
+    for (final e in _plans.entries) e.key: e.value.times.first,
+  };
+  Map<Reminder, ReminderPlan> get reminderPlans => Map.unmodifiable(_plans);
+  int? get quietStart => _quietStart;
+  int? get quietEnd => _quietEnd;
+  bool get skipIfLogged => _skipIfLogged;
+  Map<Reminder, String> get skippedDay => Map.unmodifiable(_skippedDay);
 
   Future<void> load() async {
     final raw = await _store.read();
@@ -138,10 +192,33 @@ class AppSettings extends ChangeNotifier {
     if (n != null && n.isNotEmpty) _nutrients = n.toSet();
     _onboarded = j['onboarded'] as bool? ?? true;
     _onboardingDraft = j['onboardingDraft'] as String?;
-    _reminders.clear();
-    (j['reminders'] as Map?)?.forEach((k, v) {
+    _plans.clear();
+    final plans = j['reminderPlans'];
+    if (plans is Map) {
+      plans.forEach((k, v) {
+        final r = Reminder.values.where((r) => r.name == k);
+        final p = ReminderPlan.fromJson(v);
+        if (r.isNotEmpty && p != null) _plans[r.first] = p;
+      });
+    } else {
+      (j['reminders'] as Map?)?.forEach((k, v) {
+        final r = Reminder.values.where((r) => r.name == k);
+        if (r.isNotEmpty) {
+          _plans[r.first] = ReminderPlan.everyDay((v as num).toInt());
+        }
+      });
+    }
+    _quietStart = (j['quietStart'] as num?)?.toInt();
+    _quietEnd = (j['quietEnd'] as num?)?.toInt();
+    if (_quietStart == null || _quietEnd == null) {
+      _quietStart = null;
+      _quietEnd = null;
+    }
+    _skipIfLogged = j['skipIfLogged'] as bool? ?? true;
+    _skippedDay.clear();
+    (j['skippedDay'] as Map?)?.forEach((k, v) {
       final r = Reminder.values.where((r) => r.name == k);
-      if (r.isNotEmpty) _reminders[r.first] = (v as num).toInt();
+      if (r.isNotEmpty && v is String) _skippedDay[r.first] = v;
     });
   }
 
@@ -161,7 +238,14 @@ class AppSettings extends ChangeNotifier {
     'graceDays': _graceDays,
     'dashboard': _dashboard.map((e) => e.name).toList(),
     'nutrients': _nutrients.toList(),
-    'reminders': {for (final e in _reminders.entries) e.key.name: e.value},
+    'reminders': {for (final e in reminders.entries) e.key.name: e.value},
+    'reminderPlans': {
+      for (final e in _plans.entries) e.key.name: e.value.toJson(),
+    },
+    'quietStart': _quietStart,
+    'quietEnd': _quietEnd,
+    'skipIfLogged': _skipIfLogged,
+    'skippedDay': {for (final e in _skippedDay.entries) e.key.name: e.value},
   };
 
   Future<void> _save() async {
@@ -250,9 +334,53 @@ class AppSettings extends ChangeNotifier {
   /// Pass null to turn a reminder off. Reminders are off by default.
   Future<void> setReminder(Reminder r, int? minutes) async {
     if (minutes == null) {
-      _reminders.remove(r);
+      _plans.remove(r);
+      _skippedDay.remove(r);
     } else {
-      _reminders[r] = minutes;
+      final days = _plans[r]?.days ?? ReminderPlan.allDays;
+      _plans[r] = ReminderPlan(times: [minutes], days: days);
+    }
+    await _save();
+  }
+
+  /// Sets all times and weekdays of one reminder; null turns it off.
+  /// Throws [ArgumentError] unless there are one to three times and at
+  /// least one weekday.
+  Future<void> setReminderPlan(Reminder r, ReminderPlan? plan) async {
+    if (plan == null) return setReminder(r, null);
+    final sorted = ReminderPlan(
+      times: [...plan.times]..sort(),
+      days: plan.days,
+    );
+    if (!sorted.valid) {
+      throw ArgumentError('A reminder needs 1 to 3 times and 1 or more days');
+    }
+    _plans[r] = sorted;
+    await _save();
+  }
+
+  /// Quiet hours silence reminders between [start] and [end] (may cross
+  /// midnight). Pass null for both to turn them off.
+  Future<void> setQuietHours(int? start, int? end) async {
+    if ((start == null) != (end == null)) {
+      throw ArgumentError('Set both quiet-hour times or neither');
+    }
+    _quietStart = start;
+    _quietEnd = end;
+    await _save();
+  }
+
+  Future<void> setSkipIfLogged(bool v) async {
+    _skipIfLogged = v;
+    await _save();
+  }
+
+  /// Remembers "Not today" for [r] on [day] (null clears it).
+  Future<void> setSkippedDay(Reminder r, String? day) async {
+    if (day == null) {
+      _skippedDay.remove(r);
+    } else {
+      _skippedDay[r] = day;
     }
     await _save();
   }
@@ -273,7 +401,11 @@ class AppSettings extends ChangeNotifier {
     _graceDays = fresh._graceDays;
     _dashboard = fresh._dashboard;
     _nutrients = fresh._nutrients;
-    _reminders.clear();
+    _plans.clear();
+    _quietStart = null;
+    _quietEnd = null;
+    _skipIfLogged = true;
+    _skippedDay.clear();
     _onboarded = false;
     _onboardingDraft = null;
     await _save();

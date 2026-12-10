@@ -104,13 +104,13 @@ void main() {
     expect(habits, containsAll(['Morning weigh-in', 'Record mood']));
     expect(habits, isNot(contains('Drink water after waking up')));
     expect(s.reminders[Reminder.weight], 450);
-    expect(h.scheduler.scheduled, hasLength(1));
+    expect(h.scheduler.once, isNotEmpty);
   });
 
   test('ONB-10 with no reminders chosen nothing is scheduled', () async {
     await OnboardingService(h.deps).finish(draft()..reminders = {});
     expect(h.deps.settings.reminders, isEmpty);
-    expect(h.scheduler.scheduled, isEmpty);
+    expect(h.scheduler.once, isEmpty);
     expect(h.scheduler.permissionAsks, 0);
   });
 

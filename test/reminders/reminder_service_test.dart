@@ -73,7 +73,8 @@ void main() {
     await svc.enable(Reminder.mood, 1260);
     await svc.setTime(Reminder.water, 660);
     expect(
-      forReminder(Reminder.water).every((o) => o.at.hour == 11 && o.at.minute == 0),
+      forReminder(Reminder.water)
+          .every((o) => o.at.hour == 11 && o.at.minute == 0),
       isTrue,
     );
     expect(forReminder(Reminder.mood).every((o) => o.at.hour == 21), isTrue);
@@ -110,29 +111,30 @@ void main() {
     expect((await planner.habits()).single.reminderMinutes, isNull);
   });
 
-  test('REM-6 notification text is plain: no numbers, streaks or praise', () async {
-    for (final r in Reminder.values) {
-      await svc.enable(r, 20 * 60);
-    }
-    final all = [
-      for (final o in sched.once.values) '${o.title} ${o.body}',
-    ];
-    expect(all, isNotEmpty);
-    for (final raw in all) {
-      final text = raw.toLowerCase();
-      expect(text, isNot(matches(RegExp(r'\d'))), reason: text);
-      for (final bad in [
-        'streak',
-        'great',
-        'keep it up',
-        'amazing',
-        'goal',
-        'achiev',
-      ]) {
-        expect(text, isNot(contains(bad)), reason: text);
+  test(
+    'REM-6 notification text is plain: no numbers, streaks or praise',
+    () async {
+      for (final r in Reminder.values) {
+        await svc.enable(r, 20 * 60);
       }
-    }
-  });
+      final all = [for (final o in sched.once.values) '${o.title} ${o.body}'];
+      expect(all, isNotEmpty);
+      for (final raw in all) {
+        final text = raw.toLowerCase();
+        expect(text, isNot(matches(RegExp(r'\d'))), reason: text);
+        for (final bad in [
+          'streak',
+          'great',
+          'keep it up',
+          'amazing',
+          'goal',
+          'achiev',
+        ]) {
+          expect(text, isNot(contains(bad)), reason: text);
+        }
+      }
+    },
+  );
 
   test('REM-7 refused permission leaves the reminder off', () async {
     sched.allow = false;
@@ -254,20 +256,23 @@ void main() {
     expect(ReminderService.inQuiet(8 * 60, 22 * 60, 7 * 60), isFalse);
   });
 
-  test('REM-15 an already logged tracker skips today, and it returns', () async {
-    await svc.enable(Reminder.water, 600);
-    expect(dayOffsets(Reminder.water).first, 0);
-    final id = await h.repo.createWater(250);
-    await svc.replan();
-    expect(dayOffsets(Reminder.water).first, 1);
-    await h.repo.softDelete(id);
-    await svc.replan();
-    expect(dayOffsets(Reminder.water).first, 0);
-    await settings.setSkipIfLogged(false);
-    await h.repo.createWater(250);
-    await svc.replan();
-    expect(dayOffsets(Reminder.water).first, 0);
-  });
+  test(
+    'REM-15 an already logged tracker skips today, and it returns',
+    () async {
+      await svc.enable(Reminder.water, 600);
+      expect(dayOffsets(Reminder.water).first, 0);
+      final id = await h.repo.createWater(250);
+      await svc.replan();
+      expect(dayOffsets(Reminder.water).first, 1);
+      await h.repo.softDelete(id);
+      await svc.replan();
+      expect(dayOffsets(Reminder.water).first, 0);
+      await settings.setSkipIfLogged(false);
+      await h.repo.createWater(250);
+      await svc.replan();
+      expect(dayOffsets(Reminder.water).first, 0);
+    },
+  );
 
   test('REM-16 adding a log re-plans by itself', () async {
     await svc.enable(Reminder.water, 600);
@@ -289,15 +294,18 @@ void main() {
     expect(dayOffsets(Reminder.water).first, 0);
   });
 
-  test('REM-18 snooze schedules one extra notification ten minutes on', () async {
-    await svc.enable(Reminder.water, 600);
-    final before = sched.once.length;
-    await svc.snooze(Reminder.water);
-    expect(sched.once.length, before + 1);
-    final s = sched.once[ReminderService.snoozeId(Reminder.water)]!;
-    expect(s.at, DateTime(2026, 11, 22, 8, 10));
-    expect(s.channel, ReminderService.channelFor(Reminder.water));
-  });
+  test(
+    'REM-18 snooze schedules one extra notification ten minutes on',
+    () async {
+      await svc.enable(Reminder.water, 600);
+      final before = sched.once.length;
+      await svc.snooze(Reminder.water);
+      expect(sched.once.length, before + 1);
+      final s = sched.once[ReminderService.snoozeId(Reminder.water)]!;
+      expect(s.at, DateTime(2026, 11, 22, 8, 10));
+      expect(s.channel, ReminderService.channelFor(Reminder.water));
+    },
+  );
 
   test('REM-19 each tracker has its own channel', () {
     final ch = {for (final r in Reminder.values) ReminderService.channelFor(r)};

@@ -37,4 +37,13 @@ void main() {
       contains('android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS'),
     );
   });
+
+  test('PHO-17 photos add no network or camera permission', () {
+    final xml = File('android/app/src/main/AndroidManifest.xml')
+        .readAsStringSync();
+    expect(findForbiddenPermissions(xml), isEmpty);
+    expect(xml, isNot(contains('android.permission.CAMERA')));
+    expect(xml, isNot(contains('READ_MEDIA')));
+    expect(xml, isNot(contains('READ_EXTERNAL_STORAGE')));
+  });
 }

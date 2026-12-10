@@ -5,6 +5,7 @@ import '../data/database.dart';
 import '../data/library_repository.dart';
 import '../data/seed/foods.dart';
 import '../design/tokens.dart';
+import '../photos/photo_widgets.dart';
 import '../design/widgets.dart';
 import '../domain/calc.dart';
 import '../domain/log.dart';
@@ -291,10 +292,12 @@ class _LogFoodState extends State<_LogFood> {
   late final _qty = TextEditingController(
     text: _perServing ? '1' : '${widget.food.servingG.round()}',
   );
+  final _photos = PhotoController();
 
   @override
   void dispose() {
     _qty.dispose();
+    _photos.dispose();
     super.dispose();
   }
 
@@ -306,7 +309,7 @@ class _LogFoodState extends State<_LogFood> {
   Future<void> _log() async {
     if (_grams <= 0) return;
     final n = scalePer100(foodPer100(widget.food), _grams);
-    await widget.deps.repo.createFood(
+    final id = await widget.deps.repo.createFood(
       meal: _meal,
       name: widget.food.name,
       grams: _grams,
@@ -314,6 +317,7 @@ class _LogFoodState extends State<_LogFood> {
       foodId: widget.food.id,
       at: logTimeFor(widget.deps, widget.day),
     );
+    await _photos.attachTo(widget.deps.photos, id);
     if (mounted) Navigator.pop(context);
   }
 
@@ -390,6 +394,8 @@ class _LogFoodState extends State<_LogFood> {
               ),
           ],
         ),
+        const SizedBox(height: Space.m),
+        PhotoField(deps: widget.deps, controller: _photos),
         const SizedBox(height: Space.m),
         FilledButton(onPressed: _log, child: const Text('Log')),
       ],

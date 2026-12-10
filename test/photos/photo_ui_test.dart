@@ -77,7 +77,7 @@ void main() {
     final h = await twoWeighIns(t);
     await h.pumpScreen(t, BodyScreen(deps: h.deps));
     await settle(t, h);
-    expect(find.text('Progress photos'), findsOneWidget);
+    expect(find.text('PROGRESS PHOTOS'), findsOneWidget);
     final strip = find.byKey(const Key('progress-strip'));
     expect(strip, findsOneWidget);
     expect(
@@ -91,7 +91,9 @@ void main() {
     await h.close(t);
   });
 
-  testWidgets('PHO-5 a photo can be removed from its full-size view', (t) async {
+  testWidgets('PHO-5 a photo can be removed from its full-size view', (
+    t,
+  ) async {
     final h = await twoWeighIns(t);
     await h.pumpScreen(t, BodyScreen(deps: h.deps));
     await settle(t, h);
@@ -116,12 +118,10 @@ void main() {
     await settle(t, h);
     await t.tap(find.text('Compare'));
     await settle(t, h);
-    expect(find.text('Before'), findsOneWidget);
-    expect(find.text('After'), findsOneWidget);
-    expect(find.textContaining('1 Nov 2026'), findsOneWidget);
-    expect(find.textContaining('82 kg'), findsOneWidget);
-    expect(find.textContaining('15 Nov 2026'), findsOneWidget);
-    expect(find.textContaining('80 kg'), findsOneWidget);
+    expect(find.text('BEFORE'), findsOneWidget);
+    expect(find.text('AFTER'), findsOneWidget);
+    expect(find.text('1 Nov 2026 · 82 kg'), findsOneWidget);
+    expect(find.text('15 Nov 2026 · 80 kg'), findsOneWidget);
     for (final w in ['better', 'worse', 'improv', 'lost', 'gained']) {
       expect(find.textContaining(w), findsNothing);
     }
@@ -134,40 +134,44 @@ void main() {
     final h = AppHarness();
     await h.pumpScreen(t, BodyScreen(deps: h.deps));
     await settle(t, h);
-    expect(find.textContaining('Add a photo when you log your weight'), findsOneWidget);
+    expect(
+      find.textContaining('Add a photo when you log your weight'),
+      findsOneWidget,
+    );
     expect(find.text('Compare'), findsNothing);
     await h.close(t);
   });
 
-  testWidgets('PHO-11 Add food has Add photo and the diary shows the thumbnail', (
-    t,
-  ) async {
-    final h = AppHarness();
-    h.picker.next = testJpeg();
-    await h.run(t, () => h.deps.library.seedIfEmpty());
-    await h.pumpScreen(
-      t,
-      AddFoodScreen(deps: h.deps, meal: MealType.breakfast),
-    );
-    await h.run(t, () async {});
-    await t.enterText(find.byType(TextField), 'banana');
-    await t.pump();
-    await h.run(t, () async {});
-    await h.run(t, () async {});
-    await t.tap(find.text('Banana'));
-    await settle(t, h);
-    await t.tap(find.text('Add photo'));
-    await t.pump();
-    await t.pump(const Duration(milliseconds: 400));
-    await t.tap(find.text('Choose from gallery'));
-    await settle(t, h);
-    await t.tap(find.text('Log'));
-    await settle(t, h);
-    final f = (await t.runAsync(() => h.deps.repo.all()))!.single as FoodLog;
-    expect(await t.runAsync(() => h.deps.photos.forLog(f.id)), hasLength(1));
-    await h.pumpScreen(t, DiaryScreen(deps: h.deps));
-    await settle(t, h);
-    expect(find.byKey(Key('meal-photo-${f.id}')), findsOneWidget);
-    await h.close(t);
-  });
+  testWidgets(
+    'PHO-11 Add food has Add photo and the diary shows the thumbnail',
+    (t) async {
+      final h = AppHarness();
+      h.picker.next = testJpeg();
+      await h.run(t, () => h.deps.library.seedIfEmpty());
+      await h.pumpScreen(
+        t,
+        AddFoodScreen(deps: h.deps, meal: MealType.breakfast),
+      );
+      await h.run(t, () async {});
+      await t.enterText(find.byType(TextField), 'banana');
+      await t.pump();
+      await h.run(t, () async {});
+      await h.run(t, () async {});
+      await t.tap(find.text('Banana'));
+      await settle(t, h);
+      await t.tap(find.text('Add photo'));
+      await t.pump();
+      await t.pump(const Duration(milliseconds: 400));
+      await t.tap(find.text('Choose from gallery'));
+      await settle(t, h);
+      await t.tap(find.text('Log'));
+      await settle(t, h);
+      final f = (await t.runAsync(() => h.deps.repo.all()))!.single as FoodLog;
+      expect(await t.runAsync(() => h.deps.photos.forLog(f.id)), hasLength(1));
+      await h.pumpScreen(t, DiaryScreen(deps: h.deps));
+      await settle(t, h);
+      expect(find.byKey(Key('meal-photo-${f.id}')), findsOneWidget);
+      await h.close(t);
+    },
+  );
 }

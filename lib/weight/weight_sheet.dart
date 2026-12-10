@@ -5,6 +5,7 @@ import '../design/tokens.dart';
 import '../domain/log.dart';
 import '../domain/log_type.dart';
 import '../domain/units.dart';
+import '../photos/photo_widgets.dart';
 import '../today/capture_sheet.dart';
 
 /// Weigh-in straight from Today: the field is prefilled with the last
@@ -53,12 +54,14 @@ class _WeightBodyState extends State<_WeightBody> {
         : Units.num1(widget.editing!.bodyFatPct!),
   );
   late final _note = TextEditingController(text: widget.editing?.note ?? '');
+  final _photos = PhotoController();
 
   @override
   void dispose() {
     _kg.dispose();
     _fat.dispose();
     _note.dispose();
+    _photos.dispose();
     super.dispose();
   }
 
@@ -79,7 +82,8 @@ class _WeightBodyState extends State<_WeightBody> {
         note: _note.text,
       );
     } else {
-      await r.createWeight(kg, bodyFatPct: fat, note: _note.text);
+      final id = await r.createWeight(kg, bodyFatPct: fat, note: _note.text);
+      await _photos.attachTo(widget.deps.photos, id);
     }
     if (mounted) Navigator.pop(context);
   }
@@ -120,6 +124,12 @@ class _WeightBodyState extends State<_WeightBody> {
             ),
           ),
         ],
+      ),
+      const SizedBox(height: Space.m),
+      PhotoField(
+        deps: widget.deps,
+        controller: _photos,
+        logId: widget.editing?.id,
       ),
       const SizedBox(height: Space.m),
       FilledButton(

@@ -116,12 +116,12 @@ Legend: `[x]` done, `[ ]` todo.
 ## Phase 11: Photos (weight and food)
 **Exit gate:** a progress photo on a weigh-in and a photo on a meal, encrypted, backed up and deleted with their log.
 
-- [ ] Schema v2: `attachment` table (additive migration), also carrying what Health Connect needs
-- [ ] Capture through the system camera or gallery, no camera permission
-- [ ] Encrypted app-private files, location data stripped, resized, thumbnails
-- [ ] Trash and the 30-day purge cover photos; ZIP backup and restore include them
-- [ ] Progress-photo strip and before/after comparison; meal photo in the diary
-- [ ] Decision recorded: photo attachments are allowed, camera calorie scanning stays excluded
+- [x] Schema v2: `attachment` table (additive migration), also carrying what Health Connect needs
+- [x] Capture through the system camera or gallery, no camera permission
+- [x] Encrypted app-private files, location data stripped, resized, thumbnails
+- [x] Trash and the 30-day purge cover photos; ZIP backup and restore include them
+- [x] Progress-photo strip and before/after comparison; meal photo in the diary
+- [x] Decision recorded: photo attachments are allowed, camera calorie scanning stays excluded
 
 ## Phase 12: Health Connect
 **Exit gate:** opt-in read and write of weight, water, sleep, workouts and food, with no `INTERNET`.

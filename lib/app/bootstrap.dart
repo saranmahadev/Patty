@@ -1,5 +1,7 @@
+import 'dart:convert';
 import 'dart:io';
 
+import 'package:crypto/crypto.dart' as crypto;
 import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
 
@@ -17,6 +19,10 @@ import '../lock/secret_store.dart';
 
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 
+import '../photos/photo_picker.dart';
+import '../photos/photo_processor.dart';
+import '../photos/photo_service.dart';
+import '../photos/photo_vault.dart';
 import '../reminders/battery_optimizer.dart';
 import '../reminders/reminder_scheduler.dart';
 import '../reminders/reminder_service.dart';
@@ -44,6 +50,15 @@ Future<AppDeps> openDeps({
     await repo.purgeExpired();
     await library.seedIfEmpty();
   }
+  // The photo key is derived from the database key, so it also lives in
+  // the Keystore and is never stored on its own.
+  final photoKey = crypto.sha256.convert(utf8.encode('patty-photos:$key'));
+  final photos = PhotoService(
+    db,
+    FilePhotoVault(Directory(p.join(dir.path, 'photos')), photoKey.bytes),
+    ImagePhotoProcessor(),
+  );
+  if (housekeeping) await photos.sweep();
   final lock = LockService(SecureSecretStore(), LocalAuthBiometrics());
   await lock.load();
   final planner = PlannerRepository(db);
@@ -59,11 +74,13 @@ Future<AppDeps> openDeps({
     settings: settings,
     library: library,
     planner: planner,
-    backup: BackupService(db, repo, library: library),
+    backup: BackupService(db, repo, library: library, photos: photos),
     io: SystemBackupIo(),
     lock: lock,
     reminders: reminders,
     battery: SystemBatteryOptimizer(),
+    photos: photos,
+    picker: SystemPhotoPicker(),
   );
 }
 

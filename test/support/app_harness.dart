@@ -33,8 +33,8 @@ class AppHarness {
        store = MemorySecretStore(),
        scheduler = FakeScheduler(),
        battery = FakeBattery(),
-      vault = MemoryPhotoVault(),
-      picker = FakePicker(),
+       vault = MemoryPhotoVault(),
+       picker = FakePicker(),
        repoH = RepoHarness(start: start) {
     final settings = AppSettings.inMemory(onboarded: onboarded);
     final planner = PlannerRepository(repoH.db, newId: () => 'p${++_pn}');

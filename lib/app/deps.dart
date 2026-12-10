@@ -5,6 +5,8 @@ import '../data/library_repository.dart';
 import '../data/log_repository.dart';
 import '../data/planner_repository.dart';
 import '../lock/lock_service.dart';
+import '../photos/photo_picker.dart';
+import '../photos/photo_service.dart';
 import '../reminders/battery_optimizer.dart';
 import '../reminders/reminder_service.dart';
 import '../domain/log.dart';
@@ -23,6 +25,8 @@ class AppDeps {
     required this.lock,
     required this.reminders,
     required this.battery,
+    required this.photos,
+    required this.picker,
   });
 
   final AppDatabase db;
@@ -35,6 +39,8 @@ class AppDeps {
   final LockService lock;
   final ReminderService reminders;
   final BatteryOptimizer battery;
+  final PhotoService photos;
+  final PhotoPicker picker;
 
   int get offsetMinutes => repo.now.toLocal().timeZoneOffset.inMinutes;
 

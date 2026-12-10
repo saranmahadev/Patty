@@ -1,7 +1,6 @@
 import 'dart:io';
 import 'dart:typed_data';
 
-import 'package:drift/drift.dart';
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:image/image.dart' as img;
@@ -33,17 +32,16 @@ void main() {
     });
 
     test('PHO-2 a small photo is not enlarged', () async {
-      final p = await ImagePhotoProcessor(
-        inIsolate: false,
-      ).process(testJpeg(w: 300, h: 200));
+      final p = await ImagePhotoProcessor(inIsolate: false)
+          .process(testJpeg(w: 300, h: 200));
       expect(img.decodeJpg(p.full)!.width, 300);
     });
 
     test('PHO-2 a file that is not an image is refused', () async {
       expect(
-        () => ImagePhotoProcessor(
-          inIsolate: false,
-        ).process(Uint8List.fromList([1, 2, 3])),
+        () =>
+            ImagePhotoProcessor(inIsolate: false)
+                .process(Uint8List.fromList([1, 2, 3])),
         throwsA(isA<FormatException>()),
       );
     });
@@ -108,25 +106,23 @@ void main() {
 
     test('PHO-1 version 1 data survives the upgrade to schema 2', () async {
       expect(AppDatabase.currentSchemaVersion, 2);
-      final raw = sql.sqlite3.openInMemory();
-      final first = AppDatabase(
-        NativeDatabase.opened(raw, closeUnderlyingWhenClosed: false),
-      );
-      final repo = h.repo;
-      expect(repo, isNotNull);
+      final dir = Directory.systemTemp.createTempSync('patty-mig');
+      addTearDown(() => dir.deleteSync(recursive: true));
+      final file = File('${dir.path}/p.db');
+      final first = AppDatabase(NativeDatabase(file));
       await first.customStatement(
-        "INSERT INTO log (id, type, created_at_ms, tz_offset_minutes, local_day) "
-        "VALUES ('old', 'water', 1, 0, '2026-01-01')",
+        "INSERT INTO log (id, type, created_at_ms, tz_offset_minutes, "
+        "local_day) VALUES ('old', 'water', 1, 0, '2026-01-01')",
       );
       await first.customStatement(
         "INSERT INTO water_log (log_id, ml) VALUES ('old', 250)",
       );
       await first.close();
+      final raw = sql.sqlite3.open(file.path);
       raw.execute('DROP TABLE attachment');
       raw.execute('PRAGMA user_version = 1');
-      final upgraded = AppDatabase(
-        NativeDatabase.opened(raw, closeUnderlyingWhenClosed: false),
-      );
+      raw.close();
+      final upgraded = AppDatabase(NativeDatabase(file));
       final rows = await upgraded.customSelect('SELECT * FROM water_log').get();
       expect(rows.single.data['ml'], 250);
       final t = await upgraded
@@ -136,23 +132,25 @@ void main() {
           .get();
       expect(t, hasLength(1));
       await upgraded.close();
-      raw.dispose();
     });
 
-    test('PHO-4 photos attach to weight and food logs only, up to four', () async {
-      final w = await h.repo.createWeight(80);
-      final id = await photos.add(w, testJpeg());
-      expect((await photos.forLog(w)).single.id, id);
-      expect(vault.files.keys, contains(id));
-      final water = await h.repo.createWater(250);
-      expect(() => photos.add(water, testJpeg()), throwsArgumentError);
-      expect(() => photos.add('nope', testJpeg()), throwsStateError);
-      for (var i = 0; i < 3; i++) {
-        await photos.add(w, testJpeg());
-      }
-      expect(() => photos.add(w, testJpeg()), throwsArgumentError);
-      expect(await photos.forLog(w), hasLength(4));
-    });
+    test(
+      'PHO-4 photos attach to weight and food logs only, up to four',
+      () async {
+        final w = await h.repo.createWeight(80);
+        final id = await photos.add(w, testJpeg());
+        expect((await photos.forLog(w)).single.id, id);
+        expect(vault.files.keys, contains(id));
+        final water = await h.repo.createWater(250);
+        expect(() => photos.add(water, testJpeg()), throwsArgumentError);
+        expect(() => photos.add('nope', testJpeg()), throwsStateError);
+        for (var i = 0; i < 3; i++) {
+          await photos.add(w, testJpeg());
+        }
+        expect(() => photos.add(w, testJpeg()), throwsArgumentError);
+        expect(await photos.forLog(w), hasLength(4));
+      },
+    );
 
     test('PHO-5 a photo can be removed', () async {
       final w = await h.repo.createWeight(80);
@@ -177,26 +175,38 @@ void main() {
       expect(vault.files, isEmpty);
     });
 
-    test('PHO-7 progress photos are newest first with date and weight', () async {
-      final a = await h.repo.createWeight(82, at: DateTime.utc(2026, 11, 1, 8));
-      final b = await h.repo.createWeight(80, at: DateTime.utc(2026, 11, 15, 8));
-      await h.repo.createWeight(79, at: DateTime.utc(2026, 11, 20, 8));
-      await photos.add(a, testJpeg());
-      await photos.add(b, testJpeg());
-      final list = await photos.progressPhotos();
-      expect(list.map((p) => p.kg), [80, 82]);
-      expect(list.first.localDay, '2026-11-15');
-      expect(await photos.progressPhotos(limit: 1), hasLength(1));
-      final food = await h.repo.createFood(
-        meal: MealType.lunch,
-        name: 'x',
-        grams: 1,
-        nutrition: Nutrition.zero,
-      );
-      await photos.add(food, testJpeg());
-      expect(await photos.progressPhotos(), hasLength(2),
-          reason: 'meal photos are not progress photos');
-    });
+    test(
+      'PHO-7 progress photos are newest first with date and weight',
+      () async {
+        final a = await h.repo.createWeight(
+          82,
+          at: DateTime.utc(2026, 11, 1, 8),
+        );
+        final b = await h.repo.createWeight(
+          80,
+          at: DateTime.utc(2026, 11, 15, 8),
+        );
+        await h.repo.createWeight(79, at: DateTime.utc(2026, 11, 20, 8));
+        await photos.add(a, testJpeg());
+        await photos.add(b, testJpeg());
+        final list = await photos.progressPhotos();
+        expect(list.map((p) => p.kg), [80, 82]);
+        expect(list.first.localDay, '2026-11-15');
+        expect(await photos.progressPhotos(limit: 1), hasLength(1));
+        final food = await h.repo.createFood(
+          meal: MealType.lunch,
+          name: 'x',
+          grams: 1,
+          nutrition: Nutrition.zero,
+        );
+        await photos.add(food, testJpeg());
+        expect(
+          await photos.progressPhotos(),
+          hasLength(2),
+          reason: 'meal photos are not progress photos',
+        );
+      },
+    );
 
     test('PHO-16 files with no row are swept', () async {
       await vault.put('stray', testJpeg(), testJpeg());

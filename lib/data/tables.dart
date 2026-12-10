@@ -15,6 +15,22 @@ class Logs extends Table {
   Set<Column> get primaryKey => {id};
 }
 
+/// A photo attached to a weigh-in or a meal. The image itself lives
+/// encrypted in the photo vault; this row says which log it belongs to.
+@DataClassName('AttachmentRow')
+class Attachments extends Table {
+  @override
+  String get tableName => 'attachment';
+  TextColumn get id => text()();
+  TextColumn get logId =>
+      text().references(Logs, #id, onDelete: KeyAction.cascade)();
+  IntColumn get width => integer()();
+  IntColumn get height => integer()();
+  IntColumn get createdAtMs => integer()();
+  @override
+  Set<Column> get primaryKey => {id};
+}
+
 mixin _LogRef on Table {
   TextColumn get logId =>
       text().references(Logs, #id, onDelete: KeyAction.cascade)();

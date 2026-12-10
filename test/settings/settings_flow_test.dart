@@ -250,14 +250,15 @@ void main() {
     for (final n in ['Morning weight', 'Water', 'Meals', 'Sleep', 'Mood']) {
       expect(find.text(n), findsOneWidget);
     }
-    expect(
-      t
-          .widgetList<SwitchListTile>(find.byType(SwitchListTile))
-          .every((s) => !s.value),
-      isTrue,
-    );
+    for (final n in ['Morning weight', 'Water', 'Meals', 'Sleep', 'Mood']) {
+      expect(
+        t.widget<SwitchListTile>(find.widgetWithText(SwitchListTile, n)).value,
+        isFalse,
+      );
+    }
     expect(find.text('Walk'), findsOneWidget);
     expect(find.text('Off'), findsOneWidget);
+    expect(h.scheduler.once, isEmpty);
     expect(h.scheduler.scheduled, isEmpty);
     await h.close(t);
   });
@@ -274,14 +275,13 @@ void main() {
     await t.tap(find.text('OK'));
     await t.pump();
     await h.run(t, () async {});
-    expect(h.scheduler.scheduled, hasLength(1));
-    expect(h.scheduler.scheduled.values.single.minutes, 10 * 60);
+    expect(h.scheduler.once, hasLength(7));
     expect(h.deps.settings.reminders[Reminder.water], 600);
     expect(find.text('10:00'), findsOneWidget);
     await t.tap(find.widgetWithText(SwitchListTile, 'Water'));
     await t.pump();
     await h.run(t, () async {});
-    expect(h.scheduler.scheduled, isEmpty);
+    expect(h.scheduler.once, isEmpty);
     await h.close(t);
   });
 
@@ -349,13 +349,13 @@ void main() {
       await h.run(t, () async {
         await h.deps.reminders.enable(Reminder.water, 600);
       });
-      expect(h.scheduler.scheduled, isNotEmpty);
+      expect(h.scheduler.once, isNotEmpty);
       await h.run(t, () async {
         await h.deps.backup.deleteAll();
         await h.deps.settings.reset();
         await h.deps.reminders.syncAll();
       });
-      expect(h.scheduler.scheduled, isEmpty);
+      expect(h.scheduler.once, isEmpty);
       await h.close(t);
     },
   );

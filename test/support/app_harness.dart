@@ -45,7 +45,7 @@ class AppHarness {
       ),
       io: this.io,
       lock: lock ?? LockService(store, bio, iterations: 1000),
-      reminders: ReminderService(settings, planner, scheduler),
+      reminders: ReminderService(settings, planner, scheduler, repoH.repo),
       battery: battery,
     );
   }

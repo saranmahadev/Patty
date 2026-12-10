@@ -5,9 +5,13 @@ class FakeBattery implements BatteryOptimizer {
   bool exempt;
   bool grantsOnRequest;
   int requests = 0;
+  int settingsOpened = 0;
 
   @override
   Future<bool> isExempt() async => exempt;
+
+  @override
+  Future<void> openAppSettings() async => settingsOpened++;
 
   @override
   Future<void> requestExemption() async {

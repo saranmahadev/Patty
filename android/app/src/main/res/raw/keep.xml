@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Resources used only by name (notification icon) must survive resource shrinking. -->
+<resources xmlns:tools="http://schemas.android.com/tools"
+    tools:keep="@drawable/ic_stat_patty,@drawable/ic_splash_mark,@drawable/ic_launcher_foreground,@drawable/ic_launcher_monochrome" />

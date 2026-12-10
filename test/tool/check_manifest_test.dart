@@ -66,4 +66,14 @@ void main() {
       'android.permission.health.READ_HEART_RATE',
     });
   });
+
+  test('POL-7 resources used only by name survive release shrinking', () {
+    final keep = File('android/app/src/main/res/raw/keep.xml')
+        .readAsStringSync();
+    expect(keep, contains('@drawable/ic_stat_patty'));
+    expect(
+      File('android/app/src/main/res/drawable/ic_stat_patty.xml').existsSync(),
+      isTrue,
+    );
+  });
 }

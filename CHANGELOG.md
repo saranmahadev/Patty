@@ -1,0 +1,13 @@
+# Changelog
+
+## Unreleased
+- 1.0.0 beta: MIT licence, release workflow (merge to main publishes the next rc APK), docs fixes, Health Connect plan.
+- Phase 8: full Settings (profile, units, theme, targets, dashboard, serving sizes), optional reminders off by default, About, chart summaries for screen readers, accessibility and dark/light smoke tests, release build with a permission check. Version 0.9.0.
+- Phase 7: JSON, passphrase-protected, CSV and ZIP backup with checksummed all-or-nothing restore; trash and delete-all; optional app lock with PIN, wait after wrong tries, biometrics and background lock; Settings tab.
+- Phase 6: unified History calendar and day journal; Insights with five cross-tracker observations worded as patterns, each stating its data and minimum.
+- Phase 5: goals (target, daily, weekly, consistency) that update from logs with pause, resume, complete and history; habits with a calendar, skip, undo, archive and skip-aware streaks; Today shows habits and the active goal.
+- Phase 0: Flutter project, Quiet Precision theme, calculation library.
+- Phase 4: offline food database (90 foods), custom foods, favourites and recents, meals and diary, repeat previous meal, recipes with calculated per-serving nutrition, nutrition progress.
+- Phase 3: sleep (log last night, consistency), workouts (two-tap walk, strength sets, pace, templates, repeat last), offline exercise library.
+- Phase 2: weight and measurements (Body), mood with line-art faces, Water screen, line and bar charts, time filters, Progress hub.
+- Phase 1: encrypted database, `log` model and repository, settings, units, Today dashboard with quick logging and timeline, water capture.

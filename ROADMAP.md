@@ -1,138 +1,96 @@
 # Roadmap
 
-Patty is built in small phases. Each phase ends with something usable on a real phone, a green build and tests for its calculations. Nothing in a later phase starts until the earlier one is done.
+Built like Moment: each phase is a release (0.N.0) with an exit gate, built test-first (see [PROCESS.md](PROCESS.md)).
 
-**Rule for every phase:** logging stays fast. Core flows meet these targets before the phase is closed.
+Nine phases. A phase is done when every criterion in its specs is `done` and the gate in [PROCESS.md](PROCESS.md) passes. Finished phases are tagged `phase-N`.
 
-| Flow | Target |
-|---|---|
-| Log water | One tap |
-| Log weight from Today | Two taps and no form |
-| Log a walk | Two taps plus a duration |
-| Repeat a usual breakfast | One or two taps |
-| Log last night's sleep | One entry |
-| Log mood | A few seconds |
+Legend: `[x]` done, `[ ]` todo.
 
-Legend: `[x]` done, `[ ]` to do.
+## Phase 0: Foundation
+**Release 0.1.0. Exit gate:** Builds; encrypted database opens only with its key.
 
----
+- [x] Flutter project (Android), Drift on encrypted SQLite (SQLite3 Multiple Ciphers), Moment-style layout
+- [x] Quiet Precision theme, light and dark, fonts bundled
+- [x] Five-tab shell
+- [x] Pure calculation library with tests
+- [x] `specs/`, README, ROADMAP, PROCESS, CLAUDE
+- [x] Debug APK builds
 
-## Phase 0. Scaffold and design
+## Phase 1: Moments and Today
+**Release 0.2.0. Exit gate:** Log water from Today and see it on the timeline; delete with undo.
 
-- [x] Complete UI design: 37 screens, light and dark (`docs/design`)
-- [x] Design system: palette, type scale, icons, components, navigation rules
-- [x] Gradle project: Kotlin 2.0, Compose, Room, Navigation, kotlinx.serialization, version catalog, wrapper
-- [x] Data model v1 (Room): weight, water, sleep, mood, workout, habit, completion, goal
-- [x] Repository and DAOs, soft deletion
-- [x] Backup format v1: schema version, SHA-256 checksum, verified atomic import
-- [x] Pure calculation engine with unit tests
-- [x] Theme tokens, Manrope and Inter bundled
-- [ ] **First green build** (not yet compiled)
+- [x] `log` table plus typed detail tables; repository with injected clock and ids
+- [x] Settings (units, targets, theme, dashboard)
+- [x] Fast-capture row with one tap per tracker (trackers join as they are built)
+- [x] Today timeline with daily totals, tap to edit or delete, undo from Trash
+- [?] Today screen matching the design, light and dark (needs a visual check)
 
-## Phase 1. Shell and Today
+## Phase 2: Water, Weight and Mood
+**Release 0.3.0. Exit gate:** Water, weight and mood logged, edited and charted over every time filter.
 
-Goal: an app that opens, looks right and shows real numbers.
+- [x] One-tap water, custom quantity, edit and delete (daily target in settings)
+- [x] Weigh-in from Today, BMI, 7-day average, measurements
+- [x] Five-level mood with energy, stress and a note
+- [x] Simple charts and time filters (7d, 30d, 90d, 6m, 1y, all, custom)
 
-- [ ] Green `assembleDebug` and `testDebugUnitTest`
-- [ ] GitHub Actions: build and unit tests on every push
-- [ ] Licence file
-- [ ] Theme: Manrope and Inter type scale, light and dark, shared components (eyebrow, big number, hairline, meter, chip, segmented control)
-- [ ] Lucide icon set as `ImageVector`s built from the design's path data
-- [ ] Navigation: five tabs, tracker routes, back handling
-- [ ] Welcome and profile setup (units, height, birth date, which trackers to track)
-- [ ] Today: daily overview, quick logging grid, morning weigh-in stepper, habits, active goal
-- [ ] Customise dashboard (show, hide, reorder)
-- [ ] Compose UI tests for the Today flow
+## Phase 3: Sleep and Workouts
+**Release 0.4.0. Exit gate:** A walk in two taps; a strength session with sets; log last night's sleep.
 
-**Done when:** a new install reaches Today in three taps and shows live data.
+- [x] One-entry sleep log, log last night, consistency
+- [x] Quick cardio (a walk in two taps) with calculated pace
+- [x] Strength sets, templates, repeat last workout
+- [x] Exercise library
 
-## Phase 2. Water and Body
+## Phase 4: Nutrition
+**Release 0.5.0. Exit gate:** Log the same breakfast in two taps; a recipe logged per serving.
 
-- [ ] Water: quick add (configurable servings), custom amount, edit and delete entries, daily and weekly views, target
-- [ ] Weight: log from Today and from Body, 7-day average, change over period, BMI, history list
-- [ ] Weight chart with target line (Canvas), time filters 7D, 30D, 90D, 6M, 1Y, All, custom
-- [ ] Body measurements and body fat, baseline comparison table (adds `BodyMeasurement`, migration 1 to 2)
-- [ ] Shared chart components: line, bars, floating range bars
+- [x] Offline food database, custom foods, favourites, recents
+- [x] Meals by type, repeat a previous meal
+- [x] Recipes with automatic per-serving nutrition
+- [x] Daily totals against targets
 
-## Phase 3. Sleep and Mood
+## Phase 5: Goals and Habits
+**Release 0.6.0. Exit gate:** A goal and a habit update from logs; streaks skip-aware.
 
-- [ ] Sleep: one entry, log the previous night in the morning, time pickers, quality 1 to 5
-- [ ] Sleep stats: average, consistency (bedtime spread), average quality, duration vs target, bedtime and wake pattern
-- [ ] Mood: five-level scale, energy and stress, short note, 14-day trend, weekly distribution
-- [ ] Mood vs sleep observation
+- [x] Target, daily, weekly and consistency goals, progress from logs
+- [x] Pause, resume, complete, goal history
+- [x] Habits with calendar, skip, undo
+- [x] Skip-aware streaks and completion rates
 
-## Phase 4. Workout
+## Phase 6: History and Insights
+**Release 0.7.0. Exit gate:** Any day opens as a full journal; insights worded as patterns.
 
-- [ ] Quick cardio: walking, running, cycling, swimming, yoga, stretching, other, duration, optional distance, calculated pace
-- [ ] Strength sessions: exercises, sets, reps, weight, volume (adds `Exercise`, `WorkoutSet`, migration)
-- [ ] Exercise library (built-in, offline) and custom exercises
-- [ ] Templates, favourites, repeat previous workout
-- [ ] Weekly frequency, active minutes, distance, strength progression, active days
+- [x] Unified calendar and day journal
+- [x] Per-tracker progress views
+- [x] Cross-tracker observations (worded as patterns, not causes)
 
-## Phase 5. Nutrition
+## Phase 7: Data ownership
+**Release 0.8.0. Exit gate:** Backup restores everything on a fresh install; app lock works.
 
-- [ ] Built-in offline food database (per 100 g and per serving), search, categories
-- [ ] Custom foods, favourites, recents
-- [ ] Meal logging by type with serving size and unit
-- [ ] Repeat previous meal or usual breakfast in one or two taps
-- [ ] Recipes: ingredients, quantities, servings, calculated per-serving nutrition, log directly as a meal
-- [ ] Daily totals vs targets, choice of displayed nutrients (calories and macros by default)
-- [ ] Source and licence of the food dataset documented (must be redistributable)
+- [x] JSON backup and restore with schema version and checksum
+- [x] CSV export, ZIP package
+- [x] Delete a record, delete everything
+- [x] App lock with biometrics, encrypted database
 
-## Phase 6. Goals and Habits
+## Phase 8: Polish and release
+**Release 0.9.0. Exit gate:** All spec screens reachable in light and dark; release build.
 
-- [ ] Goals for every tracker: target, daily, weekly and consistency types
-- [ ] Automatic progress from logs, with a baseline captured at creation
-- [ ] Pause, resume, complete, edit, goal history
-- [ ] Habits: icon, category, frequency, optional reminder, mark, undo, skip
-- [ ] Habit calendar, current and longest streak, totals, weekly and monthly rates
-- [ ] Non-punitive streak rules covered by tests (already in `Calc.streak`)
+- [x] Optional reminders, off by default
+- [x] Metric and imperial units
+- [x] Customisable dashboard
+- [x] Accessibility pass, release build
+- [x] Optional Health Connect: decided out of 1.0 (`specs/decisions/0004-health-connect.md`); Settings explains why
 
-## Phase 7. Progress, Insights and History
+## Release 1.0 (beta)
+**Exit gate:** a beta on a real phone, then release signing.
 
-- [ ] Progress overview with per-module trends and shared time filters
-- [ ] Cross-category insights, worded as observations and never as causes:
-  sleep vs mood, workouts vs mood, sleep consistency, nutrition consistency, weight trend vs activity
-- [ ] Unified calendar showing which trackers have entries each day
-- [ ] Day journal with edit and delete of any entry
+- [x] MIT licence
+- [x] GitHub Actions builds and publishes the APK on every merge to `main`
+- [ ] Walk every `[?]` item on a real device (reminders, biometrics, share and restore, visual match)
+- [ ] Release signing with a real keystore
+- [ ] Health Connect, if wanted (plan in `specs/decisions/0004-health-connect.md`)
 
-## Phase 8. Data ownership and security
-
-- [ ] Backup and restore UI with a chosen location (Storage Access Framework)
-- [ ] JSON backup (format exists), CSV export per tracker, ZIP package
-- [ ] Recoverable delete (30 days) and delete all data
-- [ ] Encrypted local database
-- [ ] App lock: PIN, biometrics, lock on background
-- [ ] Passphrase-protected backups
-- [ ] Safe migration tests for every schema version
-- [ ] Optional device-to-device transfer, no account
-
-## Phase 9. Reminders, units and polish
-
-- [ ] Reminders (all off by default): morning weight, water, meals, sleep, mood, per habit. WorkManager enters here
-- [ ] Quiet hours, notification permission flow
-- [ ] Metric and imperial units throughout, with explicit stored units
-- [ ] Accessibility: touch targets of at least 48 dp, TalkBack labels, contrast, font scaling
-- [ ] Performance pass: startup, long histories, chart drawing
-- [ ] Optional Health Connect import and export, isolated from the core
-- [ ] Release build, signing, F-Droid and GitHub Releases metadata
-
----
-
-## Quality bar for every phase
-
-- Calculations are in `domain`, deterministic and unit tested
-- Room migrations are tested, never destructive
-- Each screen is checked against its design in `docs/design`, light and dark
-- No network permission, no third-party analytics, ever
-- New dependencies need a written reason in the pull request
-
-## Open decisions
-
-| Question | Options | Decide by |
-|---|---|---|
-| Licence | GPL-3.0, Apache-2.0 or MIT | Phase 1 |
-| Food dataset | USDA FoodData Central (public domain) or Open Food Facts (ODbL) | Phase 5 |
-| Database encryption | SQLCipher or app-level encryption of sensitive columns | Phase 8 |
-| Module split | Stay single-module or split `core` and `feature` | When build times hurt |
-| Distribution | GitHub Releases only, or F-Droid as well | Phase 9 |
+## Decided
+- Licence: MIT (`specs/decisions/0005-licence-and-releases.md`)
+- Offline food dataset: `specs/decisions/0003-food-dataset.md`
+- Database encryption: SQLite3 Multiple Ciphers, key in the Android Keystore

@@ -12,19 +12,26 @@ import 'package:patty/design/theme.dart';
 import 'package:patty/settings/app_settings.dart';
 
 import 'fake_backup_io.dart';
+import 'fake_battery.dart';
 import 'fake_bio.dart';
 import 'fake_scheduler.dart';
 import 'repo_harness.dart';
 
 /// The real app on an in-memory database with a fixed clock.
 class AppHarness {
-  AppHarness({DateTime? start, FakeBackupIo? io, LockService? lock})
+  AppHarness({
+    DateTime? start,
+    FakeBackupIo? io,
+    LockService? lock,
+    bool onboarded = true,
+  })
     : io = io ?? FakeBackupIo(),
       bio = FakeBio(),
       store = MemorySecretStore(),
       scheduler = FakeScheduler(),
+      battery = FakeBattery(),
       repoH = RepoHarness(start: start) {
-    final settings = AppSettings.inMemory();
+    final settings = AppSettings.inMemory(onboarded: onboarded);
     final planner = PlannerRepository(repoH.db, newId: () => 'p${++_pn}');
     deps = AppDeps(
       db: repoH.db,
@@ -40,6 +47,7 @@ class AppHarness {
       io: this.io,
       lock: lock ?? LockService(store, bio, iterations: 1000),
       reminders: ReminderService(settings, planner, scheduler),
+      battery: battery,
     );
   }
 
@@ -47,6 +55,7 @@ class AppHarness {
   final FakeBackupIo io;
   final FakeBio bio;
   final FakeScheduler scheduler;
+  final FakeBattery battery;
   final MemorySecretStore store;
   final RepoHarness repoH;
   late final AppDeps deps;

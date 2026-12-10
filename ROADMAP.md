@@ -126,13 +126,13 @@ Legend: `[x]` done, `[ ]` todo.
 ## Phase 12: Health Connect
 **Exit gate:** opt-in read and write of weight, body fat, water, sleep, workouts and food, with the user deciding every conflict, and no `INTERNET`. Full plan: `specs/decisions/0004-health-connect.md`; criteria: `specs/features/health-connect.md`.
 
-- [ ] Spec, permission allow-list and manifest entries
-- [ ] Schema 3 (source and external id on logs, `hc_inbox`) with an additive migration
-- [ ] Pure mapper and duplicate detector
-- [ ] `HealthStore` seam with a fake; write path (idempotent, edits, Trash)
-- [ ] Read path with change tokens; Incoming inbox; duplicate resolution (Keep mine, Use theirs, Keep both)
-- [ ] Settings screen, rationale screen, Today row, source labels
-- [ ] Backup, CSV, delete all, disconnect
+- [x] Spec, permission allow-list and manifest entries
+- [x] Schema 3 (source and external id on logs, `hc_inbox`) with an additive migration
+- [x] Pure mapper and duplicate detector
+- [x] `HealthStore` seam with a fake; write path (idempotent, edits, Trash)
+- [x] Read path (last 30 days, de-duplicated by record id); Incoming inbox; duplicate resolution (Keep mine, Use theirs, Keep both)
+- [x] Settings screen, rationale screen, Today row, source labels
+- [x] Backup, CSV, delete all, disconnect
 - [ ] Device pass on Android 14 or newer and on Android 13 with the app installed
 
 ## Not planned

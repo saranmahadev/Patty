@@ -32,6 +32,8 @@ State is held with Flutter built-ins (`StreamBuilder` over Drift streams, `Liste
 | flutter_local_notifications, timezone, flutter_timezone | optional reminders (Phase 8) |
 | image_picker | take a photo or choose one through the system camera and gallery apps, so Patty needs no camera permission (Phase 11) |
 | image | resize, thumbnail and re-encode photos in pure Dart, which also drops EXIF and location data (Phase 11) |
+| androidx.health.connect:connect-client (Android, Kotlin) | the optional Health Connect exchange (Phase 12). Used only from `HealthConnectChannel.kt`; it needs no network and is inert until the user switches a type on |
+| kotlinx-coroutines-android (Android) | the suspend calls of the Health Connect client |
 
 Dev: flutter_lints, fake_async.
 

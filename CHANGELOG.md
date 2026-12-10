@@ -1,6 +1,10 @@
 # Changelog
 
 ## Unreleased
+- Phase 12: optional two-way Health Connect for weight and body fat, water, sleep, workouts and food. Logs are written right after saving; records from other apps wait in an Incoming inbox (last 30 days) where you accept, skip or settle possible duplicates with Keep mine, Use theirs or Keep both. Off by default, per-type switches, standing choices, disconnect. Schema 3. Needs Android 8 or newer.
+- Phase 11: weigh-in and meal photos, progress strip and Compare, ZIP backup carries photos.
+- Phase 10: Reminders 2.0 (several times, weekdays, quiet hours, snooze, skip when logged, action buttons, battery guidance).
+- Phase 9: new icon, step-by-step first-run setup, battery request.
 - 1.0.0 beta: MIT licence, release workflow (merge to main publishes the next rc APK), docs fixes, Health Connect plan.
 - Phase 8: full Settings (profile, units, theme, targets, dashboard, serving sizes), optional reminders off by default, About, chart summaries for screen readers, accessibility and dark/light smoke tests, release build with a permission check. Version 0.9.0.
 - Phase 7: JSON, passphrase-protected, CSV and ZIP backup with checksummed all-or-nothing restore; trash and delete-all; optional app lock with PIN, wait after wrong tries, biometrics and background lock; Settings tab.

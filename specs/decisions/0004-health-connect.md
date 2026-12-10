@@ -39,7 +39,7 @@ A possible duplicate is an incoming record that matches an existing log of the s
 
 It is shown side by side with the existing log and offers three choices:
 1. **Keep mine** (the incoming one is skipped and remembered).
-2. **Use theirs** (the log's values are replaced; the previous values are kept in the log's note so nothing is lost).
+2. **Use theirs** (my log goes to Trash, recoverable for 30 days, and theirs is added).
 3. **Keep both.**
 
 No rule decides this on its own. Optional standing choices, set by the user per data type and per source app: **Ask each time** (the default), **Always accept** or **Always skip**. They are listed in Settings and can be cleared.
@@ -73,7 +73,12 @@ No rule decides this on its own. Optional standing choices, set by the user per 
 7. Backup, CSV, delete all, disconnect (0.5).
 8. Device pass on Android 14 or newer, then Android 13 with the app installed (1 to 2).
 
-## Open choices for the owner
-1. Offer the optional older-history import (extra permission)?
-2. Offer the one-time height import?
-3. Write a log to Health Connect right after saving, or only on sync?
+## Decided by the owner
+- No import of history older than 30 days.
+- No height import.
+- A log is written to Health Connect automatically right after it is saved.
+
+## Implementation notes
+- A thin Kotlin channel over `androidx.health.connect:connect-client` instead of a general plugin: the channel needs client record ids and per-record delete, which keeps the plugin list short.
+- Reads use a time window (last 30 days) and are de-duplicated by Health Connect record id, instead of change tokens.
+- A weigh-in's body fat and a workout's distance travel inside the same logical record.

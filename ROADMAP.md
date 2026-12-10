@@ -82,13 +82,56 @@ Legend: `[x]` done, `[ ]` todo.
 - [x] Optional Health Connect: decided out of 1.0 (`specs/decisions/0004-health-connect.md`); Settings explains why
 
 ## Release 1.0 (beta)
-**Exit gate:** a beta on a real phone, then release signing.
+**Status:** `v1.0.0-rc.1` is published as a debug-signed beta. Nothing ships again until the owner says so.
 
 - [x] MIT licence
-- [x] GitHub Actions builds and publishes the APK on every merge to `main`
-- [ ] Walk every `[?]` item on a real device (reminders, biometrics, share and restore, visual match)
+- [x] GitHub Actions builds and publishes the APK
+- [ ] Release workflow made manual-only and CI limited to pull requests, to spend Actions minutes wisely (waiting for approval)
+
+## Phase 9: Identity and first run
+**Exit gate:** a new install is set up through a step-by-step flow and lands on Today with real starting data. The icon is approved by the owner before the rest is built.
+
+- [ ] App icon: a minimal mark that stands for all six trackers, adaptive (background, foreground, monochrome) plus a single-colour notification icon. Three candidates are drawn first (`specs/design/icon`); the owner chooses
+- [ ] Splash screen in Warm Ivory with the mark
+- [ ] Onboarding as a step process, not skippable (back allowed, resumes after the app is closed): welcome, about you (units, height, current weight), your aim, what to track, starter habits and goals, reminders with notification and battery steps, ready with a first log
+- [ ] "I already have a backup" on the first screen restores and finishes setup
+- [ ] Onboarding creates the first weight log, the starting goal baseline, dashboard tiles, starter habits and reminders from the answers
+- [ ] Can be re-run from Settings without deleting data
+
+## Phase 10: Reminders 2.0 and reliability
+**Exit gate:** reminders are configurable per time and weekday, can act from the notification, and Patty can explain and fix battery restrictions.
+
+- [ ] Several times per reminder, chosen weekdays, quiet hours, snooze, "not today"
+- [ ] Skip a reminder when the thing is already logged today (schedule a few days ahead and re-plan on log or app open; no exact alarms)
+- [ ] Notification actions that log without opening the app (for example Log 250 ml, one-tap mood)
+- [ ] One notification channel per reminder type
+- [ ] Battery: status row, direct "allow background" dialog (`REQUEST_IGNORE_BATTERY_OPTIMIZATIONS`, added to the permission allow-list with its reason), guide for maker-specific auto-start pages, test reminder in one minute
+- [ ] Device pass for delivery (cannot be verified in the container)
+
+## Checkpoint: device testing and signing
+- [ ] Walk every `[?]` item on a real phone
 - [ ] Release signing with a real keystore
-- [ ] Health Connect, if wanted (plan in `specs/decisions/0004-health-connect.md`)
+- [ ] Stable `v1.0.0`
+
+## Phase 11: Photos (weight and food)
+**Exit gate:** a progress photo on a weigh-in and a photo on a meal, encrypted, backed up and deleted with their log.
+
+- [ ] Schema v2: `attachment` table (additive migration), also carrying what Health Connect needs
+- [ ] Capture through the system camera or gallery, no camera permission
+- [ ] Encrypted app-private files, location data stripped, resized, thumbnails
+- [ ] Trash and the 30-day purge cover photos; ZIP backup and restore include them
+- [ ] Progress-photo strip and before/after comparison; meal photo in the diary
+- [ ] Decision recorded: photo attachments are allowed, camera calorie scanning stays excluded
+
+## Phase 12: Health Connect
+**Exit gate:** opt-in read and write of weight, water, sleep, workouts and food, with no `INTERNET`.
+
+- [ ] Plan in `specs/decisions/0004-health-connect.md`; reuses the Phase 11 schema work
+- [ ] `HealthSync` seam with a fake, mapping, dedupe by client record id, per-type switches, disconnect
+- [ ] Permission checks extended for the listed health permissions only
+
+## Not planned
+- AI features (deferred by the owner; see `specs/decisions/0006-no-ai-for-now.md`)
 
 ## Decided
 - Licence: MIT (`specs/decisions/0005-licence-and-releases.md`)

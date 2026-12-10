@@ -1,6 +1,6 @@
 # Photos
 
-Purpose: attach a progress photo to a weigh-in and a photo to a meal, privately and without a camera permission. Decision: `decisions/0007-photos.md`. Boards: `design/Body.dc.html`, `design/Diary.dc.html`.
+Purpose: attach a progress photo to a weigh-in and a photo to a meal, privately and without a camera permission. Decision: `decisions/0007-photos.md`. Boards: `design/Body.dc.html`, `design/Nutrition.dc.html`.
 
 ## Criteria
 

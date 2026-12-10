@@ -11,7 +11,11 @@ import 'package:patty/app/patty_app.dart';
 import 'package:patty/design/theme.dart';
 import 'package:patty/settings/app_settings.dart';
 
+import 'package:patty/photos/photo_processor.dart';
+import 'package:patty/photos/photo_service.dart';
+
 import 'fake_backup_io.dart';
+import 'fake_photos.dart';
 import 'fake_battery.dart';
 import 'fake_bio.dart';
 import 'fake_scheduler.dart';
@@ -29,9 +33,17 @@ class AppHarness {
        store = MemorySecretStore(),
        scheduler = FakeScheduler(),
        battery = FakeBattery(),
+      vault = MemoryPhotoVault(),
+      picker = FakePicker(),
        repoH = RepoHarness(start: start) {
     final settings = AppSettings.inMemory(onboarded: onboarded);
     final planner = PlannerRepository(repoH.db, newId: () => 'p${++_pn}');
+    final photos = PhotoService(
+      repoH.db,
+      vault,
+      ImagePhotoProcessor(inIsolate: false),
+      newId: () => 'ph${++_pn}',
+    );
     deps = AppDeps(
       db: repoH.db,
       repo: repoH.repo,
@@ -42,11 +54,14 @@ class AppHarness {
         repoH.db,
         repoH.repo,
         library: LibraryRepository(repoH.db),
+        photos: photos,
       ),
       io: this.io,
       lock: lock ?? LockService(store, bio, iterations: 1000),
       reminders: ReminderService(settings, planner, scheduler, repoH.repo),
       battery: battery,
+      photos: photos,
+      picker: picker,
     );
   }
 
@@ -55,6 +70,8 @@ class AppHarness {
   final FakeBio bio;
   final FakeScheduler scheduler;
   final FakeBattery battery;
+  final MemoryPhotoVault vault;
+  final FakePicker picker;
   final MemorySecretStore store;
   final RepoHarness repoH;
   late final AppDeps deps;

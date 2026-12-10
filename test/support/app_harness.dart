@@ -14,7 +14,10 @@ import 'package:patty/settings/app_settings.dart';
 import 'package:patty/photos/photo_processor.dart';
 import 'package:patty/photos/photo_service.dart';
 
+import 'package:patty/health/health_sync.dart';
+
 import 'fake_backup_io.dart';
+import 'fake_health.dart';
 import 'fake_photos.dart';
 import 'fake_battery.dart';
 import 'fake_bio.dart';
@@ -35,6 +38,7 @@ class AppHarness {
        battery = FakeBattery(),
        vault = MemoryPhotoVault(),
        picker = FakePicker(),
+       healthStore = FakeHealthStore(),
        repoH = RepoHarness(start: start) {
     final settings = AppSettings.inMemory(onboarded: onboarded);
     final planner = PlannerRepository(repoH.db, newId: () => 'p${++_pn}');
@@ -62,6 +66,13 @@ class AppHarness {
       battery: battery,
       photos: photos,
       picker: picker,
+      health: HealthSync(
+        repoH.db,
+        repoH.repo,
+        settings,
+        healthStore,
+        debounce: const Duration(milliseconds: 5),
+      ),
     );
   }
 
@@ -72,6 +83,7 @@ class AppHarness {
   final FakeBattery battery;
   final MemoryPhotoVault vault;
   final FakePicker picker;
+  final FakeHealthStore healthStore;
   final MemorySecretStore store;
   final RepoHarness repoH;
   late final AppDeps deps;

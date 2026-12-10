@@ -105,7 +105,7 @@ void main() {
     tearDown(() => h.close());
 
     test('PHO-1 version 1 data survives the upgrade to schema 2', () async {
-      expect(AppDatabase.currentSchemaVersion, 2);
+      expect(AppDatabase.currentSchemaVersion, greaterThanOrEqualTo(2));
       final dir = Directory.systemTemp.createTempSync('patty-mig');
       addTearDown(() => dir.deleteSync(recursive: true));
       final file = File('${dir.path}/p.db');

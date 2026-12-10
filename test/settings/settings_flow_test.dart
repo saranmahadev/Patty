@@ -202,13 +202,17 @@ void main() {
     await h.close(t);
   });
 
-  testWidgets('SETUI-9 Health Connect says it is not in this version', (
+  testWidgets('SETUI-9 Health Connect opens its own screen, all off', (
     t,
   ) async {
     final h = AppHarness();
     await _settings(h, t);
     await _go(t, 'Health Connect');
-    expect(find.textContaining('not part of this version'), findsWidgets);
+    expect(
+      find.textContaining('nothing is saved from Health Connect'),
+      findsOneWidget,
+    );
+    expect(h.deps.settings.hcRead, isEmpty);
     await h.close(t);
   });
 

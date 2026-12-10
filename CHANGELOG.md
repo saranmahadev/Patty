@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- 1.0.0 beta: MIT licence, release workflow (merge to main publishes the next rc APK), docs fixes, Health Connect plan.
 - Phase 8: full Settings (profile, units, theme, targets, dashboard, serving sizes), optional reminders off by default, About, chart summaries for screen readers, accessibility and dark/light smoke tests, release build with a permission check. Version 0.9.0.
 - Phase 7: JSON, passphrase-protected, CSV and ZIP backup with checksummed all-or-nothing restore; trash and delete-all; optional app lock with PIN, wait after wrong tries, biometrics and background lock; Settings tab.
 - Phase 6: unified History calendar and day journal; Insights with five cross-tracker observations worded as patterns, each stating its data and minimum.

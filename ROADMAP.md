@@ -81,7 +81,16 @@ Legend: `[x]` done, `[ ]` todo.
 - [x] Accessibility pass, release build
 - [x] Optional Health Connect: decided out of 1.0 (`specs/decisions/0004-health-connect.md`); Settings explains why
 
-## Open decisions
-- Licence
-- Offline food dataset (source and licence)
-- Database encryption approach
+## Release 1.0 (beta)
+**Exit gate:** a beta on a real phone, then release signing.
+
+- [x] MIT licence
+- [x] GitHub Actions builds and publishes the APK on every merge to `main`
+- [ ] Walk every `[?]` item on a real device (reminders, biometrics, share and restore, visual match)
+- [ ] Release signing with a real keystore
+- [ ] Health Connect, if wanted (plan in `specs/decisions/0004-health-connect.md`)
+
+## Decided
+- Licence: MIT (`specs/decisions/0005-licence-and-releases.md`)
+- Offline food dataset: `specs/decisions/0003-food-dataset.md`
+- Database encryption: SQLite3 Multiple Ciphers, key in the Android Keystore

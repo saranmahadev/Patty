@@ -1,6 +1,6 @@
 # Backup, export and deletion
 
-Purpose: the user owns the data. They can take all of it out, put it back on a fresh install, and delete it. Boards: `design/Backup.dc.html`.
+Purpose: the user owns the data. They can take all of it out, put it back on a fresh install, and delete it. Boards: `design/DataBackup.dc.html`.
 
 Format: a JSON envelope `{format: "patty-backup", version, schemaVersion, createdAt, data, settings, sha256}`. `data` holds one array of rows per table. The checksum is SHA-256 of the canonical JSON of `data` and `settings`. A ZIP bundles `backup.json`, `csv/*.csv` and a short README. A passphrase wraps the JSON in AES-256-GCM with a PBKDF2 key.
 

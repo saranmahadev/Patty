@@ -39,12 +39,12 @@ Flutter (Android first), Drift on encrypted SQLite (SQLite3 Multiple Ciphers), p
 
 ```
 lib/
-  app/ shell/ design/ data/ settings/
-  domain/    Log, calculations, units (no Flutter, no I/O)
-  features/  one folder per feature (shell, water, weight, ...)
-specs/       the application, described: product, design, data, features
+  app/ shell/ design/ data/ settings/ lock/ backup/ reminders/
+  domain/    logs, calculations, units, goals, habits, insights (no Flutter, no I/O)
+  today/ water/ weight/ mood/ sleep/ workout/ nutrition/ goals/ history/ progress/
+specs/       the application, described: product, design, data, features, decisions
 test/        tests named after spec criteria
-scripts/     spec and quality checks
+scripts/     spec and permission checks
 ```
 
 ## Build
@@ -56,6 +56,19 @@ flutter analyze && flutter test
 flutter build apk --debug
 ```
 
+## Download
+
+Beta builds are on the [Releases](../../releases) page as `patty-<version>.apk`. They are signed with a debug key until release signing is set up, so Android will ask you to allow installing from your browser or files app.
+
+## Releases
+
+Merging to `main` builds the release APK in GitHub Actions and publishes it. Nothing is committed back to the repository.
+
+- The base version is `version:` in `pubspec.yaml` (for example `1.0.0`).
+- Each merge becomes the next pre-release of that base: `v1.0.0-rc.1`, `v1.0.0-rc.2`, ...
+- Run the **Release** workflow by hand with *stable* ticked to publish `v1.0.0` itself. After that, the next merge starts `v1.0.1-rc.1` automatically.
+- The release job refuses to publish if format, analysis, tests, the spec check, the manifest check or the permission check fail.
+
 ## Working on Patty
 
 - The application is described in [`specs/`](specs/README.md); code follows the specs.
@@ -65,4 +78,4 @@ flutter build apk --debug
 
 ## Licence
 
-Not chosen yet. See [`specs/decisions`](specs/decisions).
+MIT. See [`LICENSE`](LICENSE).

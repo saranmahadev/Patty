@@ -1,0 +1,114 @@
+name: Release
+
+# A merge to main publishes the next pre-release of the base version.
+# Run by hand with "stable" ticked to publish the plain version.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      stable:
+        description: Publish the stable version instead of the next rc
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # tags are needed to pick the next version
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: 3.50.2
+          cache: true
+
+      - run: flutter pub get
+      - run: dart run build_runner build --delete-conflicting-outputs
+      - run: dart format --set-exit-if-changed lib test tool
+      - run: flutter analyze
+      - run: flutter test
+      - run: dart run tool/check_manifest.dart
+      - run: scripts/spec_check.sh
+
+      - name: Work out the version
+        id: v
+        env:
+          STABLE: ${{ inputs.stable }}
+        run: |
+          set -euo pipefail
+          git fetch --tags --force
+          base=$(sed -n 's/^version: *\([0-9]*\.[0-9]*\.[0-9]*\).*/\1/p' pubspec.yaml)
+          # A stable tag already exists for this base: move to the next patch.
+          while git rev-parse -q --verify "refs/tags/v$base" >/dev/null && [ "$STABLE" != "true" ]; do
+            major=${base%%.*}; rest=${base#*.}; minor=${rest%%.*}; patch=${rest#*.}
+            base="$major.$minor.$((patch + 1))"
+          done
+          if [ "$STABLE" = "true" ]; then
+            name="$base"
+            pre=false
+          else
+            n=$(git tag -l "v$base-rc.*" | wc -l)
+            name="$base-rc.$((n + 1))"
+            pre=true
+          fi
+          echo "name=$name" >> "$GITHUB_OUTPUT"
+          echo "tag=v$name" >> "$GITHUB_OUTPUT"
+          echo "pre=$pre" >> "$GITHUB_OUTPUT"
+          echo "Releasing $name"
+
+      - name: Build the release APK
+        run: >
+          flutter build apk --release
+          --build-name=${{ steps.v.outputs.name }}
+          --build-number=${{ github.run_number }}
+          --dart-define=PATTY_VERSION=${{ steps.v.outputs.name }}
+
+      - name: Check the APK permissions
+        run: scripts/check_apk_permissions.sh build/app/outputs/flutter-apk/app-release.apk
+
+      - name: Name the file and checksum it
+        run: |
+          cp build/app/outputs/flutter-apk/app-release.apk "patty-${{ steps.v.outputs.name }}.apk"
+          sha256sum "patty-${{ steps.v.outputs.name }}.apk" > "patty-${{ steps.v.outputs.name }}.apk.sha256"
+
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          name="${{ steps.v.outputs.name }}"
+          flags=""
+          [ "${{ steps.v.outputs.pre }}" = "true" ] && flags="--prerelease"
+          cat > notes.md <<EOF
+          Patty $name
+
+          Offline-first health tracker for Android. No account, no network permission.
+
+          **Install:** download \`patty-$name.apk\`, open it on your phone and allow installing from your browser or files app.
+
+          **Signing:** this build is signed with a debug key while testing on real devices. When release signing arrives, you will need to uninstall once and install the new build.
+
+          SHA-256 is in \`patty-$name.apk.sha256\`.
+          EOF
+          gh release create "v$name" $flags \
+            --target "$GITHUB_SHA" \
+            --title "Patty $name" \
+            --notes-file notes.md \
+            --generate-notes \
+            "patty-$name.apk" "patty-$name.apk.sha256"

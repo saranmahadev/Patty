@@ -54,3 +54,7 @@ A phase closes only when its exit gate in `ROADMAP.md` is met and the full gate 
 ## Checkpoints
 
 Report at the end of each phase. Stop and ask only for real decisions, recorded in `specs/decisions/`.
+
+## Release flow
+
+Work happens on a branch and reaches `main` through a pull request that passes CI. The merge runs the Release workflow, which publishes the next `-rc` pre-release with the APK attached. See `README.md` and `specs/decisions/0005-licence-and-releases.md`.

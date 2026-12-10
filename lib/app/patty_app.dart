@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../design/theme.dart';
 import '../lock/lock_gate.dart';
+import '../onboarding/onboarding_flow.dart';
 import '../settings/app_settings.dart';
 import '../shell/app_shell.dart';
 import 'deps.dart';
@@ -25,7 +26,9 @@ class PattyApp extends StatelessWidget {
       },
       builder: (context, child) =>
           LockGate(lock: deps.lock, child: child ?? const SizedBox()),
-      home: AppShell(deps: deps),
+      home: deps.settings.onboarded
+          ? AppShell(deps: deps)
+          : OnboardingFlow(deps: deps),
     ),
   );
 }

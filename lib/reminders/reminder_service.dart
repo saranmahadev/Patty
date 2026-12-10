@@ -22,6 +22,9 @@ class ReminderService {
     Reminder.mood: ('Mood', 'Time to log your mood.'),
   };
 
+  /// Asks for notification permission without changing any reminder.
+  Future<bool> requestPermission() => _scheduler.requestPermission();
+
   static int notificationId(Reminder r) => 100 + r.index;
 
   /// A stable id from the habit id (FNV-1a), never below 1000.

@@ -6,6 +6,7 @@ import '../backup/trash_screen.dart';
 import '../design/tokens.dart';
 import '../design/widgets.dart';
 import '../lock/app_lock_screen.dart';
+import '../onboarding/onboarding_flow.dart';
 import 'about_screen.dart';
 import 'app_settings.dart';
 import 'dashboard_settings_screen.dart';
@@ -127,6 +128,14 @@ class SettingsScreen extends StatelessWidget {
               subtitle: 'Optional, not part of this version',
               trailing: chevron,
               onTap: () => _healthConnect(context),
+            ),
+            const SectionTitle('Setup'),
+            PattyRow(
+              title: 'Set up again',
+              subtitle: 'Units, aim, trackers, targets and reminders',
+              trailing: chevron,
+              onTap: () =>
+                  _open(context, OnboardingFlow(deps: deps, rerun: true)),
             ),
             const SectionTitle('About'),
             PattyRow(

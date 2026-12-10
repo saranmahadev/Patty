@@ -24,13 +24,12 @@ class AppHarness {
     FakeBackupIo? io,
     LockService? lock,
     bool onboarded = true,
-  })
-    : io = io ?? FakeBackupIo(),
-      bio = FakeBio(),
-      store = MemorySecretStore(),
-      scheduler = FakeScheduler(),
-      battery = FakeBattery(),
-      repoH = RepoHarness(start: start) {
+  }) : io = io ?? FakeBackupIo(),
+       bio = FakeBio(),
+       store = MemorySecretStore(),
+       scheduler = FakeScheduler(),
+       battery = FakeBattery(),
+       repoH = RepoHarness(start: start) {
     final settings = AppSettings.inMemory(onboarded: onboarded);
     final planner = PlannerRepository(repoH.db, newId: () => 'p${++_pn}');
     deps = AppDeps(

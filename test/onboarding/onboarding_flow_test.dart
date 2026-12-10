@@ -2,8 +2,7 @@ import 'dart:convert';
 
 import 'dart:typed_data';
 
-import 'package:flutter/material.dart'
-    show CheckboxListTile, Key, SwitchListTile;
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:patty/domain/log_type.dart';
 import 'package:patty/onboarding/onboarding_draft.dart';
@@ -235,7 +234,7 @@ void main() {
     await h.close(t);
   });
 
-  testWidgets('ONB-18 steps fit at large text in the dark theme', (t) async {
+  testWidgets('ONB-18 steps fit at large text', (t) async {
     final h = await resumeAt(t, 1);
     t.platformDispatcher.textScaleFactorTestValue = 2.0;
     addTearDown(t.platformDispatcher.clearTextScaleFactorTestValue);

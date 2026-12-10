@@ -5,6 +5,7 @@ import '../data/library_repository.dart';
 import '../data/log_repository.dart';
 import '../data/planner_repository.dart';
 import '../lock/lock_service.dart';
+import '../reminders/battery_optimizer.dart';
 import '../reminders/reminder_service.dart';
 import '../domain/log.dart';
 import '../settings/app_settings.dart';
@@ -21,6 +22,7 @@ class AppDeps {
     required this.io,
     required this.lock,
     required this.reminders,
+    required this.battery,
   });
 
   final AppDatabase db;
@@ -32,6 +34,7 @@ class AppDeps {
   final BackupIo io;
   final LockService lock;
   final ReminderService reminders;
+  final BatteryOptimizer battery;
 
   int get offsetMinutes => repo.now.toLocal().timeZoneOffset.inMinutes;
 

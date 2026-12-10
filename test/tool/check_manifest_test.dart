@@ -22,4 +22,19 @@ void main() {
         .readAsStringSync();
     expect(findForbiddenPermissions(xml), isEmpty);
   });
+
+  test('ONB-19 onboarding adds no network or camera permission', () {
+    final xml = File('android/app/src/main/AndroidManifest.xml')
+        .readAsStringSync();
+    expect(xml, isNot(contains('android.permission.INTERNET')));
+    expect(xml, isNot(contains('android.permission.CAMERA')));
+    expect(
+      xml,
+      contains('android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS'),
+    );
+    expect(
+      allowedPermissions.keys,
+      contains('android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS'),
+    );
+  });
 }

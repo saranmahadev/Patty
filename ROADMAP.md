@@ -93,10 +93,10 @@ Legend: `[x]` done, `[ ]` todo.
 
 - [x] App icon: orbit mark (six tracker dots around a leaf), chosen by the owner; adaptive with themed monochrome layer, plus a notification icon (`specs/design/icon`)
 - [x] Splash screen in Warm Ivory (dark variant too) with the mark
-- [ ] Onboarding as a step process, not skippable (back allowed, resumes after the app is closed): welcome, about you (units, height, current weight), your aim, what to track, starter habits and goals, reminders with notification and battery steps, ready with a first log
-- [ ] "I already have a backup" on the first screen restores and finishes setup
-- [ ] Onboarding creates the first weight log, the starting goal baseline, dashboard tiles, starter habits and reminders from the answers
-- [ ] Can be re-run from Settings without deleting data
+- [x] Onboarding as a step process, not skippable (back allowed, resumes after the app is closed): welcome, about you (units, height, current weight), your aim, what to track, starter habits and goals, reminders with notification and battery steps, ready with a first log
+- [x] "I already have a backup" on the first screen restores and finishes setup
+- [x] Onboarding creates the first weight log, the starting goal baseline, dashboard tiles, starter habits and reminders from the answers
+- [x] Can be re-run from Settings without deleting data
 
 ## Phase 10: Reminders 2.0 and reliability
 **Exit gate:** reminders are configurable per time and weekday, can act from the notification, and Patty can explain and fix battery restrictions.

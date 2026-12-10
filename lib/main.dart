@@ -17,6 +17,7 @@ import 'data/secure_database.dart';
 import 'lock/biometric_auth.dart';
 import 'lock/lock_service.dart';
 import 'lock/secret_store.dart';
+import 'reminders/battery_optimizer.dart';
 import 'reminders/reminder_scheduler.dart';
 import 'reminders/reminder_service.dart';
 import 'settings/app_settings.dart';
@@ -56,6 +57,7 @@ Future<void> main() async {
         io: SystemBackupIo(),
         lock: lock,
         reminders: reminders,
+        battery: SystemBatteryOptimizer(),
       ),
     ),
   );

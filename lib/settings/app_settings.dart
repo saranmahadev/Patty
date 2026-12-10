@@ -40,9 +40,15 @@ enum Reminder { weight, water, meals, sleep, mood }
 /// User preferences and targets. Every setter notifies at once, then writes.
 class AppSettings extends ChangeNotifier {
   AppSettings(this._store);
-  AppSettings.inMemory() : _store = MemorySettingsStore();
+  AppSettings.inMemory({bool onboarded = false})
+    : _store = MemorySettingsStore() {
+    _onboarded = onboarded;
+  }
 
   final SettingsStore _store;
+
+  bool _onboarded = false;
+  String? _onboardingDraft;
 
   ThemePref _theme = ThemePref.system;
   bool _imperial = false;
@@ -65,6 +71,12 @@ class AppSettings extends ChangeNotifier {
   final Map<Reminder, int> _reminders =
       {}; // minutes since midnight; off if absent
 
+  /// False on a fresh install until the setup steps are finished. Settings
+  /// written before onboarding existed count as finished.
+  bool get onboarded => _onboarded;
+
+  /// Answers given so far while onboarding, as JSON (null when not started).
+  String? get onboardingDraft => _onboardingDraft;
   ThemePref get theme => _theme;
   bool get imperial => _imperial;
   double? get heightCm => _heightCm;
@@ -124,6 +136,8 @@ class AppSettings extends ChangeNotifier {
     if (d != null && d.isNotEmpty) _dashboard = d;
     final n = (j['nutrients'] as List?)?.cast<String>();
     if (n != null && n.isNotEmpty) _nutrients = n.toSet();
+    _onboarded = j['onboarded'] as bool? ?? true;
+    _onboardingDraft = j['onboardingDraft'] as String?;
     _reminders.clear();
     (j['reminders'] as Map?)?.forEach((k, v) {
       final r = Reminder.values.where((r) => r.name == k);
@@ -132,6 +146,8 @@ class AppSettings extends ChangeNotifier {
   }
 
   Map<String, dynamic> toJson() => {
+    'onboarded': _onboarded,
+    'onboardingDraft': _onboardingDraft,
     'theme': _theme.name,
     'imperial': _imperial,
     'heightCm': _heightCm,
@@ -151,6 +167,17 @@ class AppSettings extends ChangeNotifier {
   Future<void> _save() async {
     notifyListeners();
     await _store.write(jsonEncode(toJson()));
+  }
+
+  Future<void> setOnboarded(bool v) async {
+    _onboarded = v;
+    if (v) _onboardingDraft = null;
+    await _save();
+  }
+
+  Future<void> setOnboardingDraft(String? v) async {
+    _onboardingDraft = v;
+    await _save();
   }
 
   Future<void> setTheme(ThemePref v) async {
@@ -247,6 +274,8 @@ class AppSettings extends ChangeNotifier {
     _dashboard = fresh._dashboard;
     _nutrients = fresh._nutrients;
     _reminders.clear();
+    _onboarded = false;
+    _onboardingDraft = null;
     await _save();
   }
 }

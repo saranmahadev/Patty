@@ -7,6 +7,8 @@ const allowedPermissions = <String, String>{
       'optional reminders (off by default)',
   'android.permission.RECEIVE_BOOT_COMPLETED':
       'restore scheduled reminders after reboot',
+  'android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS':
+      'optional: ask to run in the background so reminders arrive on time',
   'android.permission.SCHEDULE_EXACT_ALARM': 'none; must stay absent',
 };
 

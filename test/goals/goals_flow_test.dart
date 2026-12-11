@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:material_ui/material_ui.dart' show TextField;
+import 'package:material_ui/material_ui.dart'
+    show Key, NavigationBar, TextField;
 import 'package:patty/domain/goals.dart';
 import 'package:patty/domain/habits.dart';
 import 'package:patty/goals/goal_detail_screen.dart';
@@ -7,9 +8,21 @@ import 'package:patty/goals/habit_detail_screen.dart';
 
 import '../support/app_harness.dart';
 
-Future<void> _openGoalsTab(AppHarness h, WidgetTester t) async {
+Future<void> _openHabitsTab(AppHarness h, WidgetTester t) async {
   await h.pump(t);
-  await t.tap(find.text('Goals'));
+  await t.tap(
+    find.descendant(
+      of: find.byType(NavigationBar),
+      matching: find.text('Habits'),
+    ),
+  );
+  await t.pump(const Duration(milliseconds: 300));
+}
+
+/// The Habits tab, switched over to its Goals list.
+Future<void> _openGoalsTab(AppHarness h, WidgetTester t) async {
+  await _openHabitsTab(h, t);
+  await t.tap(find.byKey(const Key('seg-goals')));
   await t.pump(const Duration(milliseconds: 300));
 }
 
@@ -168,31 +181,6 @@ void main() {
     await h.close(t);
   });
 
-  testWidgets('HAB-10 Today lists habits and toggles Done', (t) async {
-    final h = AppHarness();
-    late String id;
-    await h.run(t, () async {
-      id = await h.deps.planner.createHabit(
-        name: 'Morning weigh-in',
-        icon: 'scale',
-        category: 'weight',
-        startDate: '2026-11-01',
-      );
-    });
-    await h.pump(t);
-    await h.run(t, () async {});
-    expect(find.text("TODAY'S HABITS"), findsOneWidget);
-    expect(find.text('Pending'), findsOneWidget);
-    await t.tap(find.text('Pending'));
-    await h.run(t, () async {});
-    expect(find.text('Done'), findsOneWidget);
-    expect(await h.deps.planner.habitDays(id), {'2026-11-22': HabitState.done});
-    await t.tap(find.text('Done'));
-    await h.run(t, () async {});
-    expect(find.text('Pending'), findsOneWidget);
-    await h.close(t);
-  });
-
   testWidgets('HAB-11 the Habits section shows the streak', (t) async {
     final h = AppHarness();
     await h.run(t, () async {
@@ -207,9 +195,7 @@ void main() {
         await p.setHabitDay(id, d, HabitState.done);
       }
     });
-    await _openGoalsTab(h, t);
-    await t.tap(find.text('Habits'));
-    await t.pump(const Duration(milliseconds: 100));
+    await _openHabitsTab(h, t);
     await h.run(t, () async {});
     await h.run(t, () async {});
     expect(find.textContaining('3 days streak'), findsOneWidget);
@@ -259,12 +245,11 @@ void main() {
         startDate: '2026-11-01',
       );
     });
-    await _openGoalsTab(h, t);
-    await t.tap(find.text('Habits'));
-    await t.pump(const Duration(milliseconds: 100));
+    await _openHabitsTab(h, t);
     await h.run(t, () async {});
-    expect(find.text('Stretch'), findsOneWidget);
+    expect(find.byKey(Key('ring-$id')), findsOneWidget);
     await h.run(t, () => h.deps.planner.archiveHabit(id));
+    expect(find.byKey(Key('ring-$id')), findsNothing);
     expect(find.text('Stretch'), findsNothing);
     await h.close(t);
   });

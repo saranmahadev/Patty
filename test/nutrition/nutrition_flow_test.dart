@@ -9,6 +9,7 @@ import 'package:patty/nutrition/nutrition_screen.dart';
 import 'package:patty/nutrition/recipe_builder_screen.dart';
 
 import '../support/app_harness.dart';
+import '../support/quick_log.dart';
 
 Future<AppHarness> seeded(WidgetTester t) async {
   final h = AppHarness();
@@ -182,7 +183,7 @@ void main() {
   testWidgets('NUT-9 the quick-log row opens Add food from Today', (t) async {
     final h = await seeded(t);
     await h.pump(t);
-    await t.tap(find.widgetWithText(InkWell, 'Food'));
+    await openQuickLog(t, 'Food');
     await h.run(t, () async {});
     await t.pump();
     await t.pump(const Duration(milliseconds: 400));

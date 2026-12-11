@@ -5,7 +5,6 @@ import '../design/tokens.dart';
 import '../design/widgets.dart';
 import '../domain/log.dart';
 import '../domain/log_type.dart';
-import '../domain/summary.dart';
 import '../mood/mood_sheet.dart';
 import '../nutrition/add_food_screen.dart';
 import '../nutrition/food_edit.dart';
@@ -43,7 +42,7 @@ final Map<LogType, Editor> editors = {
   LogType.mood: editMood,
 };
 
-const _icons = {
+const trackerIcons = {
   LogType.water: Icons.water_drop_outlined,
   LogType.weight: Icons.monitor_weight_outlined,
   LogType.measurement: Icons.straighten,
@@ -52,70 +51,6 @@ const _icons = {
   LogType.workout: Icons.fitness_center,
   LogType.food: Icons.restaurant_outlined,
 };
-
-/// Quick logging: one tap per tracker, in the spec's order.
-class QuickLogRow extends StatelessWidget {
-  const QuickLogRow({super.key, required this.deps});
-  final AppDeps deps;
-
-  static const order = [
-    LogType.weight,
-    LogType.food,
-    LogType.water,
-    LogType.sleep,
-    LogType.workout,
-    LogType.mood,
-  ];
-
-  @override
-  Widget build(BuildContext context) {
-    final x = context.tokens;
-    final shown = order.where(captures.containsKey).toList();
-    return LayoutBuilder(
-      builder: (context, c) {
-        final w = (c.maxWidth - Space.s * 2) / 3;
-        return Wrap(
-          spacing: Space.s,
-          runSpacing: Space.s,
-          children: [
-            for (final t in shown)
-              SizedBox(
-                width: w,
-                child: Semantics(
-                  button: true,
-                  label: 'Log ${trackerLabel(t)}',
-                  excludeSemantics: true,
-                  onTap: () => captures[t]!(context, deps),
-                  child: InkWell(
-                    onTap: () => captures[t]!(context, deps),
-                    borderRadius: BorderRadius.circular(8),
-                    child: Container(
-                      height: 72,
-                      decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(8),
-                        border: Border.all(color: x.hairline),
-                      ),
-                      child: Column(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          Icon(_icons[t], color: x.primary),
-                          const SizedBox(height: Space.xs),
-                          Text(
-                            trackerLabel(t),
-                            style: Theme.of(context).textTheme.labelLarge,
-                          ),
-                        ],
-                      ),
-                    ),
-                  ),
-                ),
-              ),
-          ],
-        );
-      },
-    );
-  }
-}
 
 /// Shared shell for capture bottom sheets.
 Future<T?> showCaptureSheet<T>(

@@ -12,7 +12,7 @@ import '../settings/app_settings.dart';
 import '../progress/trackers.dart';
 import '../goals/today_planner.dart';
 import '../health/health_screens.dart';
-import 'capture_sheet.dart';
+import 'quick_log.dart';
 import 'timeline.dart';
 
 /// The dashboard: how am I doing today, what have I logged.
@@ -33,12 +33,11 @@ class TodayScreen extends StatelessWidget {
           return PattyPage(
             eyebrow: 'Today',
             title: DateFormat('EEEE, MMMM d').format(parseDay(day)),
+            actions: [QuickLogButton(deps: deps)],
             children: [
               const Eyebrow('Daily overview'),
               const SizedBox(height: Space.m),
               _Overview(summary: s, deps: deps),
-              const SectionTitle('Quick logging'),
-              QuickLogRow(deps: deps),
               StreamBuilder<int>(
                 stream: deps.health.watchPending(),
                 builder: (context, p) {
@@ -60,7 +59,6 @@ class TodayScreen extends StatelessWidget {
                   );
                 },
               ),
-              TodayHabits(deps: deps),
               TodayGoal(deps: deps),
               SectionTitle(
                 'Logged today',
@@ -73,7 +71,7 @@ class TodayScreen extends StatelessWidget {
                 Padding(
                   padding: const EdgeInsets.symmetric(vertical: Space.m),
                   child: Text(
-                    'Nothing logged yet. Tap a tracker above.',
+                    'Nothing logged yet. Tap the plus to log.',
                     style: Theme.of(context).textTheme.bodyMedium,
                   ),
                 )

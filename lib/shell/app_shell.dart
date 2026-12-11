@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../app/deps.dart';
-import '../goals/goals_screen.dart';
+import '../goals/habits_screen.dart';
 import '../history/history_screen.dart';
 import '../progress/progress_screen.dart';
 import '../settings/settings_screen.dart';
@@ -11,7 +11,7 @@ const _tabs = [
   ('Today', Icons.wb_sunny_outlined),
   ('Progress', Icons.show_chart),
   ('History', Icons.calendar_month_outlined),
-  ('Goals', Icons.track_changes),
+  ('Habits', Icons.repeat),
   ('Settings', Icons.tune),
 ];
 
@@ -31,7 +31,7 @@ class _AppShellState extends State<AppShell> {
     0 => TodayScreen(deps: widget.deps),
     1 => ProgressScreen(deps: widget.deps),
     2 => HistoryScreen(deps: widget.deps),
-    3 => GoalsScreen(deps: widget.deps),
+    3 => HabitsScreen(deps: widget.deps),
     4 => SettingsScreen(deps: widget.deps),
     _ => Padding(
       padding: const EdgeInsets.all(20),

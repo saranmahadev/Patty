@@ -13,6 +13,6 @@ A habit has a name, icon, category, a frequency (every day, or N times a week), 
 - [x] HAB-7 The calendar shows each day of the month as done, skipped or missed, and days before the start date as empty
 - [x] HAB-8 Edit name, icon and frequency without losing completion history
 - [x] HAB-9 Archive a habit; it leaves Today and the list but its history stays
-- [x] HAB-10 Today lists today's habits with Done or Pending and a one-tap toggle
-- [x] HAB-11 The Goals tab has Goals and Habits sections with streaks shown on each habit
+- [x] HAB-10 The Habits tab lists today's habits as check rings with a one-tap toggle (they no longer show on Today)
+- [x] HAB-11 The Habits tab has Habits and Goals sections, opening on Habits, with streaks on each habit
 - [?] HAB-12 Habits list, calendar and new habit match the boards (visual check)

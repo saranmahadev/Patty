@@ -1,8 +1,8 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:material_ui/material_ui.dart';
 import 'package:patty/design/widgets.dart';
 
 import '../support/app_harness.dart';
+import '../support/quick_log.dart';
 
 void main() {
   testWidgets('TODAY-5 empty day shows the date, tiles and quick logging', (
@@ -14,7 +14,7 @@ void main() {
     expect(find.text('WATER'), findsWidgets);
     expect(find.text('of 2.5 L'), findsOneWidget);
     expect(
-      find.text('Nothing logged yet. Tap a tracker above.'),
+      find.text('Nothing logged yet. Tap the plus to log.'),
       findsOneWidget,
     );
     await h.close(t);
@@ -25,7 +25,7 @@ void main() {
   ) async {
     final h = AppHarness();
     await h.pump(t);
-    await t.tap(find.widgetWithText(InkWell, 'Water'));
+    await openQuickLog(t, 'Water');
     await t.pump();
     await t.pump(const Duration(milliseconds: 400));
     await h.run(t, () async {});

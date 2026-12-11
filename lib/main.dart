@@ -1,6 +1,9 @@
+import 'dart:async';
+
 import 'package:flutter/widgets.dart';
 
 import 'app/bootstrap.dart';
+import 'app/deps.dart';
 import 'app/patty_app.dart';
 import 'reminders/reminder_actions.dart';
 import 'reminders/reminder_background.dart';
@@ -9,16 +12,28 @@ import 'reminders/reminder_scheduler.dart';
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   final deps = await openDeps(onBackground: reminderBackgroundEntry);
-  final actions = ReminderActions(deps.reminders, deps.repo, deps.settings);
-  foregroundReminderResponse = actions.handle;
-  await deps.reminders.start();
-  deps.health.start();
-  deps.health.syncNow().catchError((Object _) {});
+  // Nothing optional may stop the first screen: reminders and Health Connect
+  // start after it, and a failure there is ignored.
+  runApp(PattyApp(deps: deps));
+  unawaited(_startOptional(deps));
+}
+
+Future<void> _startOptional(AppDeps deps) async {
+  try {
+    final actions = ReminderActions(deps.reminders, deps.repo, deps.settings);
+    foregroundReminderResponse = actions.handle;
+    await deps.reminders.start();
+  } catch (_) {}
+  try {
+    deps.health.start();
+    await deps.health.syncNow();
+  } catch (_) {}
   AppLifecycleListener(
-    onResume: () {
-      deps.reminders.resume();
-      deps.health.syncNow().catchError((Object _) {});
+    onResume: () async {
+      try {
+        await deps.reminders.resume();
+        await deps.health.syncNow();
+      } catch (_) {}
     },
   );
-  runApp(PattyApp(deps: deps));
 }

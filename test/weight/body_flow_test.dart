@@ -4,6 +4,7 @@ import 'package:patty/design/widgets.dart';
 import 'package:patty/weight/body_screen.dart';
 
 import '../support/app_harness.dart';
+import '../support/quick_log.dart';
 
 Finder rowText(String s) =>
     find.descendant(of: find.byType(PattyRow), matching: find.text(s));
@@ -17,7 +18,7 @@ void main() {
       await h.repoH.repo.createWeight(95.4, at: DateTime.utc(2026, 11, 21, 7));
     });
     await h.pump(t);
-    await t.tap(find.widgetWithText(InkWell, 'Weight'));
+    await openQuickLog(t, 'Weight');
     await h.run(t, () async {});
     await t.pump();
     await t.pump(const Duration(milliseconds: 400));
@@ -56,7 +57,7 @@ void main() {
     final h = AppHarness();
     await h.deps.settings.setImperial(true);
     await h.pump(t);
-    await t.tap(find.widgetWithText(InkWell, 'Weight'));
+    await openQuickLog(t, 'Weight');
     await h.run(t, () async {});
     await t.pump();
     await t.pump(const Duration(milliseconds: 400));

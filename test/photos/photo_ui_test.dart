@@ -8,6 +8,7 @@ import 'package:patty/photos/photo_picker.dart';
 import 'package:patty/weight/body_screen.dart';
 
 import '../support/app_harness.dart';
+import '../support/quick_log.dart';
 import '../support/fake_photos.dart';
 
 Future<void> settle(WidgetTester t, AppHarness h) async {
@@ -21,7 +22,7 @@ void main() {
     final h = AppHarness();
     h.picker.next = testJpeg();
     await h.pump(t);
-    await t.tap(find.widgetWithText(InkWell, 'Weight'));
+    await openQuickLog(t, 'Weight');
     await settle(t, h);
     await t.enterText(find.byType(TextField).first, '80');
     await t.tap(find.text('Add photo'));
@@ -43,7 +44,7 @@ void main() {
     final h = AppHarness();
     h.picker.next = testJpeg();
     await h.pump(t);
-    await t.tap(find.widgetWithText(InkWell, 'Weight'));
+    await openQuickLog(t, 'Weight');
     await settle(t, h);
     await t.tap(find.text('Add photo'));
     await t.pump();

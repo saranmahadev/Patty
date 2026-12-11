@@ -6,9 +6,10 @@ import 'package:patty/workout/exercise_library_screen.dart';
 import 'package:patty/workout/workout_screen.dart';
 
 import '../support/app_harness.dart';
+import '../support/quick_log.dart';
 
 Future<void> openSheet(WidgetTester t, AppHarness h) async {
-  await t.tap(find.widgetWithText(InkWell, 'Workout'));
+  await openQuickLog(t, 'Workout');
   await h.run(t, () async {});
   await t.pump();
   await t.pump(const Duration(milliseconds: 400));

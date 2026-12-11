@@ -5,12 +5,13 @@ import 'package:patty/domain/log.dart';
 import 'package:patty/mood/mood_screen.dart';
 
 import '../support/app_harness.dart';
+import '../support/quick_log.dart';
 
 void main() {
   testWidgets('MOOD-1 one tap on a face logs the mood', (t) async {
     final h = AppHarness();
     await h.pump(t);
-    await t.tap(find.widgetWithText(InkWell, 'Mood'));
+    await openQuickLog(t, 'Mood');
     await t.pump();
     await t.pump(const Duration(milliseconds: 400));
     await t.tap(find.text('Good'));
@@ -28,7 +29,7 @@ void main() {
   testWidgets('MOOD-2 details: energy, stress and a note are kept', (t) async {
     final h = AppHarness();
     await h.pump(t);
-    await t.tap(find.widgetWithText(InkWell, 'Mood'));
+    await openQuickLog(t, 'Mood');
     await t.pump();
     await t.pump(const Duration(milliseconds: 400));
     await t.tap(find.text('Add details'));

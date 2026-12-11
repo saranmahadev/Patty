@@ -2,6 +2,7 @@ import 'package:drift/drift.dart';
 import 'package:uuid/uuid.dart';
 
 import '../domain/goals.dart';
+import '../domain/habit_grid.dart';
 import '../domain/habits.dart';
 import 'database.dart';
 
@@ -231,4 +232,14 @@ class PlannerRepository {
           for (final r in rows) r.habitId: HabitState.values.byName(r.state),
         },
       );
+
+  /// Every habit's days from [from] on (the year grid reads one window).
+  Stream<HabitDaysById> watchAllHabitDays({required String from}) =>
+      _dayQuery(null, from, null).watch().map((rows) {
+        final out = <String, Map<String, HabitState>>{};
+        for (final r in rows) {
+          (out[r.habitId] ??= {})[r.day] = HabitState.values.byName(r.state);
+        }
+        return out;
+      });
 }

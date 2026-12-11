@@ -3,7 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart' show Offset, SafeArea, Scaffold;
 import 'package:patty/app/deps.dart';
 import 'package:patty/design/charts.dart';
-import 'package:patty/goals/goals_screen.dart';
+import 'package:patty/goals/habits_screen.dart';
 import 'package:patty/history/day_journal_screen.dart';
 import 'package:patty/history/history_screen.dart';
 import 'package:patty/lock/app_lock_screen.dart';
@@ -38,7 +38,7 @@ final _screens = <String, Widget Function(AppDeps)>{
   'Today': (d) => _tab(TodayScreen(deps: d)),
   'Progress': (d) => _tab(ProgressScreen(deps: d)),
   'History': (d) => _tab(HistoryScreen(deps: d)),
-  'Goals': (d) => _tab(GoalsScreen(deps: d)),
+  'Habits': (d) => _tab(HabitsScreen(deps: d)),
   'Settings': (d) => _tab(SettingsScreen(deps: d)),
   'Water': (d) => WaterScreen(deps: d),
   'Body': (d) => BodyScreen(deps: d),
@@ -89,7 +89,7 @@ void main() {
     final h = await _withData(t);
     await h.deps.settings.setTheme(ThemePref.dark);
     await h.pump(t);
-    for (final tab in ['Progress', 'History', 'Goals', 'Settings', 'Today']) {
+    for (final tab in ['Progress', 'History', 'Habits', 'Settings', 'Today']) {
       await t.tap(find.text(tab));
       await t.pump(const Duration(milliseconds: 300));
       expect(t.takeException(), isNull, reason: tab);
@@ -97,7 +97,7 @@ void main() {
     await h.close(t);
   });
 
-  for (final name in ['Today', 'Goals', 'Settings', 'History', 'Water']) {
+  for (final name in ['Today', 'Habits', 'Settings', 'History', 'Water']) {
     testWidgets('POL-2 $name meets tap target and label guidelines', (t) async {
       final h = await _withData(t);
       await h.pumpScreen(t, _screens[name]!(h.deps));
@@ -108,7 +108,7 @@ void main() {
     });
   }
 
-  for (final name in ['Today', 'Goals', 'Settings', 'Water', 'Body']) {
+  for (final name in ['Today', 'Habits', 'Settings', 'Water', 'Body']) {
     testWidgets('POL-3 $name does not overflow at 1.5x text', (t) async {
       final h = await _withData(t);
       t.platformDispatcher.textScaleFactorTestValue = 1.5;

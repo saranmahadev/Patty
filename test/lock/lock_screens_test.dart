@@ -86,7 +86,7 @@ void main() {
     await t.pump();
     expect(find.text('Enter your PIN'), findsOneWidget);
     // Today's content is hidden from semantics and touch.
-    expect(find.bySemanticsLabel('Quick logging'), findsNothing);
+    expect(find.semantics.byLabel('Quick log'), findsNothing);
     await _pin(t, '0000');
     await _submit(t, h, 'Unlock');
     expect(find.text('That PIN is not right.'), findsOneWidget);

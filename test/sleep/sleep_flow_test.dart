@@ -1,9 +1,9 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:material_ui/material_ui.dart';
 import 'package:patty/domain/log.dart';
 import 'package:patty/sleep/sleep_screen.dart';
 
 import '../support/app_harness.dart';
+import '../support/quick_log.dart';
 
 void main() {
   testWidgets('SLP-3 log last night in one entry; Today shows the duration', (
@@ -11,7 +11,7 @@ void main() {
   ) async {
     final h = AppHarness();
     await h.pump(t);
-    await t.tap(find.widgetWithText(InkWell, 'Sleep'));
+    await openQuickLog(t, 'Sleep');
     await h.run(t, () async {});
     await t.pump();
     await t.pump(const Duration(milliseconds: 400));

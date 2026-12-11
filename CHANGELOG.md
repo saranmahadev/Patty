@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+- Redesign: a round plus in the top right of Today opens a ring of the six trackers (the Quick logging row is gone); habits show a check ring (due, done, skipped) instead of "Pending"; the fourth tab is now Habits and opens on a year grid where a fully done day is a circle, with streaks, a Habits | Goals switch and per-habit views. Habits leave Today; the active goal stays.
+- Fix: release builds no longer hang on the logo (notification icon kept; reminders and Health Connect start after the first screen).
 - Phase 12: optional two-way Health Connect for weight and body fat, water, sleep, workouts and food. Logs are written right after saving; records from other apps wait in an Incoming inbox (last 30 days) where you accept, skip or settle possible duplicates with Keep mine, Use theirs or Keep both. Off by default, per-type switches, standing choices, disconnect. Schema 3. Needs Android 8 or newer.
 - Phase 11: weigh-in and meal photos, progress strip and Compare, ZIP backup carries photos.
 - Phase 10: Reminders 2.0 (several times, weekdays, quiet hours, snooze, skip when logged, action buttons, battery guidance).

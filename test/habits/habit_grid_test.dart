@@ -67,7 +67,7 @@ void main() {
           buildGrid(habits: five, days: d(2), today: today),
           '2026-11-20',
         ).level,
-        1,
+        2,
       ); // 40% is not under 40
       expect(
         cell(

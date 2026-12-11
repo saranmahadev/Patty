@@ -4,23 +4,23 @@ import '../app/deps.dart';
 import '../design/tokens.dart';
 import '../design/widgets.dart';
 import '../domain/goals.dart';
-import '../domain/habits.dart';
 import 'goal_detail_screen.dart';
 import 'goal_tile.dart';
-import 'habits_section.dart';
+import 'habits_view.dart';
 import 'new_goal_screen.dart';
 import 'new_habit_screen.dart';
 
-/// The Goals tab: measurable goals, and the habits that help reach them.
-class GoalsScreen extends StatefulWidget {
-  const GoalsScreen({super.key, required this.deps});
+/// The Habits tab: a year grid, streaks and today's habits. A switch moves to
+/// the measurable goals they help reach.
+class HabitsScreen extends StatefulWidget {
+  const HabitsScreen({super.key, required this.deps});
   final AppDeps deps;
   @override
-  State<GoalsScreen> createState() => _GoalsScreenState();
+  State<HabitsScreen> createState() => _HabitsScreenState();
 }
 
-class _GoalsScreenState extends State<GoalsScreen> {
-  bool _habits = false;
+class _HabitsScreenState extends State<HabitsScreen> {
+  bool _habits = true;
 
   void _open(Widget screen) =>
       Navigator.of(context)
@@ -30,7 +30,7 @@ class _GoalsScreenState extends State<GoalsScreen> {
   Widget build(BuildContext context) {
     final deps = widget.deps;
     return PattyPage(
-      eyebrow: 'Goals',
+      eyebrow: _habits ? 'Habits' : 'Goals',
       title: _habits ? 'Habits' : 'Goals',
       actions: [
         IconButton(
@@ -44,22 +44,28 @@ class _GoalsScreenState extends State<GoalsScreen> {
       children: [
         Row(
           children: [
-            QuickChip(
-              'Goals',
-              selected: !_habits,
-              onTap: () => setState(() => _habits = false),
+            KeyedSubtree(
+              key: const Key('seg-habits'),
+              child: QuickChip(
+                'Habits',
+                selected: _habits,
+                onTap: () => setState(() => _habits = true),
+              ),
             ),
             const SizedBox(width: Space.s),
-            QuickChip(
-              'Habits',
-              selected: _habits,
-              onTap: () => setState(() => _habits = true),
+            KeyedSubtree(
+              key: const Key('seg-goals'),
+              child: QuickChip(
+                'Goals',
+                selected: !_habits,
+                onTap: () => setState(() => _habits = false),
+              ),
             ),
           ],
         ),
         const SizedBox(height: Space.m),
         if (_habits)
-          _HabitList(deps: deps)
+          HabitsView(key: const Key('habits-view'), deps: deps)
         else
           _GoalList(deps: deps, open: _open),
       ],
@@ -117,32 +123,6 @@ class _GoalList extends StatelessWidget {
             tiles(of(GoalStatus.completed)),
           ],
         ],
-      );
-    },
-  );
-}
-
-class _HabitList extends StatelessWidget {
-  const _HabitList({required this.deps});
-  final AppDeps deps;
-
-  @override
-  Widget build(BuildContext context) => StreamBuilder<List<Habit>>(
-    stream: deps.planner.watchHabits(),
-    builder: (context, snap) {
-      final hs = snap.data ?? const <Habit>[];
-      if (hs.isEmpty) {
-        return Padding(
-          padding: const EdgeInsets.symmetric(vertical: Space.l),
-          child: Text(
-            'No habits yet. A habit is a repeated action, such as a morning '
-            'weigh-in. Missing a day never erases your history.',
-            style: Theme.of(context).textTheme.bodyMedium,
-          ),
-        );
-      }
-      return Column(
-        children: [for (final h in hs) HabitRow(deps: deps, habit: h)],
       );
     },
   );

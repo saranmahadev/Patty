@@ -247,8 +247,9 @@ void main() {
     });
     await _openHabitsTab(h, t);
     await h.run(t, () async {});
-    expect(find.text('Stretch'), findsOneWidget);
+    expect(find.byKey(Key('ring-$id')), findsOneWidget);
     await h.run(t, () => h.deps.planner.archiveHabit(id));
+    expect(find.byKey(Key('ring-$id')), findsNothing);
     expect(find.text('Stretch'), findsNothing);
     await h.close(t);
   });

@@ -1,3 +1,5 @@
+import 'dart:ui' show SemanticsAction;
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:patty/domain/goals.dart';
@@ -219,7 +221,9 @@ void main() {
       t,
     ) async {
       final (h, id) = await withHabit(t);
-      final sem = t.getSemantics(find.byKey(Key('ring-$id')));
+      final sem = t
+          .getSemantics(find.byKey(Key('ring-$id')))
+          .getSemanticsData();
       expect(sem.hasAction(SemanticsAction.tap), isTrue);
       expect(sem.hasAction(SemanticsAction.longPress), isTrue);
       await h.close(t);

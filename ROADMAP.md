@@ -142,3 +142,9 @@ Legend: `[x]` done, `[ ]` todo.
 - Licence: MIT (`specs/decisions/0005-licence-and-releases.md`)
 - Offline food dataset: `specs/decisions/0003-food-dataset.md`
 - Database encryption: SQLite3 Multiple Ciphers, key in the Android Keystore
+
+## Redesign (quick-log ring, check rings, Habits tab)
+- [x] Plus button and ring on Today (QL-1..5)
+- [x] Check ring habit status (HS-1..2)
+- [x] Habits tab with year grid and Goals switch (NAV-1..2, GRID-1..8)
+- [ ] Visual check against the proposal on a device (GRID-9)

@@ -2,6 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:patty/water/water_screen.dart';
 
 import '../support/app_harness.dart';
+import '../support/quick_log.dart';
 
 void main() {
   testWidgets(
@@ -28,9 +29,7 @@ void main() {
     final h = AppHarness();
     await h.deps.settings.setServingsMl([200, 330]);
     await h.pump(t);
-    await t.tap(find.text('Water').first);
-    await t.pump();
-    await t.pump(const Duration(milliseconds: 400));
+    await openQuickLog(t, 'Water');
     expect(find.text('330 ml'), findsOneWidget);
     expect(find.text('500 ml'), findsNothing);
     await h.close(t);

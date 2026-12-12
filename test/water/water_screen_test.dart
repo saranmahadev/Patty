@@ -1,3 +1,4 @@
+import 'package:flutter/widgets.dart' show Key;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:patty/water/water_screen.dart';
 
@@ -45,7 +46,7 @@ void main() {
     await t.tap(find.text('Water'));
     await t.pump();
     await t.pump(const Duration(milliseconds: 400));
-    expect(find.text('Add water'), findsOneWidget);
+    expect(find.byKey(const Key('water-custom')), findsOneWidget);
     await h.close(t);
   });
 }

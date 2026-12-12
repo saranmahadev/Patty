@@ -11,10 +11,10 @@ import '../domain/series.dart';
 import '../domain/summary.dart';
 import '../domain/units.dart';
 import '../photos/photo_widgets.dart';
+import '../progress/signatures.dart';
 import '../progress/tracker_scaffold.dart';
 import '../today/log_actions.dart';
 import 'measurement_sheet.dart';
-import 'weight_sheet.dart';
 
 /// Body: weight, trend, BMI, target, measurements.
 class BodyScreen extends StatelessWidget {
@@ -30,18 +30,12 @@ class BodyScreen extends StatelessWidget {
       deps: deps,
       title: 'Body',
       types: const {LogType.weight, LogType.measurement},
-      action: Row(
-        children: [
-          FilledButton(
-            onPressed: () => openWeightSheet(context, deps),
-            child: const Text('Log weight'),
-          ),
-          const SizedBox(width: Space.s),
-          OutlinedButton(
-            onPressed: () => openMeasurementSheet(context, deps),
-            child: const Text('Measure'),
-          ),
-        ],
+      action: Align(
+        alignment: Alignment.centerLeft,
+        child: OutlinedButton(
+          onPressed: () => openMeasurementSheet(context, deps),
+          child: const Text('Measure'),
+        ),
       ),
       body: (context, logs, range) {
         final byDay = weightByDay(logs);
@@ -68,6 +62,13 @@ class BodyScreen extends StatelessWidget {
               ..sort((a, b) => a.createdAt.compareTo(b.createdAt));
         final weights = logs.whereType<WeightLog>().toList();
         return [
+          BodySignature(
+            deps: deps,
+            startKg: days.isEmpty ? null : byDay[days.first],
+            currentKg: current,
+            targetKg: target,
+          ),
+          const SizedBox(height: Space.m),
           StatRow([
             Stat(
               'Current weight',

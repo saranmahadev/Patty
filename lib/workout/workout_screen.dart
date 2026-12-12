@@ -10,6 +10,7 @@ import '../domain/log_type.dart';
 import '../domain/summary.dart';
 import '../domain/units.dart';
 import '../domain/workout_stats.dart';
+import '../progress/signatures.dart';
 import '../progress/tracker_scaffold.dart';
 import '../today/log_actions.dart';
 import 'exercise_library_screen.dart';
@@ -65,6 +66,11 @@ class _WorkoutScreenState extends State<WorkoutScreen> {
         final topDays = top.keys.toList()..sort();
         final start = parseDay(range.from);
         return [
+          WorkoutSignature(
+            logs: logs.whereType<WorkoutLog>().toList(),
+            today: deps.today,
+          ),
+          const SizedBox(height: Space.m),
           StatRow([
             Stat('Sessions / week', (sessions / nWeeks).toStringAsFixed(1)),
             Stat('Minutes / week', '${(minutes / nWeeks).round()}'),

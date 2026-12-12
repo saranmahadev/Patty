@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/widgets.dart';
 
+import 'goals/habit_auto.dart';
 import 'app/bootstrap.dart';
 import 'app/deps.dart';
 import 'app/patty_app.dart';
@@ -28,9 +29,19 @@ Future<void> _startOptional(AppDeps deps) async {
     deps.health.start();
     await deps.health.syncNow();
   } catch (_) {}
+  final auto = HabitAutoComplete(
+    deps.db,
+    deps.repo,
+    deps.planner,
+    today: () => deps.today,
+  );
+  try {
+    auto.start();
+  } catch (_) {}
   AppLifecycleListener(
     onResume: () async {
       try {
+        await auto.syncDay(deps.today);
         await deps.reminders.resume();
         await deps.health.syncNow();
       } catch (_) {}

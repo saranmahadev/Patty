@@ -19,7 +19,8 @@ class HabitGridView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final x = context.tokens;
-    final width = grid.weeks.length * (_cell + _gap);
+    final width =
+        grid.weeks.length * (_cell + _gap) + 28; // room for the last label
     const height = _labels + 7 * (_cell + _gap);
     return Semantics(
       key: const Key('habit-grid'),
@@ -33,7 +34,7 @@ class HabitGridView extends StatelessWidget {
           size: Size(width, height),
           painter: _GridPainter(
             grid: grid,
-            empty: x.hairline,
+            empty: Color.lerp(x.hairline, x.ink3, .45)!,
             low: x.sageTint,
             high: x.primary,
             ink: x.ink,

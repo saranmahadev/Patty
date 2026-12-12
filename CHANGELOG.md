@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- Habits: a habit tied to a tracker is done as soon as you log it that day, so its ring changes by itself (never undone by deleting the log). The Year section now has a month calendar of day circles with arrows, a visible 52-week grid and a single scrolling row of habit chips.
 - Profile: first name, date of birth (three pickers) and an optional photo in onboarding (now nine steps) and in a profile card on Settings with Edit profile; Today greets you by name. Settings rows are grouped by type with icons and current values.
 - Trackers: an icon-only Insights button at the top right and one figure per tracker row; each tracker opens with its own layout (Body journey and weigh-in, Nutrition calorie ring, Water glass with one-tap servings, Sleep 24-hour dial, Workout week board, Mood faces and a month of shades).
 - Habits: the tab opens on today's ring and each habit's own week as seven dots with a count and a streak; the year grid sits below.

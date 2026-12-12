@@ -10,7 +10,7 @@ Rules: nothing is written until the last step, so going back leaves no trace. No
 - [x] ONB-2 There is no skip button; Back returns to the previous step and keeps the answers
 - [x] ONB-3 Welcome states the offline, no-account promise and offers "I already have a backup"
 - [x] ONB-4 Restoring a backup from Welcome loads it and finishes onboarding (the backup's own settings decide)
-- [x] ONB-5 About you asks for units, height and current weight; Continue stays disabled until height and weight are valid
+- [x] ONB-5 Your body (step 2, after About you; see profile.md) asks for units, height and current weight; Continue stays disabled until height and weight are valid
 - [x] ONB-6 Your aim offers lose, maintain, gain or just track; lose and gain need a target weight on the correct side of the current weight
 - [x] ONB-7 What to track sets the dashboard tiles; at least one stays selected
 - [x] ONB-8 Starter pack shows habits and goals matched to what is tracked, pre-ticked, and the user can untick any

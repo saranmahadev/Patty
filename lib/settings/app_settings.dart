@@ -3,6 +3,7 @@ import 'dart:io';
 
 import 'package:flutter/foundation.dart';
 
+import '../domain/age.dart' show cleanName;
 import '../health/hc_models.dart';
 
 /// Where settings JSON is kept. Tests use [MemorySettingsStore].
@@ -98,6 +99,8 @@ class AppSettings extends ChangeNotifier {
   bool _imperial = false;
   double? _heightCm;
   String? _birthDate;
+  String _name = '';
+  int _avatarVersion = 0;
   int _waterTargetMl = 2500;
   List<int> _servingsMl = [150, 250, 500];
   double _kcalTarget = 1800;
@@ -131,6 +134,13 @@ class AppSettings extends ChangeNotifier {
   bool get imperial => _imperial;
   double? get heightCm => _heightCm;
   String? get birthDate => _birthDate;
+
+  /// First name, empty until set.
+  String get name => _name;
+
+  /// 0 when there is no profile photo, else changes with each new photo.
+  int get avatarVersion => _avatarVersion;
+  bool get hasAvatar => _avatarVersion > 0;
   int get waterTargetMl => _waterTargetMl;
   List<int> get servingsMl => List.unmodifiable(_servingsMl);
   double get kcalTarget => _kcalTarget;
@@ -187,6 +197,8 @@ class AppSettings extends ChangeNotifier {
     _imperial = j['imperial'] as bool? ?? false;
     _heightCm = (j['heightCm'] as num?)?.toDouble();
     _birthDate = j['birthDate'] as String?;
+    _name = cleanName(j['name'] as String? ?? '');
+    _avatarVersion = (j['avatarVersion'] as num?)?.toInt() ?? 0;
     _waterTargetMl = (j['waterTargetMl'] as num?)?.toInt() ?? 2500;
     _servingsMl =
         (j['servingsMl'] as List?)?.map((e) => (e as num).toInt()).toList() ??
@@ -253,6 +265,8 @@ class AppSettings extends ChangeNotifier {
     'imperial': _imperial,
     'heightCm': _heightCm,
     'birthDate': _birthDate,
+    'name': _name,
+    'avatarVersion': _avatarVersion,
     'waterTargetMl': _waterTargetMl,
     'servingsMl': _servingsMl,
     'kcalTarget': _kcalTarget,
@@ -304,6 +318,16 @@ class AppSettings extends ChangeNotifier {
 
   Future<void> setHeightCm(double? v) async {
     _heightCm = v;
+    await _save();
+  }
+
+  Future<void> setName(String v) async {
+    _name = cleanName(v);
+    await _save();
+  }
+
+  Future<void> setAvatarVersion(int v) async {
+    _avatarVersion = v < 0 ? 0 : v;
     await _save();
   }
 
@@ -445,6 +469,8 @@ class AppSettings extends ChangeNotifier {
     _imperial = fresh._imperial;
     _heightCm = null;
     _birthDate = null;
+    _name = '';
+    _avatarVersion = 0;
     _waterTargetMl = fresh._waterTargetMl;
     _servingsMl = fresh._servingsMl;
     _kcalTarget = fresh._kcalTarget;

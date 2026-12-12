@@ -2,10 +2,11 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart'
-    show Switch, SwitchListTile, TextField;
+    show Key, Switch, SwitchListTile, TextField;
 import 'package:patty/app/version.dart';
 import 'package:patty/settings/app_settings.dart';
-import 'package:patty/settings/profile_screen.dart';
+import 'package:patty/domain/age.dart';
+import 'package:patty/settings/reminders_screen.dart';
 
 import '../support/app_harness.dart';
 
@@ -34,13 +35,12 @@ void main() {
     final h = AppHarness();
     await _settings(h, t);
     for (final s in [
-      'PROFILE',
-      'UNITS AND APPEARANCE',
       'TRACKING',
-      'PRIVACY',
+      'APPEARANCE',
+      'PRIVACY AND SECURITY',
       'DATA',
-      'INTEGRATIONS',
-      'ABOUT',
+      'CONNECTIONS',
+      'SETUP AND ABOUT',
     ]) {
       await t.ensureVisible(find.text(s));
       expect(find.text(s), findsOneWidget, reason: s);
@@ -134,20 +134,20 @@ void main() {
   ) async {
     final h = AppHarness();
     await _settings(h, t);
-    await _go(t, 'Profile');
+    await _go(t, 'Edit profile');
     await _go(t, 'Height');
     await _dialog(t, '178');
     expect(h.deps.settings.heightCm, 178);
     await _go(t, 'Height');
     await _dialog(t, '5');
     expect(h.deps.settings.heightCm, 178);
-    await _go(t, 'Date of birth');
-    await _dialog(t, '1990-13-40');
     expect(h.deps.settings.birthDate, isNull);
     await _go(t, 'Date of birth');
-    await _dialog(t, '1990-04-12');
-    expect(h.deps.settings.birthDate, '1990-04-12');
-    expect(ProfileScreen.validBirthDate('2030-01-01', '2026-11-22'), isFalse);
+    await t.tap(find.byKey(const Key('dob-done')));
+    await t.pump();
+    await t.pump(const Duration(milliseconds: 400));
+    expect(h.deps.settings.birthDate, isNotNull);
+    expect(validBirthDate('2030-01-01', '2026-11-22'), isFalse);
     await h.close(t);
   });
 
@@ -261,7 +261,13 @@ void main() {
       );
     }
     expect(find.text('Walk'), findsOneWidget);
-    expect(find.text('Off'), findsOneWidget);
+    expect(
+      find.descendant(
+        of: find.byType(RemindersScreen),
+        matching: find.text('Off'),
+      ),
+      findsOneWidget,
+    );
     expect(h.scheduler.once, isEmpty);
     expect(h.scheduler.scheduled, isEmpty);
     await h.close(t);

@@ -8,6 +8,7 @@ import '../design/tokens.dart';
 import '../design/widgets.dart';
 import '../domain/units.dart';
 import '../settings/app_settings.dart';
+import '../settings/profile_widgets.dart';
 import 'onboarding_draft.dart';
 import 'onboarding_service.dart';
 
@@ -23,7 +24,7 @@ class OnboardingFlow extends StatefulWidget {
   State<OnboardingFlow> createState() => _OnboardingFlowState();
 }
 
-const _lastStep = 7;
+const _lastStep = 8;
 
 class _OnboardingFlowState extends State<OnboardingFlow> {
   late OnboardingDraft _d;
@@ -31,6 +32,9 @@ class _OnboardingFlowState extends State<OnboardingFlow> {
   final _weight = TextEditingController();
   final _target = TextEditingController();
   final _kcal = TextEditingController();
+  final _name = TextEditingController();
+  Uint8List? _avatar; // kept in memory until Finish
+  bool _avatarChanged = false;
   bool _busy = false;
   bool _own = false;
   bool _exempt = false;
@@ -47,6 +51,11 @@ class _OnboardingFlowState extends State<OnboardingFlow> {
         : OnboardingDraft.decode(deps.settings.onboardingDraft);
     if (_d.step < _first || _d.step > _lastStep) _d.step = _first;
     _fill();
+    if (widget.rerun && deps.settings.hasAvatar) {
+      deps.photos.readAvatar(thumb: false).then((b) {
+        if (mounted && b != null) setState(() => _avatar = b);
+      });
+    }
     deps.battery.isExempt().then((v) {
       if (mounted) setState(() => _exempt = v);
     });
@@ -56,6 +65,8 @@ class _OnboardingFlowState extends State<OnboardingFlow> {
     final s = deps.settings;
     return OnboardingDraft(
       step: 1,
+      name: s.name,
+      birthDate: s.birthDate,
       imperial: s.imperial,
       heightCm: s.heightCm,
       weightKg: null,
@@ -73,6 +84,7 @@ class _OnboardingFlowState extends State<OnboardingFlow> {
     _weight.dispose();
     _target.dispose();
     _kcal.dispose();
+    _name.dispose();
     super.dispose();
   }
 
@@ -85,6 +97,7 @@ class _OnboardingFlowState extends State<OnboardingFlow> {
         );
 
   void _fill() {
+    _name.text = _d.name;
     _height.text = _show(_d.heightCm, length: true);
     _weight.text = _show(_d.weightKg);
     _target.text = _show(_d.targetKg);
@@ -112,8 +125,9 @@ class _OnboardingFlowState extends State<OnboardingFlow> {
   }
 
   bool get _canContinue => switch (_d.step) {
-    1 => _d.aboutValid,
-    2 => _d.aimValid,
+    1 => _d.youValid(deps.today),
+    2 => _d.aboutValid,
+    3 => _d.aimValid,
     _ => true,
   };
 
@@ -231,7 +245,8 @@ class _OnboardingFlowState extends State<OnboardingFlow> {
 
   Future<void> _finish() async {
     setState(() => _busy = true);
-    await OnboardingService(deps).finish(_d);
+    await OnboardingService(deps)
+        .finish(_d, avatar: _avatarChanged ? _avatar : null);
     if (!mounted) return;
     if (widget.rerun) {
       Navigator.of(context).pop();
@@ -312,12 +327,13 @@ class _OnboardingFlowState extends State<OnboardingFlow> {
 
   List<Widget> _body(BuildContext context) => switch (_d.step) {
     0 => _welcome(context),
-    1 => _about(context),
-    2 => _aim(context),
-    3 => _track(context),
-    4 => _targets(context),
-    5 => _starter(context),
-    6 => _reminders(context),
+    1 => _you(context),
+    2 => _about(context),
+    3 => _aim(context),
+    4 => _track(context),
+    5 => _targets(context),
+    6 => _starter(context),
+    7 => _reminders(context),
     _ => _ready(context),
   };
 
@@ -372,10 +388,69 @@ class _OnboardingFlowState extends State<OnboardingFlow> {
     ],
   ];
 
-  List<Widget> _about(BuildContext context) => [
+  Future<void> _pickPhoto() async {
+    final edit = await chooseAvatar(
+      context,
+      picker: deps.picker,
+      hasPhoto: _avatar != null,
+    );
+    if (edit == null || !mounted) return;
+    setState(() {
+      _avatar = edit.remove ? null : edit.bytes;
+      _avatarChanged = true;
+    });
+  }
+
+  Future<void> _pickBirth() async {
+    final v = await pickBirthDate(
+      context,
+      initial: _d.birthDate,
+      today: deps.today,
+    );
+    if (v != null && mounted) _update(() => _d.birthDate = v);
+  }
+
+  List<Widget> _you(BuildContext context) => [
     _title(
       context,
       'About you',
+      'Your name and birthday stay on this phone. The photo is optional.',
+    ),
+    Center(
+      child: GestureDetector(
+        key: const Key('onb-photo'),
+        onTap: _pickPhoto,
+        child: AvatarCircle(bytes: _avatar, name: _d.name, size: 96),
+      ),
+    ),
+    Center(
+      child: TextButton(
+        onPressed: _pickPhoto,
+        child: Text(_avatar == null ? 'Add a photo' : 'Change photo'),
+      ),
+    ),
+    const SizedBox(height: Space.m),
+    TextField(
+      key: const Key('onb-name'),
+      controller: _name,
+      textCapitalization: TextCapitalization.words,
+      maxLength: 40,
+      decoration: const InputDecoration(labelText: 'First name'),
+      onChanged: (v) => _update(() => _d.name = v),
+    ),
+    const SizedBox(height: Space.m),
+    PattyRow(
+      key: const Key('onb-dob'),
+      title: 'Date of birth',
+      trailing: Text(_d.birthDate ?? 'Choose'),
+      onTap: _pickBirth,
+    ),
+  ];
+
+  List<Widget> _about(BuildContext context) => [
+    _title(
+      context,
+      'Your body',
       'Used for BMI and to show the right units. You can change it later.',
     ),
     const Eyebrow('Units'),

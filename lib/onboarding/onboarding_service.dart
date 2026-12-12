@@ -1,3 +1,5 @@
+import 'dart:typed_data';
+
 import '../app/deps.dart';
 import '../domain/goals.dart';
 import '../domain/log_type.dart';
@@ -21,9 +23,20 @@ class OnboardingService {
     Reminder.mood: 20 * 60,
   };
 
-  Future<void> finish(OnboardingDraft d) async {
+  /// [avatar] is saved as the profile photo only when given.
+  Future<void> finish(OnboardingDraft d, {Uint8List? avatar}) async {
     final s = deps.settings;
     final today = deps.today;
+    if (d.name.trim().isNotEmpty) await s.setName(d.name);
+    if (d.birthDate != null) await s.setBirthDate(d.birthDate);
+    if (avatar != null) {
+      try {
+        await deps.photos.setAvatar(avatar);
+        await s.setAvatarVersion(s.avatarVersion + 1);
+      } on FormatException {
+        // Not an image: carry on without a photo.
+      }
+    }
     await s.setImperial(d.imperial);
     await s.setHeightCm(d.heightCm);
     await s.setWaterTargetMl(d.waterMl);

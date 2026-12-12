@@ -3,20 +3,51 @@ import 'package:material_ui/material_ui.dart';
 import '../app/deps.dart';
 import '../design/tokens.dart';
 import '../design/widgets.dart';
-import '../domain/log.dart';
+import '../domain/age.dart';
 import '../domain/units.dart';
+import 'profile_widgets.dart';
 import 'settings_widgets.dart';
 
-/// Height and date of birth. Height feeds BMI.
+/// Edit profile: photo, first name, date of birth and height. Height feeds
+/// BMI and the date of birth shows the age on the profile card.
 class ProfileScreen extends StatelessWidget {
   const ProfileScreen({super.key, required this.deps});
   final AppDeps deps;
 
-  static bool validBirthDate(String s, String today) {
-    if (!RegExp(r'^\d{4}-\d{2}-\d{2}$').hasMatch(s)) return false;
-    final d = DateTime.tryParse(s);
-    if (d == null || dayKey(d) != s) return false;
-    return s.compareTo(today) < 0 && d.year >= 1900;
+  Future<void> _photo(BuildContext context) async {
+    final s = deps.settings;
+    final edit = await chooseAvatar(
+      context,
+      picker: deps.picker,
+      hasPhoto: s.hasAvatar,
+    );
+    if (edit == null) return;
+    try {
+      if (edit.remove) {
+        await deps.photos.removeAvatar();
+        await s.setAvatarVersion(0);
+      } else {
+        await deps.photos.setAvatar(edit.bytes!);
+        await s.setAvatarVersion(s.avatarVersion + 1);
+      }
+    } on FormatException {
+      if (context.mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('That file is not a photo.')),
+        );
+      }
+    }
+  }
+
+  Future<void> _name(BuildContext context) async {
+    final v = await promptText(
+      context,
+      title: 'First name',
+      label: 'First name',
+      initial: deps.settings.name,
+    );
+    if (v == null || cleanName(v).isEmpty) return;
+    await deps.settings.setName(v);
   }
 
   Future<void> _height(BuildContext context) async {
@@ -38,23 +69,17 @@ class ProfileScreen extends StatelessWidget {
   }
 
   Future<void> _birth(BuildContext context) async {
-    final v = await promptText(
+    final v = await pickBirthDate(
       context,
-      title: 'Date of birth',
-      label: 'yyyy-mm-dd',
       initial: deps.settings.birthDate,
+      today: deps.today,
     );
-    if (v == null) return;
-    if (v.isEmpty) {
-      await deps.settings.setBirthDate(null);
-    } else if (validBirthDate(v, deps.today)) {
-      await deps.settings.setBirthDate(v);
-    }
+    if (v != null) await deps.settings.setBirthDate(v);
   }
 
   @override
   Widget build(BuildContext context) => Scaffold(
-    appBar: AppBar(title: const Text('Profile')),
+    appBar: AppBar(title: const Text('Edit profile')),
     body: SafeArea(
       child: ListenableBuilder(
         listenable: deps.settings,
@@ -64,6 +89,23 @@ class ProfileScreen extends StatelessWidget {
           return ListView(
             padding: const EdgeInsets.all(Space.gutter),
             children: [
+              Center(
+                child: GestureDetector(
+                  onTap: () => _photo(context),
+                  child: ProfileAvatar(deps: deps, size: 96),
+                ),
+              ),
+              PattyRow(
+                title: 'Change photo',
+                subtitle: s.hasAvatar ? 'Photo set' : 'Optional',
+                trailing: const Icon(Icons.photo_camera_outlined),
+                onTap: () => _photo(context),
+              ),
+              PattyRow(
+                title: 'Name',
+                trailing: Text(s.name.isEmpty ? 'Not set' : s.name),
+                onTap: () => _name(context),
+              ),
               PattyRow(
                 title: 'Height',
                 subtitle: 'Used for BMI',
@@ -77,7 +119,11 @@ class ProfileScreen extends StatelessWidget {
               ),
               PattyRow(
                 title: 'Date of birth',
-                trailing: Text(s.birthDate ?? 'Not set'),
+                trailing: Text(
+                  s.birthDate == null
+                      ? 'Not set'
+                      : '${s.birthDate} (age ${ageOn(s.birthDate!, deps.today) ?? '-'})',
+                ),
                 onTap: () => _birth(context),
               ),
             ],

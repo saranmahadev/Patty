@@ -1,0 +1,715 @@
+<title>Patty trackers, habits and settings</title>
+<meta name="claude:search" content="Design proposal for the Patty health tracker app: an Insights button in the top right of the Trackers page, six redesigned tracker pages (body, nutrition, water, sleep, workout, mood), a more intuitive habits view, onboarding with photo, name and date of birth, and Settings regrouped by type with a profile card. Interactive phone mockups in light and dark. Also known as a UI mockup or design review.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@500;600;700;800&display=swap">
+<style>
+/* Layout: editorial notes on the left, live phone mockups on the right; one section per proposal.
+   Tokens are Patty's own (Warm Ivory, Forest Green, Sage). */
+:root {
+  --ground: #FAF7F0; --paper: #F1EDE1; --hair: #E2DCCB;
+  --ink: #1A1F19; --ink2: #4F564D; --ink3: #686E64;
+  --primary: #1F4D3A; --on-primary: #FAF7F0;
+  --sage: #A9BBA3; --sage-tint: #E3EADB; --gold: #8A7A52;
+  --h0: #F1EDE1; --h1: #DCE6D4; --h2: #A9BBA3; --h3: #5E8A6E; --h4: #1F4D3A;
+  --scrim: rgba(250,247,240,.86); --shadow: 0 1px 0 rgba(26,31,25,.04), 0 24px 48px -24px rgba(26,31,25,.28);
+  --display: 'Manrope', 'Segoe UI', system-ui, sans-serif;
+  --text: 'Inter', system-ui, -apple-system, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --ground: #111512; --paper: #1A201B; --hair: #2C342D;
+    --ink: #EDEAE1; --ink2: #BDBBB1; --ink3: #9A9D92;
+    --primary: #86BC97; --on-primary: #0E1A12;
+    --sage: #5E7A63; --sage-tint: #223028; --gold: #C2B27C;
+    --h0: #1A201B; --h1: #223028; --h2: #3F5A47; --h3: #5E8F6F; --h4: #86BC97;
+    --scrim: rgba(17,21,18,.86); --shadow: 0 24px 48px -24px rgba(0,0,0,.7);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --ground: #111512; --paper: #1A201B; --hair: #2C342D;
+  --ink: #EDEAE1; --ink2: #BDBBB1; --ink3: #9A9D92;
+  --primary: #86BC97; --on-primary: #0E1A12;
+  --sage: #5E7A63; --sage-tint: #223028; --gold: #C2B27C;
+  --h0: #1A201B; --h1: #223028; --h2: #3F5A47; --h3: #5E8F6F; --h4: #86BC97;
+  --scrim: rgba(17,21,18,.86); --shadow: 0 24px 48px -24px rgba(0,0,0,.7);
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--ground); color: var(--ink); font-family: var(--text); font-size: 15px; line-height: 1.55;
+  padding-block: 28px 80px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.wrap { max-width: 1080px; margin: 0 auto; }
+h1, h2, h3 { font-family: var(--display); letter-spacing: -.02em; text-wrap: balance; margin: 0; }
+.top { display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-end; justify-content: space-between; padding-bottom: 24px; border-bottom: 1px solid var(--hair); }
+.eyebrow { font: 600 11px/1 var(--text); letter-spacing: .14em; text-transform: uppercase; color: var(--ink3); }
+h1 { font-size: clamp(30px, 6vw, 46px); font-weight: 800; line-height: 1.05; margin-top: 10px; }
+.sub { color: var(--ink2); max-width: 56ch; margin: 12px 0 0; }
+.seg { display: inline-flex; border: 1px solid var(--hair); border-radius: 999px; padding: 3px; background: var(--paper); }
+.seg button { font: 600 13px var(--text); color: var(--ink2); background: none; border: 0; padding: 8px 14px; border-radius: 999px; cursor: pointer; min-height: 36px; }
+.seg button[aria-pressed="true"] { background: var(--primary); color: var(--on-primary); }
+button:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+section.prop { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 40px; padding-block: 48px; border-bottom: 1px solid var(--hair); align-items: start; }
+@media (max-width: 860px) { section.prop { grid-template-columns: minmax(0, 1fr); gap: 28px; } }
+.notes h2 { font-size: clamp(24px, 4vw, 32px); font-weight: 800; margin-top: 10px; }
+.notes p { color: var(--ink2); margin: 14px 0 0; max-width: 52ch; }
+.notes ul { margin: 14px 0 0; padding: 0; list-style: none; display: grid; gap: 10px; max-width: 52ch; }
+.notes li { padding-left: 18px; position: relative; color: var(--ink2); }
+.notes li::before { content: ""; position: absolute; left: 0; top: .6em; width: 7px; height: 7px; border-radius: 50%; background: var(--primary); }
+.notes b { color: var(--ink); font-weight: 600; }
+.ask { margin-top: 20px; padding: 14px 16px; background: var(--sage-tint); border-radius: 12px; color: var(--ink); max-width: 52ch; font-size: 14px; }
+.ask b { font-family: var(--display); }
+.stage, #stage1, #stage3 { display: flex; flex-wrap: wrap; gap: 28px; justify-content: center; }
+.cap { text-align: center; font-size: 12px; color: var(--ink3); margin-top: 10px; }
+
+/* phone */
+.phone { width: 340px; height: 700px; border-radius: 38px; background: var(--ground); border: 1px solid var(--hair); box-shadow: var(--shadow); position: relative; overflow: hidden; flex: none; display: flex; flex-direction: column; }
+.status { height: 34px; flex: none; display: flex; justify-content: space-between; align-items: center; padding: 0 24px; font: 600 12px var(--text); color: var(--ink2); }
+.screen { flex: 1; min-height: 0; overflow: hidden; position: relative; padding: 0 20px; }
+.screen.scroll { overflow-y: auto; scrollbar-width: none; }
+.screen.scroll::-webkit-scrollbar { display: none; }
+.appbar { display: flex; justify-content: space-between; align-items: flex-start; padding-top: 6px; }
+.appbar .eyebrow { margin-top: 6px; }
+.appbar h3 { font-size: 26px; font-weight: 800; margin-top: 8px; line-height: 1.1; }
+.tabbar { flex: none; display: flex; border-top: 1px solid var(--hair); padding: 8px 4px 14px; background: var(--ground); position: relative; z-index: 1; }
+.tab { flex: 1; display: grid; justify-items: center; gap: 3px; font: 600 10px var(--text); color: var(--ink3); }
+.tab svg { width: 22px; height: 22px; }
+.tab[aria-current="page"] { color: var(--primary); }
+svg.i { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+/* plus button: six orbiting dots, like the app icon */
+.plus { position: relative; width: 48px; height: 48px; border: 0; padding: 0; background: none; cursor: pointer; flex: none; z-index: 6; margin-right: -4px; }
+.plus .core { position: absolute; inset: 7px; border-radius: 50%; background: var(--primary); color: var(--on-primary); display: grid; place-items: center; transition: transform .35s cubic-bezier(.3,1.4,.5,1); box-shadow: 0 6px 14px -6px var(--primary); }
+.plus .core svg { width: 20px; height: 20px; stroke-width: 2.2; }
+.plus .ring { position: absolute; inset: 0; animation: spin 24s linear infinite; transition: opacity .25s; }
+.plus .ring i { position: absolute; width: 5px; height: 5px; border-radius: 50%; background: var(--sage); left: 21.5px; top: 21.5px; transform: rotate(var(--a)) translateY(-22px); }
+.plus .ring i:nth-child(odd) { background: var(--primary); opacity: .55; }
+.plus[aria-expanded="true"] .core { transform: rotate(135deg); background: var(--ink); color: var(--ground); box-shadow: none; }
+.plus[aria-expanded="true"] .ring { opacity: 0; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.radial { position: absolute; inset: 0; z-index: 5; pointer-events: none; }
+.radial .scrim { position: absolute; inset: 0; background: var(--scrim); backdrop-filter: blur(6px); opacity: 0; transition: opacity .25s; }
+.radial.open { pointer-events: auto; }
+.radial.open .scrim { opacity: 1; }
+.hub { position: absolute; left: 50%; top: 47%; width: 96px; height: 96px; margin: -48px 0 0 -48px; border-radius: 50%; border: 1px solid var(--hair); background: var(--paper); display: grid; place-content: center; text-align: center; opacity: 0; transform: scale(.4); transition: opacity .25s, transform .4s cubic-bezier(.3,1.3,.5,1); padding: 8px; }
+.hub b { font: 800 15px var(--display); letter-spacing: -.01em; }
+.hub span { font-size: 10.5px; color: var(--ink3); line-height: 1.3; }
+.radial.open .hub { opacity: 1; transform: none; transition-delay: .05s; }
+.orbit { position: absolute; left: 50%; top: 47%; width: 232px; height: 232px; margin: -116px 0 0 -116px; border-radius: 50%; border: 1px dashed var(--hair); opacity: 0; transition: opacity .4s; }
+.radial.open .orbit { opacity: 1; }
+.node { position: absolute; left: calc(50% + var(--tx) - 33px); top: calc(47% + var(--ty) - 33px); width: 66px; height: 66px; border-radius: 50%; border: 1px solid var(--hair); background: var(--ground); color: var(--ink); display: grid; place-content: center; justify-items: center; gap: 3px; cursor: pointer; padding: 0;
+  font: 600 10.5px var(--text); transform: translate(var(--ox), var(--oy)) scale(.2); opacity: 0; transition: transform .45s cubic-bezier(.3,1.25,.5,1), opacity .2s, background .15s, color .15s; transition-delay: 0s; }
+.radial.open .node { transform: none; opacity: 1; transition-delay: calc(var(--n) * 45ms); }
+.node svg { width: 22px; height: 22px; color: var(--primary); }
+.node:hover, .node:focus-visible { background: var(--primary); color: var(--on-primary); border-color: var(--primary); }
+.node:hover svg, .node:focus-visible svg { color: var(--on-primary); }
+.node:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+
+/* today content */
+.tiles { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--hair); margin-top: 18px; }
+.tile { padding: 12px 0 14px; border-bottom: 1px solid var(--hair); }
+.tile:nth-child(odd) { padding-right: 12px; border-right: 1px solid var(--hair); }
+.tile:nth-child(even) { padding-left: 14px; }
+.tile .eyebrow { font-size: 10px; }
+.tile .big { font: 800 26px/1.1 var(--display); letter-spacing: -.02em; margin-top: 6px; font-variant-numeric: tabular-nums; }
+.tile .big small { font: 500 12px var(--text); color: var(--ink3); letter-spacing: 0; }
+.bar { height: 3px; background: var(--hair); margin-top: 8px; border-radius: 2px; overflow: hidden; }
+.bar i { display: block; height: 100%; background: var(--primary); }
+.sec { display: flex; justify-content: space-between; align-items: baseline; margin: 20px 0 4px; }
+.row { display: flex; align-items: center; gap: 12px; padding: 11px 0; border-bottom: 1px solid var(--hair); min-height: 52px; }
+.row .t { flex: 1; min-width: 0; }
+.row .t b { display: block; font-weight: 600; font-size: 14px; }
+.row .t span { font-size: 12px; color: var(--ink3); }
+.row time { font-size: 12px; color: var(--ink3); font-variant-numeric: tabular-nums; }
+.goal { margin-top: 6px; padding: 14px 0; border-bottom: 1px solid var(--hair); }
+.goal .l { display: flex; justify-content: space-between; align-items: baseline; }
+.goal b { font: 700 15px var(--display); }
+.moved { margin-top: 18px; padding: 12px 14px; border: 1px dashed var(--hair); border-radius: 12px; font-size: 12px; color: var(--ink3); }
+
+
+/* shared bits for this proposal */
+.back { width: 36px; height: 36px; display: grid; place-items: center; margin-left: -8px; color: var(--ink2); }
+.back svg { width: 22px; height: 22px; }
+.chipbtn { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--hair); background: var(--paper); color: var(--ink); border-radius: 999px; padding: 0 12px 0 10px; height: 36px; font: 600 12.5px var(--text); cursor: pointer; }
+.chipbtn svg { width: 16px; height: 16px; color: var(--primary); }
+.roundbtn { width: 36px; height: 36px; border-radius: 50%; border: 0; background: var(--primary); color: var(--on-primary); display: grid; place-items: center; cursor: pointer; flex: none; }
+.roundbtn svg { width: 18px; height: 18px; stroke-width: 2.2; }
+.tile-ic { width: 36px; height: 36px; border-radius: 10px; background: var(--sage-tint); color: var(--primary); display: grid; place-items: center; flex: none; }
+.tile-ic svg { width: 19px; height: 19px; }
+.chev { color: var(--ink3); width: 18px; height: 18px; flex: none; }
+.num { font: 800 34px/1 var(--display); letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+.num small { font: 500 14px var(--text); color: var(--ink3); letter-spacing: 0; margin-left: 4px; }
+section.prop.wide { grid-template-columns: minmax(0, 1fr); }
+.delta svg { width: 13px; height: 13px; stroke-width: 2.4; }
+.delta { display: inline-flex; align-items: center; gap: 4px; font: 600 12px var(--text); color: var(--primary); background: var(--sage-tint); padding: 4px 9px; border-radius: 999px; }
+.hair { border: 0; border-top: 1px solid var(--hair); margin: 16px 0 0; }
+.lab { font: 600 10px var(--text); letter-spacing: .14em; text-transform: uppercase; color: var(--ink3); }
+.sm { font-size: 12px; color: var(--ink3); }
+.fl { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; margin: 14px -20px 0; padding: 0 20px; }
+.fl button { flex: none; border: 1px solid var(--hair); background: none; color: var(--ink2); border-radius: 999px; min-height: 32px; padding: 0 12px; font: 600 12px var(--text); cursor: pointer; }
+.fl button[aria-pressed="true"] { background: var(--primary); color: var(--on-primary); border-color: var(--primary); }
+.stats { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--hair); margin-top: 16px; }
+.stats div { padding: 11px 0 12px; border-bottom: 1px solid var(--hair); }
+.stats div:nth-child(odd) { padding-right: 12px; border-right: 1px solid var(--hair); }
+.stats div:nth-child(even) { padding-left: 14px; }
+.stats b { display: block; font: 800 19px/1.2 var(--display); margin-top: 4px; font-variant-numeric: tabular-nums; letter-spacing: -.01em; }
+.stats em { font-style: normal; font: 500 11.5px var(--text); color: var(--ink3); }
+svg.ch { width: 100%; height: auto; display: block; overflow: visible; }
+svg.ch text { font: 500 9.5px var(--text); fill: var(--ink3); }
+.lg { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 8px; font-size: 11.5px; color: var(--ink3); align-items: center; }
+.lg i { display: inline-block; width: 14px; height: 0; border-top: 2px solid var(--primary); vertical-align: middle; margin-right: 5px; }
+.lg i.d { border-top: 2px dashed var(--gold); }
+.lg i.s { border-top: 2px solid var(--sage); }
+.mbar { display: grid; grid-template-columns: 70px 1fr 64px; gap: 10px; align-items: center; padding: 7px 0; font-size: 12.5px; }
+.mbar .tr { height: 6px; border-radius: 3px; background: var(--hair); position: relative; overflow: hidden; }
+.mbar .tr i { position: absolute; inset: 0 auto 0 0; background: var(--primary); border-radius: 3px; }
+.mbar .tr i.b { background: var(--sage); }
+.mbar span:last-child { text-align: right; color: var(--ink3); font-variant-numeric: tabular-nums; }
+
+/* hub */
+.hubrow { display: flex; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--hair); min-height: 64px; }
+.hubrow .t { flex: 1; min-width: 0; }
+.hubrow .t b { display: block; font: 700 15px var(--display); }
+.hubrow .t span { font-size: 12px; color: var(--ink3); }
+.hubrow .v { text-align: right; font: 800 16px var(--display); font-variant-numeric: tabular-nums; }
+.hubrow .v small { display: block; font: 500 11px var(--text); color: var(--ink3); }
+.hubrow svg.sp { width: 54px; height: 24px; flex: none; }
+
+/* tabs above a phone */
+.pills { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-bottom: 16px; }
+.pills button { border: 1px solid var(--hair); background: var(--paper); color: var(--ink2); border-radius: 999px; min-height: 36px; padding: 0 14px; font: 600 12.5px var(--text); cursor: pointer; display: inline-flex; gap: 6px; align-items: center; }
+.pills button svg { width: 15px; height: 15px; }
+.pills button[aria-pressed="true"] { background: var(--primary); color: var(--on-primary); border-color: var(--primary); }
+
+/* habits */
+.hring { width: 74px; height: 74px; flex: none; }
+.hsum { display: flex; align-items: center; gap: 16px; padding: 16px 0 14px; border-bottom: 1px solid var(--hair); }
+.hsum .big { font: 800 22px/1.15 var(--display); letter-spacing: -.02em; }
+.hsum p { margin: 3px 0 0; font-size: 12.5px; color: var(--ink2); }
+.wk { display: grid; grid-template-columns: 1fr repeat(7, 22px) 34px; gap: 4px; align-items: center; padding: 11px 0; border-bottom: 1px solid var(--hair); }
+.wk.hd { padding: 10px 0 4px; border-bottom: 0; }
+.wk.hd span { font: 600 10px var(--text); color: var(--ink3); text-align: center; }
+.wk.hd span.today { color: var(--primary); }
+.hn { display: flex; gap: 10px; align-items: center; min-width: 0; }
+.hn .t { min-width: 0; }
+.hn b { display: block; font-weight: 600; font-size: 13.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.hn span { font-size: 11px; color: var(--ink3); display: inline-flex; align-items: center; gap: 3px; }
+.hn span svg { width: 11px; height: 11px; color: var(--gold); }
+.dot { width: 14px; height: 14px; border-radius: 50%; margin: auto; display: block; border: 1.5px solid var(--hair); }
+.dot.d { background: var(--primary); border-color: var(--primary); }
+.dot.s { border: 1.5px dashed var(--ink3); }
+.dot.f { border-color: transparent; background: var(--h0); width: 8px; height: 8px; }
+.dot.t { border-color: var(--ink); }
+.wk .cnt { text-align: right; font: 700 12px var(--display); font-variant-numeric: tabular-nums; color: var(--ink2); }
+.ringbtn { width: 28px; height: 28px; border-radius: 50%; border: 1.6px solid var(--ink2); background: none; padding: 0; cursor: pointer; display: grid; place-items: center; color: var(--on-primary); flex: none; }
+.ringbtn svg { width: 15px; height: 15px; stroke-width: 3; opacity: 0; }
+.ringbtn[aria-pressed="true"] { background: var(--primary); border-color: var(--primary); }
+.ringbtn[aria-pressed="true"] svg { opacity: 1; }
+.yr { margin-top: 18px; }
+.mgrid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; margin-top: 10px; }
+.mgrid span.h { font: 600 10px var(--text); color: var(--ink3); text-align: center; }
+.mgrid i { aspect-ratio: 1; border-radius: 50%; display: grid; place-items: center; font: 600 10.5px var(--text); font-style: normal; color: var(--ink2); border: 1px solid var(--hair); }
+.mgrid i.d { background: var(--primary); color: var(--on-primary); border-color: var(--primary); }
+.mgrid i.s { border: 1px dashed var(--ink3); }
+.mgrid i.n { border-color: transparent; color: var(--ink3); opacity: .55; }
+.mgrid i.t { outline: 2px solid var(--ink); outline-offset: 1px; }
+.mgrid i.e { border-color: transparent; }
+.wkbar { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; margin-top: 8px; }
+.wkbar i { height: 8px; border-radius: 4px; background: var(--hair); }
+.wkbar i.d { background: var(--primary); }
+
+.wk2 { display: grid; grid-template-columns: 28px 1fr; gap: 12px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--hair); }
+.wk2.hd { grid-template-columns: 28px 1fr; padding: 10px 0 2px; border-bottom: 0; }
+.wk2 .mid { min-width: 0; }
+.wk2 .l1 { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
+.wk2 .l1 b { font-weight: 600; font-size: 14px; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.wk2 .cnt { font: 700 12.5px var(--display); font-variant-numeric: tabular-nums; color: var(--ink2); flex: none; }
+.wk2 .l2 { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 8px; }
+.wk2 .dots { display: grid; grid-template-columns: repeat(7, 16px); gap: 6px; }
+.wk2.hd .dots span { font: 600 10px var(--text); color: var(--ink3); text-align: center; }
+.wk2.hd .dots span.today { color: var(--primary); }
+.wk2 .dots .dot { margin: 0; width: 16px; height: 16px; }
+.wk2 .dots .dot.f { width: 16px; height: 16px; }
+.wk2 .st { font-size: 11px; color: var(--ink3); display: inline-flex; gap: 3px; align-items: center; white-space: nowrap; }
+.wk2 .st svg { width: 12px; height: 12px; color: var(--gold); }
+/* forms and onboarding */
+.avatar { width: 96px; height: 96px; border-radius: 50%; background: var(--sage-tint); border: 1px solid var(--hair); display: grid; place-items: center; color: var(--primary); position: relative; flex: none; font: 800 34px var(--display); }
+.avatar svg { width: 38px; height: 38px; }
+.avatar .cam { position: absolute; right: -2px; bottom: -2px; width: 32px; height: 32px; border-radius: 50%; background: var(--primary); color: var(--on-primary); display: grid; place-items: center; border: 3px solid var(--ground); }
+.avatar .cam svg { width: 15px; height: 15px; }
+.avatar.sm { width: 56px; height: 56px; font-size: 21px; }
+.avatar.photo { background: linear-gradient(135deg, var(--sage), var(--h3)); color: var(--on-primary); }
+.fld { display: grid; gap: 6px; margin-top: 18px; }
+.fld label { font: 600 10px var(--text); letter-spacing: .14em; text-transform: uppercase; color: var(--ink3); }
+.inp { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 52px; border-bottom: 1.5px solid var(--ink); padding: 0 2px; font: 700 20px var(--display); letter-spacing: -.01em; }
+.inp small { font: 500 12.5px var(--text); color: var(--ink3); letter-spacing: 0; }
+.inp.emp { border-bottom-color: var(--hair); color: var(--ink3); font-weight: 600; }
+.inp svg { width: 18px; height: 18px; color: var(--ink3); }
+.hint { font-size: 12px; color: var(--ink3); margin: 6px 0 0; }
+.steps { display: flex; gap: 4px; margin-top: 6px; }
+.steps i { flex: 1; height: 3px; border-radius: 2px; background: var(--hair); }
+.steps i.on { background: var(--primary); }
+.cta { position: absolute; left: 20px; right: 20px; bottom: 18px; display: flex; gap: 10px; }
+.cta button { min-height: 50px; border-radius: 14px; border: 1px solid var(--hair); background: none; font: 700 14.5px var(--display); color: var(--ink); cursor: pointer; padding: 0 18px; }
+.cta button.p { flex: 1; background: var(--primary); color: var(--on-primary); border-color: var(--primary); }
+.cta button[disabled] { opacity: .4; }
+.sheet { position: absolute; left: 0; right: 0; bottom: 0; background: var(--paper); border-top: 1px solid var(--hair); border-radius: 22px 22px 0 0; padding: 10px 20px 24px; z-index: 4; box-shadow: 0 -20px 40px -20px rgba(0,0,0,.25); }
+.sheet .grab { width: 36px; height: 4px; border-radius: 2px; background: var(--hair); margin: 0 auto 14px; }
+.sheet h4 { margin: 0 0 4px; font: 800 17px var(--display); }
+.wheel { display: grid; grid-template-columns: 1fr 1.5fr 1.2fr; gap: 8px; margin-top: 14px; position: relative; height: 150px; overflow: hidden; }
+.wheel::before { content: ""; position: absolute; left: 0; right: 0; top: 55px; height: 40px; border-radius: 10px; background: var(--sage-tint); z-index: 0; }
+.wheel div { position: relative; z-index: 1; display: grid; align-content: center; text-align: center; font: 500 15px/40px var(--text); color: var(--ink3); }
+.wheel div b { font: 800 19px/40px var(--display); color: var(--ink); }
+.opt-row { display: flex; align-items: center; gap: 12px; padding: 14px 0; border-bottom: 1px solid var(--hair); font-weight: 600; min-height: 52px; }
+.opt-row svg { width: 20px; height: 20px; color: var(--primary); }
+.opt-row.danger { color: var(--ink2); }
+.seg2 { display: flex; border: 1px solid var(--hair); border-radius: 12px; padding: 3px; background: var(--paper); margin-top: 8px; }
+.seg2 span { flex: 1; text-align: center; padding: 9px 0; border-radius: 9px; font: 600 13px var(--text); color: var(--ink2); }
+.seg2 span.on { background: var(--primary); color: var(--on-primary); }
+
+/* settings */
+.pcard { display: flex; align-items: center; gap: 14px; padding: 16px; border: 1px solid var(--hair); border-radius: 20px; background: var(--paper); margin-top: 16px; }
+.pcard .who { flex: 1; min-width: 0; }
+.pcard b { display: block; font: 800 19px var(--display); letter-spacing: -.01em; }
+.pcard span { font-size: 12.5px; color: var(--ink2); }
+.pcard .mini { display: flex; gap: 14px; margin-top: 8px; }
+.pcard .mini div { font: 700 13px var(--display); font-variant-numeric: tabular-nums; }
+.pcard .mini small { display: block; font: 500 10px var(--text); color: var(--ink3); text-transform: uppercase; letter-spacing: .1em; }
+.grp { margin-top: 22px; }
+.grp > .lab { margin: 0 0 6px 2px; display: block; }
+.list { border: 1px solid var(--hair); border-radius: 16px; overflow: hidden; background: var(--ground); }
+.srow { display: flex; align-items: center; gap: 12px; padding: 11px 14px; min-height: 58px; border-top: 1px solid var(--hair); }
+.srow:first-child { border-top: 0; }
+.srow .t { flex: 1; min-width: 0; }
+.srow .t b { display: block; font-weight: 600; font-size: 14px; }
+.srow .t span { font-size: 11.5px; color: var(--ink3); }
+.srow .val { font: 600 12.5px var(--text); color: var(--ink3); white-space: nowrap; }
+.srow .val.on { color: var(--primary); }
+.tog { width: 40px; height: 24px; border-radius: 12px; background: var(--hair); position: relative; flex: none; }
+.tog::after { content: ""; position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; border-radius: 50%; background: var(--ground); transition: left .15s; }
+.tog.on { background: var(--primary); }
+.tog.on::after { left: 19px; }
+.ver { text-align: center; font-size: 11.5px; color: var(--ink3); margin: 22px 0 8px; }
+
+/* insights corner */
+.insnote { margin-top: 18px; padding: 12px 14px; border: 1px dashed var(--hair); border-radius: 12px; font-size: 12px; color: var(--ink3); }
+.tag { display: inline-block; font: 600 10px var(--text); letter-spacing: .12em; text-transform: uppercase; color: var(--ink3); border: 1px solid var(--hair); padding: 3px 8px; border-radius: 999px; margin-left: 8px; vertical-align: middle; }
+.fine { color: var(--ink3); font-size: 12px; margin: 28px 0 0; }
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <div>
+      <div class="eyebrow">Patty · design proposal · December 2026</div>
+      <h1>Trackers, habits, profile and settings</h1>
+      <p class="sub">Six changes from your feedback, drawn as live phone mockups. Nothing is built yet. All figures are illustrative.</p>
+    </div>
+    <div class="seg" role="group" aria-label="Theme">
+      <button type="button" data-theme-btn="light" aria-pressed="true">Light</button>
+      <button type="button" data-theme-btn="dark" aria-pressed="false">Dark</button>
+    </div>
+  </header>
+
+  <section class="prop" id="s1">
+    <div class="notes">
+      <div class="eyebrow">1 · Insights button</div>
+      <h2>Insights moves to the top right of Trackers</h2>
+      <p>Insights stops being a row in the list. It becomes a small button in the corner of the Trackers page, in the same place as the plus on Today, so the list holds only trackers.</p>
+      <ul>
+        <li><b>The hub shows one figure per tracker.</b> Today's weight, litres, kcal, sleep, minutes and mood, with a tiny trend line, so the list says something before you open it.</li>
+        <li><b>No badge, no count.</b> The button never asks for attention.</li>
+        <li>Inside a tracker, the top right holds that tracker's own <b>+ Log</b> button (section 2).</li>
+      </ul>
+      <div class="ask"><b>Check:</b> is the corner button labelled "Insights" with an icon right, or do you want the icon alone?</div>
+    </div>
+    <div><div class="stage" id="stage1"></div><div class="cap">Trackers tab, tap a row to open that tracker</div></div>
+  </section>
+
+  <section class="prop" id="s2">
+    <div class="notes">
+      <div class="eyebrow">2 · Tracker pages</div>
+      <h2>One layout for all six, one centrepiece each</h2>
+      <p>Every tracker page now reads the same way, top to bottom, so you learn it once.</p>
+      <ul>
+        <li><b>Top bar:</b> back, the tracker name, and <b>+ Log</b> at the top right.</li>
+        <li><b>Hero:</b> the one number that matters now, a plain change line, and progress to its target if there is one.</li>
+        <li><b>Time filter:</b> 7D to All and Custom, one row that scrolls sideways.</li>
+        <li><b>Centrepiece:</b> a chart made for that tracker. Weight has a trend line and a target line; sleep shows bedtime to wake time as floating bars; mood shows distribution as well as the daily line.</li>
+        <li><b>Four figures</b> in a hairline grid, then a <b>Recent</b> list that opens each entry for editing.</li>
+      </ul>
+      <p>Try the filters and the tracker tabs. The chart and the change line recompute from the sample data.</p>
+      <div class="ask"><b>Check:</b> Workout and Mood have no target by default. Their hero shows the week's progress instead. Say if you want a different headline number on any tracker.</div>
+    </div>
+    <div>
+      <div class="pills" id="trackpills" role="group" aria-label="Tracker"></div>
+      <div class="stage"><div id="trackphone"></div></div>
+      <div class="cap">Illustrative data</div>
+    </div>
+  </section>
+
+  <section class="prop" id="s3">
+    <div class="notes">
+      <div class="eyebrow">3 · Habits progress</div>
+      <h2>Show this week first, the year second</h2>
+      <p>The year grid answers "how have I been over months". It does not answer "am I on track today and this week". The new Habits tab starts with those two answers and keeps the year one tap away.</p>
+      <ul>
+        <li><b>Today ring:</b> "3 of 5 done" as one ring, so you see the day at a glance.</li>
+        <li><b>Each habit shows its own week:</b> seven dots, Monday to Sunday, and a count such as 4 of 7, or "2 to go" for a 4 a week habit.</li>
+        <li><b>Plain words:</b> "5 day streak" and "this week", not "Full days" or "Longest".</li>
+        <li><b>Skipped is a dashed dot,</b> missed is an empty dot. Neither is red.</li>
+        <li><b>The year grid</b> stays, under "Year", with the same circle for a full day.</li>
+      </ul>
+      <div class="ask"><b>Check:</b> A is my pick. B is a month calendar for one habit with its weekly bar. Which one, or both with a switch?</div>
+    </div>
+    <div>
+      <div class="pills" id="habpills" role="group" aria-label="Habits option">
+        <button type="button" data-hab="a" aria-pressed="true">A · Week first</button>
+        <button type="button" data-hab="b" aria-pressed="false">B · Month calendar</button>
+      </div>
+      <div class="stage"><div id="habphone"></div></div>
+      <div class="cap">Tap a ring to mark a habit done</div>
+    </div>
+  </section>
+
+  <section class="prop wide" id="s4">
+    <div class="notes">
+      <div class="eyebrow">4 · Onboarding</div>
+      <h2>Name, photo and date of birth join the setup</h2>
+      <p>The first-run flow stays step by step and still cannot be skipped. It grows from eight steps to nine, by splitting "About you" in two.</p>
+      <ul>
+        <li><b>Step 2, About you:</b> a photo (optional), your first name (required) and date of birth (required).</li>
+        <li><b>Step 3, Your body:</b> height and current weight, as before.</li>
+        <li><b>Date of birth is a three-column picker,</b> not a typed yyyy-mm-dd. It shows your age once chosen.</li>
+        <li><b>The photo stays on this phone</b> and goes into your backup. Camera or gallery through the system, so no camera permission is added.</li>
+        <li>Today then greets you by name, in the eyebrow: "Good morning, Sam".</li>
+      </ul>
+      <div class="ask"><b>Check:</b> I made name and date of birth required, photo optional. Tell me if either should be optional.</div>
+    </div>
+    <div><div class="stage" id="stage4"></div><div class="cap">Setup steps 2 and 3</div></div>
+  </section>
+
+  <section class="prop wide" id="s5">
+    <div class="notes">
+      <div class="eyebrow">5 · Profile and settings</div>
+      <h2>A profile card on top, then settings by type</h2>
+      <p>Profile becomes a card with your photo, name and the figures that come from it. Everything below is grouped by what it is for, each row with an icon and the current value on the right, so you can read the state without opening anything.</p>
+      <ul>
+        <li><b>Profile card:</b> photo or initials, name, age, height, weight. Tap it to edit.</li>
+        <li><b>Groups:</b> Tracking, Appearance, Privacy and security, Data, Connections, Setup and about.</li>
+        <li><b>Theme and units are inline</b> on the page, not buried in a sub screen.</li>
+        <li><b>Edit profile:</b> change photo (camera, gallery or remove), name, date of birth with the same picker, height and units.</li>
+      </ul>
+      <div class="ask"><b>Check:</b> are these groups right? Reminders sits under Tracking and Health Connect under Connections.</div>
+    </div>
+    <div><div class="stage" id="stage5"></div><div class="cap">Settings, Edit profile, and the photo sheet</div></div>
+  </section>
+
+  <p class="fine">Mockups only. On approval I write the spec, then tests, then code, and release as the next pre-release.</p>
+</div>
+
+<script>
+(function () {
+  var P = {
+    chevR: 'm9 18 6-6-6-6', chevL: 'm15 18-6-6 6-6', plus: 'M5 12h14M12 5v14', check: 'M20 6 9 17l-5-5',
+    bulb: 'M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5M9 18h6M10 22h4',
+    drop: 'M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z',
+    moon: 'M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z',
+    scale: 'M12 3v18M5 21h14M5 7h14M7 7l-3 7a3 3 0 0 0 6 0ZM17 7l-3 7a3 3 0 0 0 6 0Z',
+    food: 'M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2M7 2v20M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7',
+    dumb: 'M6 7v10M18 7v10M3 10v4M21 10v4M6 12h12',
+    smile: 'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20ZM8 14s1.5 2 4 2 4-2 4-2M9 9h.01M15 9h.01',
+    cam: 'M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3zM12 10a3 3 0 1 0 0 6 3 3 0 0 0 0-6z',
+    img: 'M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM9 8a1 1 0 1 0 0 2 1 1 0 0 0 0-2zM21 15l-3.1-3.1a2 2 0 0 0-2.8 0L6 21',
+    user: 'M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2M12 3a4 4 0 1 0 0 8 4 4 0 0 0 0-8z',
+    bell: 'M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.94 1.94 0 0 0 3.4 0',
+    lock: 'M5 11h14a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2zM7 11V7a5 5 0 0 1 10 0v4',
+    db: 'M12 3c-4.97 0-9 1.34-9 3v12c0 1.66 4.03 3 9 3s9-1.34 9-3V6c0-1.66-4.03-3-9-3zM3 12c0 1.66 4.03 3 9 3s9-1.34 9-3',
+    trash: 'M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2',
+    pulse: 'M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7ZM3.22 12H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27',
+    sliders: 'M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6',
+    sun: 'M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4',
+    ruler: 'M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.4 2.4 0 0 1 0-3.4l2.6-2.6a2.4 2.4 0 0 1 3.4 0ZM14.5 12.5l2-2M11.5 9.5l2-2M8.5 6.5l2-2',
+    target: 'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zM12 6a6 6 0 1 0 0 12 6 6 0 0 0 0-12zM12 10a2 2 0 1 0 0 4 2 2 0 0 0 0-4z',
+    grid: 'M3 3h7v7H3zM14 3h7v7h-7zM14 14h7v7h-7zM3 14h7v7H3z',
+    info: 'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zM12 16v-4M12 8h.01',
+    redo: 'M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8M3 3v5h5',
+    cal: 'M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM16 2v4M8 2v4M3 10h18',
+    repeat: 'm17 2 4 4-4 4M3 11v-1a4 4 0 0 1 4-4h14M7 22l-4-4 4-4M21 13v1a4 4 0 0 1-4 4H3',
+    flame: 'M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.07-2.14-.22-4.05 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.15.43-2.29 1-3a2.5 2.5 0 0 0 2.5 2.5z',
+    sunrise: 'M12 2v8M4.93 10.93l1.41 1.41M2 18h2M20 18h2M19.07 10.93l-1.41 1.41M22 22H2M8 6l4-4 4 4M16 18a4 4 0 0 0-8 0',
+    down: 'M12 5v14M19 12l-7 7-7-7', up: 'M12 19V5M5 12l7-7 7 7',
+    wallet: 'M4 6h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1zM3 10h18'
+  };
+  function ic(n, cls) { return '<svg class="i ' + (cls || '') + '" viewBox="0 0 24 24" aria-hidden="true"><path d="' + P[n] + '"/></svg>'; }
+
+  /* theme */
+  var root = document.documentElement;
+  function setTheme(t) {
+    root.setAttribute('data-theme', t);
+    document.querySelectorAll('[data-theme-btn]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.themeBtn === t)); });
+  }
+  document.querySelectorAll('[data-theme-btn]').forEach(function (b) { b.addEventListener('click', function () { setTheme(b.dataset.themeBtn); }); });
+  if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) setTheme('dark'); else setTheme('light');
+
+  /* phone shell */
+  var TABS = [['Today', 'sun'], ['Progress', 'pulse'], ['History', 'cal'], ['Habits', 'repeat'], ['Settings', 'sliders']];
+  function phone(inner, active, opts) {
+    opts = opts || {};
+    var tb = TABS.map(function (t) { return '<div class="tab"' + (t[0] === active ? ' aria-current="page"' : '') + '>' + ic(t[1]) + t[0] + '</div>'; }).join('');
+    return '<div class="phone"><div class="status"><span>9:41</span><span>5G ▮▮▮</span></div>' +
+      '<div class="screen' + (opts.noscroll ? '' : ' scroll') + '">' + inner + '</div>' + (opts.notabs ? '' : '<div class="tabbar">' + tb + '</div>') + '</div>';
+  }
+
+  /* ---------- charts ---------- */
+  function lineChart(vals, o) {
+    var w = 300, h = 128, pl = 28, pr = 6, pt = 8, pb = 16;
+    var lo = Math.min.apply(null, vals.concat(o.target ? [o.target] : [])), hi = Math.max.apply(null, vals);
+    var pad = (hi - lo) * .12 || 1; lo -= pad; hi += pad;
+    var X = function (i) { return pl + (w - pl - pr) * i / Math.max(1, vals.length - 1); };
+    var Y = function (v) { return pt + (h - pt - pb) * (1 - (v - lo) / (hi - lo)); };
+    var g = '';
+    for (var k = 0; k < 3; k++) { var v = lo + (hi - lo) * (k + .5) / 3, y = Y(v); g += '<line x1="' + pl + '" x2="' + (w - pr) + '" y1="' + y + '" y2="' + y + '" stroke="var(--hair)"/><text x="0" y="' + (y + 3) + '">' + v.toFixed(o.dec || 0) + '</text>'; }
+    var raw = vals.map(function (v, i) { return (i ? 'L' : 'M') + X(i).toFixed(1) + ' ' + Y(v).toFixed(1); }).join('');
+    var tr = vals.map(function (v, i) { var s = 0, c = 0; for (var j = Math.max(0, i - 6); j <= i; j++) { s += vals[j]; c++; } return s / c; });
+    var trp = tr.map(function (v, i) { return (i ? 'L' : 'M') + X(i).toFixed(1) + ' ' + Y(v).toFixed(1); }).join('');
+    var t = o.target ? '<line x1="' + pl + '" x2="' + (w - pr) + '" y1="' + Y(o.target) + '" y2="' + Y(o.target) + '" stroke="var(--gold)" stroke-width="1.5" stroke-dasharray="4 4"/><text x="' + (w - pr) + '" y="' + (Y(o.target) - 4) + '" text-anchor="end" style="fill:var(--gold)">target ' + o.target + '</text>' : '';
+    var end = '<circle cx="' + X(vals.length - 1) + '" cy="' + Y(tr[tr.length - 1]) + '" r="4" fill="var(--primary)" stroke="var(--ground)" stroke-width="2"/>';
+    return '<svg class="ch" viewBox="0 0 ' + w + ' ' + h + '" role="img" aria-label="' + o.label + '">' + g + t +
+      '<path d="' + raw + '" fill="none" stroke="var(--sage)" stroke-width="1.3"/><path d="' + trp + '" fill="none" stroke="var(--primary)" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>' + end + '</svg>';
+  }
+  function barChart(vals, o) {
+    var w = 300, h = 124, pl = 28, pt = 8, pb = 18, n = vals.length;
+    var hi = Math.max.apply(null, vals.concat([o.target || 0])) * 1.12;
+    var bw = (w - pl - 4) / n, Y = function (v) { return pt + (h - pt - pb) * (1 - v / hi); };
+    var bars = vals.map(function (v, i) {
+      var hit = o.target && v >= o.target;
+      return '<rect x="' + (pl + i * bw + bw * .18).toFixed(1) + '" y="' + Y(v).toFixed(1) + '" width="' + (bw * .64).toFixed(1) + '" height="' + (h - pb - Y(v)).toFixed(1) + '" rx="2" fill="' + (hit ? 'var(--primary)' : 'var(--sage)') + '"/>';
+    }).join('');
+    var lbl = o.labels.map(function (l, i) { return '<text x="' + (pl + i * bw + bw / 2) + '" y="' + (h - 4) + '" text-anchor="middle">' + l + '</text>'; }).join('');
+    var t = o.target ? '<line x1="' + pl + '" x2="' + (w - 4) + '" y1="' + Y(o.target) + '" y2="' + Y(o.target) + '" stroke="var(--gold)" stroke-width="1.5" stroke-dasharray="4 4"/>' : '';
+    return '<svg class="ch" viewBox="0 0 ' + w + ' ' + h + '" role="img" aria-label="' + o.label + '"><text x="0" y="' + (Y(hi * .5) + 3) + '">' + o.fmt(hi * .5) + '</text><line x1="' + pl + '" x2="' + (w - 4) + '" y1="' + Y(hi * .5) + '" y2="' + Y(hi * .5) + '" stroke="var(--hair)"/>' + bars + t + lbl + '</svg>';
+  }
+  function spark(vals) {
+    var lo = Math.min.apply(null, vals), hi = Math.max.apply(null, vals), w = 54, h = 24;
+    var d = vals.map(function (v, i) { return (i ? 'L' : 'M') + (i * w / (vals.length - 1)).toFixed(1) + ' ' + (h - 3 - (h - 6) * (v - lo) / ((hi - lo) || 1)).toFixed(1); }).join('');
+    return '<svg class="sp" viewBox="0 0 ' + w + ' ' + h + '" aria-hidden="true"><path d="' + d + '" fill="none" stroke="var(--primary)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  }
+  function face(level, size) {
+    var m = ['M8 16.5c1.2-1.3 2.4-1.8 4-1.8s2.8.5 4 1.8', 'M8.5 16c1-.8 2.2-1.1 3.5-1.1s2.5.3 3.5 1.1', 'M8.5 15.5h7', 'M8.5 14.5c1 1 2.2 1.5 3.5 1.5s2.5-.5 3.5-1.5', 'M8 14c1.2 2 2.4 2.6 4 2.6s2.8-.6 4-2.6'][level - 1];
+    return '<svg class="i" viewBox="0 0 24 24" width="' + (size || 22) + '" height="' + (size || 22) + '" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9 9.5h.01M15 9.5h.01"/><path d="' + m + '"/></svg>';
+  }
+
+  /* ---------- 1. hub ---------- */
+  var HUB = [
+    ['Body', 'scale', '95.0', 'kg · 55% to target', [99, 98.4, 97.8, 97.5, 96.6, 96.2, 95.9, 95.0]],
+    ['Nutrition', 'food', '1,450', 'of 1,800 kcal', [1700, 1820, 1500, 1900, 1650, 1780, 1400, 1450]],
+    ['Water', 'drop', '1.8 L', 'of 2.5 L', [2.1, 2.5, 1.6, 2.5, 2.2, 1.9, 2.5, 1.8]],
+    ['Sleep', 'moon', '7h 20m', 'last night', [6.8, 7.4, 6.2, 7.9, 7.1, 6.6, 7.5, 7.3]],
+    ['Workout', 'dumb', '3 of 4', 'sessions this week', [2, 4, 3, 3, 5, 3, 4, 3]],
+    ['Mood', 'smile', 'Good', 'average this week', [3, 4, 3, 4, 4, 3, 4, 4]]
+  ];
+  function hubHTML() {
+    var rows = HUB.map(function (r) {
+      return '<div class="hubrow" data-open="' + r[0] + '" role="button" tabindex="0" aria-label="Open ' + r[0] + '"><div class="tile-ic">' + ic(r[1]) + '</div><div class="t"><b>' + r[0] + '</b><span>' + r[3] + '</span></div>' + spark(r[4]) + '<div class="v">' + r[2] + '</div>' + ic('chevR', 'chev') + '</div>';
+    }).join('');
+    return '<div class="appbar"><div><div class="eyebrow">Progress</div><h3>Trackers</h3></div><button class="chipbtn" type="button" aria-label="Insights" style="margin-top:6px">' + ic('bulb') + 'Insights</button></div><div style="margin-top:14px;border-top:1px solid var(--hair)">' + rows + '</div><div class="insnote">Insights is no longer a row. It sits in the corner, in the same place as the plus on Today.</div>';
+  }
+
+  /* ---------- 2. tracker pages ---------- */
+  var RANGES = [['7D', 7], ['30D', 30], ['90D', 90], ['6M', 180], ['1Y', 365], ['All', 500], ['Custom', 0]];
+  var S = { tracker: 'Body', range: 30 };
+  function wt(n) { var a = []; for (var i = 0; i < n; i++) a.push(+(95 + (n - 1 - i) * .05 + Math.sin(i * 1.7) * .25).toFixed(2)); return a; }
+  function seq(n, base, amp, k) { var a = []; for (var i = 0; i < n; i++) a.push(+(base + Math.sin(i * k) * amp).toFixed(2)); return a; }
+  function stat(l, v, e) { return '<div><span class="lab">' + l + '</span><b>' + v + '</b>' + (e ? '<em>' + e + '</em>' : '') + '</div>'; }
+  function recent(items) { return '<div class="sec"><span class="lab">Recent</span><span class="sm">Edit or delete</span></div>' + items.map(function (r) { return '<div class="row"><div class="tile-ic" style="width:30px;height:30px;border-radius:9px">' + ic(r[3], '') + '</div><div class="t"><b>' + r[0] + '</b><span>' + r[1] + '</span></div><time>' + r[2] + '</time></div>'; }).join(''); }
+
+  function trackerBody(name) {
+    var n = Math.min(S.range || 30, 90), nd = S.range ? (S.range >= 500 ? 'all time' : S.range + ' days') : 'custom range';
+    if (name === 'Body') {
+      var v = wt(S.range && S.range < 500 ? S.range : 400), k = Math.min(7, Math.floor(v.length / 2)), avg = function (a) { return a.reduce(function (x, y) { return x + y; }, 0) / a.length; }, ch = avg(v.slice(-k)) - avg(v.slice(0, k));
+      var meas = [['Waist', 96, 92], ['Chest', 108, 106], ['Hips', 110, 107]].map(function (m) {
+        return '<div class="mbar"><span>' + m[0] + '</span><div class="tr"><i class="b" style="width:' + (m[1] / 1.2) + '%"></i><i style="width:' + (m[2] / 1.2) + '%;opacity:.9"></i></div><span>' + m[1] + ' → ' + m[2] + '</span></div>';
+      }).join('');
+      return { hero: ['Current weight', '95.0<small>kg</small>', (ch <= 0 ? ic('down', '') : ic('up', '')) + Math.abs(ch).toFixed(1) + ' kg in ' + nd, 55, 'Target 80 kg · started at 114 kg · 55% there'],
+        chart: lineChart(v, { target: 80, label: 'Weight over ' + nd, dec: 0 }) + '<div class="lg"><span><i class="s"></i>Daily</span><span><i></i>7-day trend</span><span><i class="d"></i>Target</span></div>',
+        stats: stat('BMI', '29.9', 'from height and weight') + stat('Body fat', '27.4%', 'manual entry') + stat('Waist', '92 cm', '−4 cm from start') + stat('Weekly change', '−0.3 kg', 'average of 4 weeks'),
+        extra: '<div class="sec"><span class="lab">Measurements, first to latest</span></div>' + meas,
+        recent: [['Weight 95.0 kg', 'Morning', 'Today', 'scale'], ['Waist 92 cm', 'Measurements', 'Sun', 'ruler'], ['Weight 95.4 kg', 'Morning', 'Sat', 'scale']] };
+    }
+    if (name === 'Nutrition') {
+      var kc = seq(7, 1650, 220, 1.3).map(Math.round);
+      return { hero: ['Calories today', '1,450<small>of 1,800 kcal</small>', ic('down', '') + '350 kcal left', 81, '81% of today\'s target'],
+        chart: barChart(kc, { target: 1800, labels: ['M', 'T', 'W', 'T', 'F', 'S', 'S'], fmt: function (x) { return Math.round(x / 100) * 100; }, label: 'Calories per day' }) + '<div class="lg"><span><i class="d"></i>Target 1,800</span><span><i class="s"></i>Days on or under are green</span></div>',
+        stats: stat('Protein', '82 g', 'of 100 g') + stat('Carbs', '168 g', '') + stat('Fat', '49 g', '') + stat('Fiber', '21 g', ''),
+        extra: '<div class="sec"><span class="lab">Today by meal</span></div>' + [['Breakfast', 420, 1800], ['Lunch', 610, 1800], ['Dinner', 0, 1800], ['Snacks', 420, 1800]].map(function (m) { return '<div class="mbar"><span>' + m[0] + '</span><div class="tr"><i style="width:' + (m[1] / 6.5) + '%"></i></div><span>' + (m[1] ? m[1] + ' kcal' : '—') + '</span></div>'; }).join(''),
+        recent: [['Oats with banana', 'Breakfast · 420 kcal', '08:10', 'food'], ['Chicken rice bowl', 'Lunch · 610 kcal', '13:05', 'food'], ['Repeat yesterday\'s breakfast', 'One tap', '', 'redo']] };
+    }
+    if (name === 'Water') {
+      var wv = seq(7, 2.1, .6, 1.1).map(function (x) { return +x.toFixed(1); });
+      var glasses = ''; for (var g = 0; g < 10; g++) glasses += '<i style="height:34px;border-radius:7px;border:1px solid var(--hair);background:' + (g < 7 ? 'var(--primary)' : 'none') + ';opacity:' + (g < 7 ? (.5 + g * .07) : 1) + '"></i>';
+      return { hero: ['Water today', '1.8<small>of 2.5 L</small>', ic('down', '') + '0.7 L to go', 72, '72% of today\'s target'],
+        chart: '<div style="display:grid;grid-template-columns:repeat(10,1fr);gap:4px">' + glasses + '</div><div class="sm" style="margin-top:6px">Each block is 250 ml</div><hr class="hair">' + barChart(wv, { target: 2.5, labels: ['M', 'T', 'W', 'T', 'F', 'S', 'S'], fmt: function (x) { return x.toFixed(1); }, label: 'Litres per day' }),
+        stats: stat('Daily average', '2.1 L', nd) + stat('On target', '5 of 7 days', 'consistency') + stat('Largest', '2.9 L', 'Tue') + stat('Servings', '8', 'today'),
+        extra: '<div class="sec"><span class="lab">Quick add</span></div><div style="display:flex;gap:8px;flex-wrap:wrap"><span class="chipbtn">150 ml</span><span class="chipbtn">250 ml</span><span class="chipbtn">500 ml</span><span class="chipbtn">Custom</span></div>',
+        recent: [['250 ml', 'Glass', '14:20', 'drop'], ['500 ml', 'Bottle', '12:05', 'drop'], ['250 ml', 'Glass', '09:40', 'drop']] };
+    }
+    if (name === 'Sleep') {
+      var nights = [[23.0, 6.9], [23.5, 7.3], [22.7, 6.5], [23.2, 7.4], [0.3, 7.9], [23.4, 7.1], [22.9, 7.3]];
+      var bars = nights.map(function (nt, i) {
+        var s = nt[0] < 12 ? nt[0] + 24 : nt[0], e = s + nt[1];
+        var x = function (t) { return 28 + (t - 21) * (270 / 12); };
+        return '<rect x="' + x(s) + '" y="' + (8 + i * 17) + '" width="' + (x(e) - x(s)) + '" height="11" rx="5.5" fill="' + (nt[1] >= 7 ? 'var(--primary)' : 'var(--sage)') + '"/><text x="0" y="' + (17 + i * 17) + '">' + 'MTWTFSS'[i] + '</text>';
+      }).join('');
+      var ticks = [21, 24, 27, 30, 33].map(function (t) { var x = 28 + (t - 21) * (270 / 12); return '<line x1="' + x + '" x2="' + x + '" y1="4" y2="126" stroke="var(--hair)"/><text x="' + x + '" y="138" text-anchor="middle">' + (t % 24 === 0 ? '00' : String(t % 24).padStart(2, '0')) + ':00</text>'; }).join('');
+      return { hero: ['Last night', '7h 20m', ic('up', '') + '12 min over your 7h target', 100, 'Quality 4 of 5'],
+        chart: '<svg class="ch" viewBox="0 0 300 142" role="img" aria-label="Bedtime to wake time, last 7 nights">' + ticks + bars + '</svg><div class="lg"><span><i></i>7 h or more</span><span><i class="s"></i>Under 7 h</span></div>',
+        stats: stat('Average', '7h 08m', nd) + stat('Consistency', '± 24 min', 'bedtime spread') + stat('Quality', '4.1 / 5', 'average') + stat('Wake-up', '06:40', 'typical'),
+        extra: '',
+        recent: [['23:05 → 06:25', '7h 20m · quality 4', 'Today', 'moon'], ['23:40 → 06:50', '7h 10m · quality 4', 'Sat', 'moon'], ['00:15 → 06:20', '6h 05m · quality 3', 'Fri', 'moon']] };
+    }
+    if (name === 'Workout') {
+      var mins = [35, 0, 50, 0, 40, 0, 0];
+      var wk = mins.map(function (m, i) { return '<div style="display:grid;gap:5px;justify-items:center"><div style="width:100%;height:70px;display:flex;align-items:flex-end"><i style="display:block;width:100%;height:' + Math.max(m ? 8 : 0, m * 1.3) + 'px;border-radius:6px 6px 2px 2px;background:' + (m ? 'var(--primary)' : 'var(--hair)') + '"></i></div><span class="sm">' + 'MTWTFSS'[i] + '</span></div>'; }).join('');
+      return { hero: ['This week', '3<small>of 4 sessions</small>', ic('up', '') + '125 min active', 75, '75% of this week\'s plan'],
+        chart: '<div style="display:grid;grid-template-columns:repeat(7,1fr);gap:8px;align-items:end">' + wk + '</div><div class="sm" style="margin-top:6px">Minutes per day, this week</div>',
+        stats: stat('Sessions', '3', 'this week') + stat('Active days', '3 of 7', '') + stat('Distance', '9.4 km', 'walking and running') + stat('Strength', '2,840 kg', 'volume this week'),
+        extra: '<div class="sec"><span class="lab">Log in two taps</span></div><div style="display:flex;gap:8px;flex-wrap:wrap"><span class="chipbtn">Walk 30 min</span><span class="chipbtn">Repeat last</span><span class="chipbtn">Templates</span></div>',
+        recent: [['Walk', '35 min · 3.1 km · 11:16 /km', 'Today', 'dumb'], ['Strength: push day', '5 exercises · 50 min', 'Wed', 'dumb'], ['Run', '40 min · 6.3 km', 'Mon', 'dumb']] };
+    }
+    var md = seq(14, 3.4, .8, 1.2).map(function (x) { return Math.max(1, Math.min(5, Math.round(x))); });
+    var dist = [1, 2, 6, 9, 4];
+    var pts = md.map(function (v, i) { return [28 + 272 * i / 13, 8 + (110) * (1 - (v - 1) / 4)]; });
+    var line = pts.map(function (p, i) { return (i ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1); }).join('');
+    return { hero: ['Today', '<span style="display:inline-flex;align-items:center;gap:10px"><span style="color:var(--primary)">' + face(4, 34) + '</span>Good</span>', 'Average this week: Good', 0, ''],
+      chart: '<svg class="ch" viewBox="0 0 300 126" role="img" aria-label="Mood, last 14 days">' + [1, 3, 5].map(function (l) { var y = 8 + 110 * (1 - (l - 1) / 4); return '<line x1="28" x2="298" y1="' + y + '" y2="' + y + '" stroke="var(--hair)"/><text x="6" y="' + (y + 3) + '">' + l + '</text>'; }).join('') + '<path d="' + line + '" fill="none" stroke="var(--primary)" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>' + pts.map(function (p) { return '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="3" fill="var(--ground)" stroke="var(--primary)" stroke-width="1.6"/>'; }).join('') + '</svg>',
+      stats: stat('Average', '3.6 / 5', nd) + stat('Energy', '3.4 / 5', 'optional') + stat('Stress', '2.8 / 5', 'optional') + stat('Days logged', '12 of 14', ''),
+      extra: '<div class="sec"><span class="lab">How days were spread</span></div>' + dist.map(function (c, i) { return '<div class="mbar" style="grid-template-columns:30px 1fr 40px"><span style="color:var(--primary)">' + face(i + 1, 20) + '</span><div class="tr"><i style="width:' + (c / 9 * 100) + '%"></i></div><span>' + c + ' d</span></div>'; }).join(''),
+      recent: [['Good', 'Energy 4 · Stress 2', 'Today', 'smile'], ['Okay', 'Short note: long day', 'Sat', 'smile'], ['Great', 'Energy 5 · Stress 1', 'Fri', 'smile']] };
+  }
+  var TICON = { Body: 'scale', Nutrition: 'food', Water: 'drop', Sleep: 'moon', Workout: 'dumb', Mood: 'smile' };
+  function trackerHTML() {
+    var b = trackerBody(S.tracker), fl = RANGES.map(function (r) { return '<button type="button" data-range="' + r[1] + '" aria-pressed="' + (S.range === r[1]) + '">' + r[0] + '</button>'; }).join('');
+    var prog = b.hero[3] ? '<div class="bar" style="height:5px;margin-top:12px"><i style="width:' + b.hero[3] + '%"></i></div><div class="sm" style="margin-top:6px">' + b.hero[4] + '</div>' : (b.hero[4] ? '<div class="sm" style="margin-top:8px">' + b.hero[4] + '</div>' : '');
+    return '<div class="appbar" style="align-items:center"><div style="display:flex;align-items:center;gap:6px"><span class="back">' + ic('chevL') + '</span><div><div class="eyebrow">Trackers</div><h3 style="margin-top:4px;font-size:22px">' + S.tracker + '</h3></div></div><button class="roundbtn" type="button" aria-label="Log ' + S.tracker + '">' + ic('plus') + '</button></div>' +
+      '<div style="margin-top:18px"><div class="lab">' + b.hero[0] + '</div><div class="num" style="margin-top:8px">' + b.hero[1] + '</div><div style="margin-top:10px"><span class="delta">' + b.hero[2] + '</span></div>' + prog + '</div>' +
+      '<div class="fl" role="group" aria-label="Time filter">' + fl + '</div><div style="margin-top:16px">' + b.chart + '</div><div class="stats">' + b.stats + '</div>' + b.extra + recent(b.recent);
+  }
+
+  /* ---------- 3. habits ---------- */
+  var HAB = [
+    { n: 'Morning weigh-in', i: 'scale', streak: 12, week: ['d', 'd', 'd', 'd', 'd', 'd', 't'], goal: 7 },
+    { n: 'Drink 2.5 L water', i: 'drop', streak: 5, week: ['d', 'd', 'd', 'd', 'd', 'd', 't'], goal: 7 },
+    { n: '30-minute walk', i: 'dumb', streak: 2, week: ['d', 'm', 'd', 'm', 's', 'd', 't'], goal: 7 },
+    { n: 'Workout', i: 'dumb', streak: 1, week: ['m', 'd', 'm', 'd', 'm', 'd', 't'], goal: 4 },
+    { n: 'Record mood', i: 'smile', streak: 9, week: ['d', 'd', 'd', 'd', 'd', 'd', 't'], goal: 7 }
+  ];
+  var doneToday = [true, true, false, false, true];
+  function weekCount(h, i) { var c = 0; h.week.forEach(function (s, k) { if (s === 'd' || (k === 6 && doneToday[i])) c++; }); return c; }
+  function bigRing(done, total) {
+    var r = 30, c = 2 * Math.PI * r, f = total ? done / total : 0;
+    return '<svg class="hring" viewBox="0 0 74 74" role="img" aria-label="' + done + ' of ' + total + ' habits done today"><circle cx="37" cy="37" r="' + r + '" fill="none" stroke="var(--hair)" stroke-width="7"/><circle cx="37" cy="37" r="' + r + '" fill="none" stroke="var(--primary)" stroke-width="7" stroke-linecap="round" stroke-dasharray="' + (c * f) + ' ' + c + '" transform="rotate(-90 37 37)"/><text x="37" y="43" text-anchor="middle" style="font:800 20px var(--display);fill:var(--ink)">' + done + '/' + total + '</text></svg>';
+  }
+  function dotCls(s, k, today) { if (k === 6) return today ? 'd' : 't'; return s === 'd' ? 'd' : s === 's' ? 's' : ''; }
+  function habitsA() {
+    var done = doneToday.filter(Boolean).length, tot = 0, wd = 0;
+    HAB.forEach(function (h, i) { tot += h.goal; wd += Math.min(h.goal, weekCount(h, i)); });
+    var hd = '<div class="wk2 hd"><span></span><div class="dots">' + 'MTWTFSS'.split('').map(function (d, k) { return '<span' + (k === 6 ? ' class="today"' : '') + '>' + d + '</span>'; }).join('') + '</div></div>';
+    var rows = HAB.map(function (h, i) {
+      var cnt = weekCount(h, i);
+      var dots = h.week.map(function (st, k) { return '<i class="dot ' + dotCls(st, k, doneToday[i]) + '"></i>'; }).join('');
+      return '<div class="wk2"><button class="ringbtn" type="button" data-h="' + i + '" aria-pressed="' + doneToday[i] + '" aria-label="' + h.n + '">' + ic('check') + '</button><div class="mid"><div class="l1"><b>' + h.n + '</b><span class="cnt">' + cnt + '/' + h.goal + '</span></div><div class="l2"><div class="dots">' + dots + '</div><span class="st">' + ic('flame') + (h.streak + (doneToday[i] ? 1 : 0)) + ' day streak</span></div></div></div>';
+    }).join('');
+    var yr = ''; var cells = ''; var pat = [0, 1, 2, 4, 4, 3, 0, 4, 4, 4, 2, 1, 4, 4, 4, 3, 4, 0, 1, 4, 4, 4, 4, 2, 4, 4, 4, 4];
+    for (var wk = 0; wk < 26; wk++) { var col = ''; for (var d = 0; d < 7; d++) { var lv = (pat[(wk * 3 + d * 5) % pat.length] + (wk > 14 ? 1 : 0)) % 5; col += '<i style="width:9px;height:9px;border-radius:' + (lv === 4 ? '50%' : '2px') + ';background:var(--h' + lv + ');display:block"></i>'; } cells += '<div style="display:grid;gap:3px">' + col + '</div>'; }
+    yr = '<div class="yr"><div class="sec" style="margin-top:0"><span class="lab">Year</span><span class="sm" style="color:var(--primary);font-weight:600">See full year</span></div><div style="display:flex;gap:3px;overflow:hidden;margin-top:8px">' + cells + '</div><div class="sm" style="margin-top:8px">A circle is a day with every habit done.</div></div>';
+    return '<div class="appbar"><div><div class="eyebrow">Habits</div><h3>Habits</h3></div><button class="roundbtn" type="button" aria-label="New habit" style="margin-top:6px">' + ic('plus') + '</button></div>' +
+      '<div class="fl" style="margin-top:12px"><button type="button" aria-pressed="true">Habits</button><button type="button" aria-pressed="false">Goals</button></div>' +
+      '<div class="hsum" id="hsum">' + bigRing(done, HAB.length) + '<div><div class="big">' + done + ' of ' + HAB.length + ' done today</div><p>This week: ' + Math.round(100 * wd / tot) + '% of your plan, ' + (tot - wd) + ' to go.</p></div></div>' + hd + rows + yr;
+  }
+  function habitsB() {
+    var first = 6 - 1;  // 1 Dec 2026 is a Tuesday, Monday-first index 1
+    var days = ['d', 'd', 'd', 's', 'd', 'd', 'd', 'd', 'd', 'x', 'd', 'd', 'd', 'd', 'd', 'd', 'x', 'd', 'd', 'd', 'd', 'd', 'd', 'd', 'x', 'd', 'd', 'd', 'd', 'd', 'd'];
+    var out = '<span class="h">M</span><span class="h">T</span><span class="h">W</span><span class="h">T</span><span class="h">F</span><span class="h">S</span><span class="h">S</span>' + '<i class="e"></i>';
+    for (var d = 1; d <= 31; d++) {
+      var st = days[d - 1], isToday = d === 12, future = d > 12;
+      out += '<i class="' + (future ? 'n' : st === 'd' ? 'd' : st === 's' ? 's' : '') + (isToday ? ' t' : '') + '">' + (st === 'd' && !future ? ic('check', '').replace('<svg', '<svg width="12" height="12" style="stroke-width:3"') : d) + '</i>';
+    }
+    return '<div class="appbar"><div style="display:flex;align-items:center;gap:6px"><span class="back">' + ic('chevL') + '</span><div><div class="eyebrow">Habits</div><h3 style="margin-top:4px;font-size:22px">Morning weigh-in</h3></div></div><span class="tile-ic" style="margin-top:2px">' + ic('scale') + '</span></div>' +
+      '<div style="display:flex;gap:10px;align-items:center;margin-top:16px"><span class="delta" style="padding:6px 12px;font-size:13px">' + ic('flame', '').replace('<svg', '<svg width="14" height="14"') + '12 day streak</span><span class="sm">Best: 21 days</span></div>' +
+      '<div class="sec" style="margin-top:20px"><span class="lab">This week</span><b style="font:800 14px var(--display)">5 of 7</b></div><div class="wkbar" style="grid-template-columns:repeat(7,1fr)"><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i></i><i></i></div><div class="sm" style="margin-top:6px">Aim: every day. Two days left, so 7 of 7 is still possible.</div>' +
+      '<div class="sec" style="margin-top:22px"><span class="lab">December 2026</span><span class="sm">‹  ›</span></div><div class="mgrid">' + out + '</div>' +
+      '<div class="lg" style="margin-top:12px"><span style="display:inline-flex;gap:5px;align-items:center"><span class="dot d" style="margin:0"></span>Done</span><span style="display:inline-flex;gap:5px;align-items:center"><span class="dot s" style="margin:0"></span>Skipped</span><span style="display:inline-flex;gap:5px;align-items:center"><span class="dot" style="margin:0"></span>Not done</span></div>' +
+      '<div class="sec" style="margin-top:20px"><span class="lab">All time</span></div><div class="stats" style="margin-top:6px">' + stat('Days done', '86', 'since 3 Aug') + stat('Last 30 days', '90%', '') + '</div>';
+  }
+  var HABOPT = 'a';
+
+  /* ---------- 4. onboarding ---------- */
+  function steps(on) { var s = ''; for (var i = 1; i <= 9; i++) s += '<i class="' + (i <= on ? 'on' : '') + '"></i>'; return '<div class="steps" aria-hidden="true">' + s + '</div>'; }
+  function ob2() {
+    return '<div style="padding-top:8px"><div class="eyebrow">Step 2 of 9</div>' + steps(2) + '</div><h3 style="font-size:26px;font-weight:800;margin-top:20px;line-height:1.1">About you</h3><p class="sm" style="margin:8px 0 0;font-size:13px;color:var(--ink2)">Used to greet you and to work out your age. It stays on this phone.</p>' +
+      '<div style="display:flex;justify-content:center;margin-top:22px"><div class="avatar photo">SM<span class="cam">' + ic('cam') + '</span></div></div><div class="sm" style="text-align:center;margin-top:8px">Photo is optional</div>' +
+      '<div class="fld"><label>First name</label><div class="inp">Sam</div></div>' +
+      '<div class="fld"><label>Date of birth</label><div class="inp">14 March 1992<small>34 years</small></div><p class="hint">Needed for your age. Never leaves your phone.</p></div>' +
+      '<div class="cta"><button type="button">Back</button><button class="p" type="button">Continue</button></div>';
+  }
+  function ob2b() {
+    return '<div style="padding-top:8px"><div class="eyebrow">Step 2 of 9</div>' + steps(2) + '</div><h3 style="font-size:26px;font-weight:800;margin-top:20px;line-height:1.1">About you</h3>' +
+      '<div style="display:flex;justify-content:center;margin-top:22px"><div class="avatar photo">SM<span class="cam">' + ic('cam') + '</span></div></div>' +
+      '<div class="fld"><label>First name</label><div class="inp">Sam</div></div><div class="fld"><label>Date of birth</label><div class="inp" style="border-bottom-color:var(--primary)">14 March 1992</div></div>' +
+      '<div class="sheet"><div class="grab"></div><h4>Date of birth</h4><div class="sm">Scroll each column</div><div class="wheel"><div>12<br>13<br><b>14</b><br>15<br>16</div><div>January<br>February<br><b>March</b><br>April<br>May</div><div>1990<br>1991<br><b>1992</b><br>1993<br>1994</div></div><div class="cta" style="position:static;margin-top:14px"><button class="p" type="button">Done</button></div></div>';
+  }
+  function ob3() {
+    return '<div style="padding-top:8px"><div class="eyebrow">Step 3 of 9</div>' + steps(3) + '</div><h3 style="font-size:26px;font-weight:800;margin-top:20px;line-height:1.1">Your body</h3><p class="sm" style="margin:8px 0 0;font-size:13px;color:var(--ink2)">Height gives you BMI. Your weight is saved as your first weigh-in and your goal starts from it.</p>' +
+      '<div class="seg2"><span class="on">Metric</span><span>Imperial</span></div>' +
+      '<div class="fld"><label>Height</label><div class="inp">178<small>cm</small></div></div><div class="fld"><label>Current weight</label><div class="inp">95.0<small>kg</small></div></div>' +
+      '<div class="cta"><button type="button">Back</button><button class="p" type="button">Continue</button></div>';
+  }
+
+  /* ---------- 5. settings ---------- */
+  function row(icn, t, sub, val, on) { return '<div class="srow"><div class="tile-ic">' + ic(icn) + '</div><div class="t"><b>' + t + '</b>' + (sub ? '<span>' + sub + '</span>' : '') + '</div>' + (val ? '<span class="val' + (on ? ' on' : '') + '">' + val + '</span>' : '') + ic('chevR', 'chev') + '</div>'; }
+  function settingsHTML() {
+    return '<div class="appbar"><div><div class="eyebrow">Settings</div><h3>Settings</h3></div></div>' +
+      '<div class="pcard"><div class="avatar sm photo">SM</div><div class="who"><b>Sam Morgan</b><span>34 years</span><div class="mini"><div><small>Height</small>178 cm</div><div><small>Weight</small>95.0 kg</div><div><small>BMI</small>29.9</div></div></div>' + ic('chevR', 'chev') + '</div>' +
+      '<div class="grp"><span class="lab">Tracking</span><div class="list">' + row('target', 'Targets', 'Water, calories, protein, sleep, weight', '') + row('grid', 'Dashboard', 'What Today shows', '6 tiles') + row('bell', 'Reminders', 'Optional, off by default', '2 on', true) + '</div></div>' +
+      '<div class="grp"><span class="lab">Appearance</span><div class="list"><div class="srow"><div class="tile-ic">' + ic('sun') + '</div><div class="t"><b>Theme</b></div><div class="seg2" style="margin:0;width:150px"><span>Auto</span><span class="on">Light</span><span>Dark</span></div></div><div class="srow"><div class="tile-ic">' + ic('ruler') + '</div><div class="t"><b>Imperial units</b><span>lb, in and fl oz</span></div><span class="tog"></span></div></div></div>' +
+      '<div class="grp"><span class="lab">Privacy and security</span><div class="list">' + row('lock', 'App lock', 'PIN and fingerprint or face', 'On', true) + '</div></div>' +
+      '<div class="grp"><span class="lab">Data</span><div class="list">' + row('db', 'Backup and export', 'JSON, ZIP, CSV and restore', '') + row('trash', 'Trash', 'Kept for 30 days', '3 items') + '</div></div>' +
+      '<div class="grp"><span class="lab">Connections</span><div class="list">' + row('pulse', 'Health Connect', 'Share with other health apps', 'Off') + '</div></div>' +
+      '<div class="grp"><span class="lab">Setup and about</span><div class="list">' + row('redo', 'Set up again', 'Units, aim, trackers, targets', '') + row('info', 'About Patty', 'Version 1.0.0, MIT licence', '') + '</div></div><div class="ver">Everything stays on this phone.</div>';
+  }
+  function profileHTML() {
+    return '<div class="appbar" style="align-items:center"><div style="display:flex;align-items:center;gap:6px"><span class="back">' + ic('chevL') + '</span><h3 style="margin-top:0;font-size:22px">Edit profile</h3></div></div>' +
+      '<div style="display:grid;justify-items:center;gap:10px;margin-top:18px"><div class="avatar photo">SM<span class="cam">' + ic('cam') + '</span></div><span class="chipbtn" style="border:0;background:none;color:var(--primary);padding:0">Change photo</span></div>' +
+      '<div class="fld"><label>First name</label><div class="inp">Sam</div></div><div class="fld"><label>Last name <span style="text-transform:none;letter-spacing:0;font-weight:500">(optional)</span></label><div class="inp">Morgan</div></div>' +
+      '<div class="fld"><label>Date of birth</label><div class="inp">14 March 1992<small>34 years</small></div></div><div class="fld"><label>Height</label><div class="inp">178<small>cm</small></div></div>' +
+      '<p class="hint" style="margin-top:18px">Your photo and name stay on this phone and go into your backup.</p>';
+  }
+  function photoSheetHTML() {
+    return profileHTML() + '<div class="radial open" style="position:absolute;inset:0;z-index:3;background:var(--scrim)"></div><div class="sheet"><div class="grab"></div><h4>Profile photo</h4><div class="opt-row">' + ic('cam') + 'Take a photo</div><div class="opt-row">' + ic('img') + 'Choose from gallery</div><div class="opt-row danger">' + ic('trash') + 'Remove photo</div></div>';
+  }
+
+  /* ---------- render ---------- */
+  function mount(id, html) { document.getElementById(id).innerHTML = html; }
+  function renderHub() { mount('stage1', phone(hubHTML(), 'Progress')); }
+  function renderTrack() {
+    mount('trackphone', phone(trackerHTML(), 'Progress'));
+    document.querySelectorAll('#trackphone [data-range]').forEach(function (b) { b.addEventListener('click', function () { S.range = +b.dataset.range; renderTrack(); }); });
+  }
+  function renderHab() {
+    mount('habphone', phone(HABOPT === 'a' ? habitsA() : habitsB(), 'Habits'));
+    document.querySelectorAll('#habphone [data-h]').forEach(function (b) { b.addEventListener('click', function () { var i = +b.dataset.h; doneToday[i] = !doneToday[i]; renderHab(); }); });
+  }
+  var pills = document.getElementById('trackpills');
+  pills.innerHTML = Object.keys(TICON).map(function (k) { return '<button type="button" data-t="' + k + '" aria-pressed="' + (k === S.tracker) + '">' + ic(TICON[k]) + k + '</button>'; }).join('');
+  pills.addEventListener('click', function (e) { var b = e.target.closest('[data-t]'); if (!b) return; S.tracker = b.dataset.t; pills.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); }); renderTrack(); });
+  document.getElementById('stage1').addEventListener('click', function (e) { var r = e.target.closest('[data-open]'); if (!r) return; S.tracker = r.dataset.open; pills.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', String(x.dataset.t === S.tracker)); }); renderTrack(); document.getElementById('s2').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); });
+  document.getElementById('habpills').addEventListener('click', function (e) { var b = e.target.closest('[data-hab]'); if (!b) return; HABOPT = b.dataset.hab; document.querySelectorAll('#habpills button').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); }); renderHab(); });
+  renderHub(); renderTrack(); renderHab();
+  mount('stage4', phone(ob2(), '', { notabs: true, noscroll: true }) + phone(ob2b(), '', { notabs: true, noscroll: true }) + phone(ob3(), '', { notabs: true, noscroll: true }));
+  mount('stage5', phone(settingsHTML(), 'Settings') + phone(profileHTML(), 'Settings') + phone(photoSheetHTML(), 'Settings', { noscroll: true }));
+})();
+</script>

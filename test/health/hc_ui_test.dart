@@ -141,4 +141,75 @@ void main() {
     expect(h.deps.settings.hcRead, isEmpty);
     await h.close(t);
   });
+
+  group('select all', () {
+    testWidgets('HCA-1 HCA-2 one switch turns on every type with one ask', (
+      t,
+    ) async {
+      final h = AppHarness();
+      await h.pumpScreen(t, HealthConnectScreen(deps: h.deps));
+      await t.pump(const Duration(milliseconds: 100));
+      expect(find.byKey(const Key('hc-write-all')), findsOneWidget);
+      expect(find.byKey(const Key('hc-read-all')), findsOneWidget);
+      await _tap(t, find.byKey(const Key('hc-write-all')));
+      expect(h.healthStore.permissionAsks, 1);
+      expect(h.healthStore.askedWrite, HcType.values.toSet());
+      expect(h.deps.settings.hcWrite, HcType.values.toSet());
+      expect(h.deps.settings.hcRead, isEmpty);
+      await _tap(t, find.byKey(const Key('hc-read-all')));
+      expect(h.healthStore.askedRead, HcType.values.toSet());
+      expect(h.healthStore.askedWrite, HcType.values.toSet());
+      expect(h.deps.settings.hcRead, HcType.values.toSet());
+      await h.close(t);
+    });
+
+    testWidgets('HCA-2 a refusal leaves everything off and says so', (t) async {
+      final h = AppHarness();
+      h.healthStore.grant = false;
+      await h.pumpScreen(t, HealthConnectScreen(deps: h.deps));
+      await t.pump(const Duration(milliseconds: 100));
+      await _tap(t, find.byKey(const Key('hc-read-all')));
+      expect(h.deps.settings.hcRead, isEmpty);
+      expect(
+        t.widget<Switch>(find.byKey(const Key('hc-read-all'))).value,
+        isFalse,
+      );
+      expect(find.byKey(const Key('hc-message')), findsOneWidget);
+      await h.close(t);
+    });
+
+    testWidgets('HCA-3 turning it off clears every type without asking', (
+      t,
+    ) async {
+      final h = AppHarness();
+      await h.deps.settings.setHcWrite(HcType.values.toSet());
+      await h.pumpScreen(t, HealthConnectScreen(deps: h.deps));
+      await t.pump(const Duration(milliseconds: 100));
+      expect(
+        t.widget<Switch>(find.byKey(const Key('hc-write-all'))).value,
+        isTrue,
+      );
+      await _tap(t, find.byKey(const Key('hc-write-all')));
+      expect(h.deps.settings.hcWrite, isEmpty);
+      expect(h.healthStore.permissionAsks, 0);
+      await h.close(t);
+    });
+
+    testWidgets('HCA-4 the All switch follows the single switches', (t) async {
+      final h = AppHarness();
+      await h.deps.settings.setHcWrite(
+        HcType.values.where((x) => x != HcType.food).toSet(),
+      );
+      await h.pumpScreen(t, HealthConnectScreen(deps: h.deps));
+      await t.pump(const Duration(milliseconds: 100));
+      bool all() =>
+          t.widget<Switch>(find.byKey(const Key('hc-write-all'))).value;
+      expect(all(), isFalse);
+      await _tap(t, find.byKey(const Key('hc-write-food')));
+      expect(all(), isTrue);
+      await _tap(t, find.byKey(const Key('hc-write-water')));
+      expect(all(), isFalse);
+      await h.close(t);
+    });
+  });
 }

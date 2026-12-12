@@ -10,6 +10,8 @@ import '../domain/log_type.dart';
 import '../domain/units.dart';
 import '../progress/tracker_scaffold.dart';
 import '../today/log_actions.dart';
+import '../design/tokens.dart';
+import '../progress/signatures.dart';
 import 'sleep_sheet.dart';
 
 class SleepScreen extends StatelessWidget {
@@ -21,13 +23,6 @@ class SleepScreen extends StatelessWidget {
     deps: deps,
     title: 'Sleep',
     types: const {LogType.sleep},
-    action: Align(
-      alignment: Alignment.centerLeft,
-      child: FilledButton(
-        onPressed: () => openSleepSheet(context, deps),
-        child: const Text('Log last night'),
-      ),
-    ),
     body: (context, logs, range) {
       final sleeps = logs.whereType<SleepLog>().toList()
         ..sort((a, b) => a.createdAt.compareTo(b.createdAt));
@@ -50,6 +45,15 @@ class SleepScreen extends StatelessWidget {
               .inDays
               .toDouble();
       return [
+        SleepSignature(last: sleeps.isEmpty ? null : sleeps.last),
+        const SizedBox(height: Space.m),
+        Center(
+          child: FilledButton(
+            onPressed: () => openSleepSheet(context, deps),
+            child: const Text('Log last night'),
+          ),
+        ),
+        const SizedBox(height: Space.m),
         StatRow([
           Stat(
             'Average',

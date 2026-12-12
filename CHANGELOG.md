@@ -1,6 +1,10 @@
 # Changelog
 
 ## Unreleased
+- Profile: first name, date of birth (three pickers) and an optional photo in onboarding (now nine steps) and in a profile card on Settings with Edit profile; Today greets you by name. Settings rows are grouped by type with icons and current values.
+- Trackers: an icon-only Insights button at the top right and one figure per tracker row; each tracker opens with its own layout (Body journey and weigh-in, Nutrition calorie ring, Water glass with one-tap servings, Sleep 24-hour dial, Workout week board, Mood faces and a month of shades).
+- Habits: the tab opens on today's ring and each habit's own week as seven dots with a count and a streak; the year grid sits below.
+- Health Connect: switches to select all data types at once for reading and writing.
 - Redesign: a round plus in the top right of Today opens a ring of the six trackers (the Quick logging row is gone); habits show a check ring (due, done, skipped) instead of "Pending"; the fourth tab is now Habits and opens on a year grid where a fully done day is a circle, with streaks, a Habits | Goals switch and per-habit views. Habits leave Today; the active goal stays.
 - Fix: release builds no longer hang on the logo (notification icon kept; reminders and Health Connect start after the first screen).
 - Phase 12: optional two-way Health Connect for weight and body fat, water, sleep, workouts and food. Logs are written right after saving; records from other apps wait in an Incoming inbox (last 30 days) where you accept, skip or settle possible duplicates with Keep mine, Use theirs or Keep both. Off by default, per-type switches, standing choices, disconnect. Schema 3. Needs Android 8 or newer.

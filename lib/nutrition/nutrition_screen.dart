@@ -8,6 +8,7 @@ import '../design/widgets.dart';
 import '../domain/calc.dart';
 import '../domain/log.dart';
 import '../domain/log_type.dart';
+import '../progress/signatures.dart';
 import '../progress/tracker_scaffold.dart';
 import 'add_food_screen.dart';
 import 'diary_screen.dart';
@@ -69,7 +70,17 @@ class NutritionScreen extends StatelessWidget {
                 (n.kcal - st.kcalTarget).abs() <= st.kcalTarget * 0.1,
           )
           .length;
+      final todayFood = [
+        for (final l in foods)
+          if (l.localDay == deps.today) l.nutrition,
+      ].fold(Nutrition.zero, (a, b) => a + b);
       return [
+        NutritionSignature(
+          today: todayFood,
+          kcalTarget: st.kcalTarget,
+          proteinTarget: st.proteinTarget,
+        ),
+        const SizedBox(height: Space.m),
         StatRow([
           Stat(
             'Avg calories',

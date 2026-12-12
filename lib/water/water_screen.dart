@@ -13,7 +13,7 @@ import '../domain/series.dart';
 import '../domain/units.dart';
 import '../progress/tracker_scaffold.dart';
 import '../today/log_actions.dart';
-import 'water_sheet.dart';
+import '../progress/signatures.dart';
 
 class WaterScreen extends StatelessWidget {
   const WaterScreen({super.key, required this.deps});
@@ -30,18 +30,10 @@ class WaterScreen extends StatelessWidget {
       title: 'Water',
       types: const {LogType.water},
       initial: TimeFilter.d7,
-      action: Align(
-        alignment: Alignment.centerLeft,
-        child: FilledButton(
-          onPressed: () => openWaterSheet(context, deps),
-          child: const Text('Add water'),
-        ),
-      ),
       body: (context, logs, range) {
         final totals = waterByDay(logs);
         final today = deps.today;
         final todayMl = (totals[today] ?? 0).round();
-        final remaining = (target - todayMl).clamp(0, target);
         final met = daysMeeting(totals, target.toDouble(), range);
         final days = range.days;
         final avg = Calc.mean([for (final d in days) totals[d] ?? 0]);
@@ -49,22 +41,7 @@ class WaterScreen extends StatelessWidget {
           (l) => l.localDay == today,
         );
         return [
-          const Eyebrow('Today'),
-          const SizedBox(height: Space.s),
-          BigNumber(
-            t(todayMl).split(' ').first,
-            unit: t(todayMl).split(' ').last,
-          ),
-          const SizedBox(height: Space.s),
-          Meter(
-            Calc.quantityProgress(todayMl.toDouble(), target.toDouble()),
-            semanticLabel: 'Water today',
-          ),
-          const SizedBox(height: Space.s),
-          Text(
-            '${(Calc.quantityProgress(todayMl.toDouble(), target.toDouble()) * 100).round()}% of ${t(target)} · ${t(remaining)} remaining',
-            style: Theme.of(context).textTheme.bodySmall,
-          ),
+          WaterSignature(deps: deps, todayMl: todayMl),
           const SectionTitle('Consistency'),
           StatRow([
             Stat('Days on target', '$met', sub: 'of ${days.length}'),

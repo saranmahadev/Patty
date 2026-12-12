@@ -11,6 +11,7 @@ import '../domain/series.dart';
 import '../domain/summary.dart';
 import '../progress/tracker_scaffold.dart';
 import '../today/log_actions.dart';
+import '../progress/signatures.dart';
 import 'mood_face.dart';
 import 'mood_sheet.dart';
 
@@ -23,13 +24,6 @@ class MoodScreen extends StatelessWidget {
     deps: deps,
     title: 'Mood',
     types: const {LogType.mood},
-    action: Align(
-      alignment: Alignment.centerLeft,
-      child: FilledButton(
-        onPressed: () => openMoodSheet(context, deps),
-        child: const Text('Log mood'),
-      ),
-    ),
     body: (context, logs, range) {
       final x = context.tokens;
       final byDay = moodByDay(logs);
@@ -40,6 +34,16 @@ class MoodScreen extends StatelessWidget {
       final start = parseDay(range.from);
       final moods = logs.whereType<MoodLog>().toList();
       return [
+        MoodSignature(deps: deps, logs: logs, today: deps.today),
+        const SizedBox(height: Space.m),
+        Align(
+          alignment: Alignment.centerLeft,
+          child: OutlinedButton(
+            onPressed: () => openMoodSheet(context, deps),
+            child: const Text('Log mood'),
+          ),
+        ),
+        const SizedBox(height: Space.m),
         StatRow([
           Stat(
             'Average',

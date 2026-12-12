@@ -148,3 +148,11 @@ Legend: `[x]` done, `[ ]` todo.
 - [x] Check ring habit status (HS-1..2)
 - [x] Habits tab with year grid and Goals switch (NAV-1..2, GRID-1..8)
 - [ ] Visual check against the proposal on a device (GRID-9)
+
+## Redesign 2 (profile, trackers, habits week, Health Connect select all)
+- [x] Habits week-first view (HW-1..7), device visual check open (HW-8)
+- [x] Health Connect select all (HCA-1..4)
+- [x] Name, photo and date of birth in onboarding and Settings, grouped Settings (PRO, ONB-22..26, SET, TDY)
+- [x] Trackers hub with icon-only Insights and a signature layout per tracker (TRK-1..9)
+- [ ] Device pass: PRO-5, TRK-10, HW-8
+- [ ] Later: Body tabs (Weight, Measures, Photos), Nutrition meal sections with a day switcher, Sleep 7-night bars

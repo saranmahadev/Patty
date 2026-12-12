@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:flutter/widgets.dart' show ValueKey;
+import 'package:flutter/widgets.dart' show Key, ValueKey;
 import 'package:patty/domain/habits.dart';
 import 'package:patty/history/day_journal_screen.dart';
 
@@ -138,7 +138,7 @@ void main() {
     await h.pump(t);
     await t.tap(find.text('Progress'));
     await t.pump(const Duration(milliseconds: 300));
-    await t.tap(find.text('Insights'));
+    await t.tap(find.byKey(const Key('insights-button')));
     await t.pump();
     await t.pump(const Duration(milliseconds: 400));
     await h.run(t, () async {});

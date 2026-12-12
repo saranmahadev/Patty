@@ -45,6 +45,20 @@ class PhotoService {
 
   static const maxPerLog = 4;
 
+  /// The profile photo lives in the vault under this id and has no row.
+  static const avatarId = 'avatar';
+
+  /// Stores [raw] as the profile photo (resized, no location data).
+  Future<void> setAvatar(Uint8List raw) async {
+    final p = await processor.process(raw);
+    await vault.put(avatarId, p.full, p.thumb);
+  }
+
+  Future<Uint8List?> readAvatar({bool thumb = true}) =>
+      vault.read(avatarId, thumb: thumb);
+
+  Future<void> removeAvatar() => vault.delete(avatarId);
+
   Attachment _row(Map<String, Object?> r) => Attachment(
     id: r['id']! as String,
     logId: r['log_id']! as String,
@@ -162,6 +176,7 @@ class PhotoService {
   /// restore, or an interrupted save). Returns how many were removed.
   Future<int> sweep() async {
     final known = {
+      avatarId,
       for (final r in await db.customSelect('SELECT id FROM attachment').get())
         r.data['id']! as String,
     };
@@ -184,6 +199,8 @@ class PhotoService {
       final b = await vault.read(id);
       if (b != null) out[id] = b;
     }
+    final me = await vault.read(avatarId);
+    if (me != null) out[avatarId] = me;
     return out;
   }
 
@@ -198,6 +215,12 @@ class PhotoService {
         continue;
       }
       await vault.put(id, f, await processor.thumbnail(f));
+    }
+    final me = files[avatarId];
+    if (me == null) {
+      await vault.delete(avatarId);
+    } else {
+      await vault.put(avatarId, me, await processor.thumbnail(me));
     }
     await sweep();
   }

@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import '../app/deps.dart';
 import '../design/tokens.dart';
 import '../design/widgets.dart';
+import '../domain/age.dart';
 import '../domain/log.dart';
 import '../domain/summary.dart';
 import '../domain/units.dart';
@@ -31,7 +32,9 @@ class TodayScreen extends StatelessWidget {
           final logs = snap.data ?? const <Log>[];
           final s = DaySummary.of(logs);
           return PattyPage(
-            eyebrow: 'Today',
+            eyebrow: deps.settings.name.isEmpty
+                ? 'Today'
+                : '${greetingFor(deps.nowLocal.hour)}, ${deps.settings.name}',
             title: DateFormat('EEEE, MMMM d').format(parseDay(day)),
             actions: [QuickLogButton(deps: deps)],
             children: [

@@ -7,7 +7,10 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:patty/domain/log_type.dart';
 import 'package:patty/onboarding/onboarding_draft.dart';
 
+import 'package:patty/onboarding/onboarding_service.dart';
+
 import '../support/app_harness.dart';
+import '../support/fake_photos.dart';
 
 Future<void> next(WidgetTester t, [String label = 'Continue']) async {
   await t.tap(find.text(label));
@@ -15,8 +18,21 @@ Future<void> next(WidgetTester t, [String label = 'Continue']) async {
   await t.pump(const Duration(milliseconds: 400));
 }
 
+/// Welcome, then About you (name and birthday), landing on Your body.
 Future<void> toAbout(WidgetTester t) async {
   await next(t, 'Get started');
+  await fillYou(t);
+  await next(t);
+}
+
+Future<void> fillYou(WidgetTester t) async {
+  await t.enterText(find.byKey(const Key('onb-name')), 'Sam');
+  await t.tap(find.byKey(const Key('onb-dob')));
+  await t.pump();
+  await t.pump(const Duration(milliseconds: 400));
+  await t.tap(find.byKey(const Key('dob-done')));
+  await t.pump();
+  await t.pump(const Duration(milliseconds: 400));
 }
 
 Future<void> fillAbout(WidgetTester t) async {
@@ -54,8 +70,13 @@ void main() {
     await t.tap(find.text('Back'));
     await t.pump();
     await t.pump(const Duration(milliseconds: 400));
+    expect(find.text('Sam'), findsOneWidget, reason: 'About you keeps it');
+    await t.tap(find.text('Back'));
+    await t.pump();
+    await t.pump(const Duration(milliseconds: 400));
     expect(find.text('Get started'), findsOneWidget);
     await next(t, 'Get started');
+    await next(t);
     expect(find.text('175'), findsOneWidget);
     expect(find.textContaining('Skip'), findsNothing);
     await h.close(t);
@@ -128,6 +149,8 @@ void main() {
     h.battery.exempt = exempt;
     final d = OnboardingDraft(
       step: step,
+      name: 'Sam',
+      birthDate: '1990-04-12',
       heightCm: 175,
       weightKg: 95,
       aim: Aim.lose,
@@ -142,7 +165,7 @@ void main() {
   testWidgets('ONB-14 the flow resumes at the saved step with its answers', (
     t,
   ) async {
-    final h = await resumeAt(t, 6);
+    final h = await resumeAt(t, 7);
     expect(find.text('Reminders'), findsWidgets);
     await t.tap(find.text('Back'));
     await t.pump();
@@ -155,7 +178,7 @@ void main() {
   });
 
   testWidgets('ONB-10 reminders are off unless chosen', (t) async {
-    final h = await resumeAt(t, 6);
+    final h = await resumeAt(t, 7);
     expect(h.scheduler.permissionAsks, 0);
     expect(find.text('Keep reminders reliable'), findsNothing);
     final sw = t.widget<SwitchListTile>(
@@ -166,7 +189,7 @@ void main() {
   });
 
   testWidgets('ONB-11 a denied permission leaves reminders off', (t) async {
-    final h = await resumeAt(t, 6, allow: false);
+    final h = await resumeAt(t, 7, allow: false);
     await t.tap(find.widgetWithText(SwitchListTile, 'Water'));
     await t.pump();
     await h.run(t, () async {});
@@ -185,7 +208,7 @@ void main() {
   testWidgets('ONB-12 choosing reminders offers the battery dialog directly', (
     t,
   ) async {
-    final h = await resumeAt(t, 6);
+    final h = await resumeAt(t, 7);
     await t.tap(find.widgetWithText(SwitchListTile, 'Water'));
     await t.pump();
     await h.run(t, () async {});
@@ -200,7 +223,7 @@ void main() {
   });
 
   testWidgets('ONB-13 Ready summarises and Finish opens Today', (t) async {
-    final h = await resumeAt(t, 7);
+    final h = await resumeAt(t, 8);
     expect(find.text('Ready'), findsWidgets);
     expect(find.textContaining('175'), findsWidgets);
     await t.tap(find.text('Finish'));
@@ -215,7 +238,7 @@ void main() {
   });
 
   testWidgets('ONB-9 targets offer presets and no recommendation', (t) async {
-    final h = await resumeAt(t, 4);
+    final h = await resumeAt(t, 5);
     expect(find.text('Targets'), findsWidgets);
     expect(find.text('2.5 L'), findsOneWidget);
     expect(find.textContaining('recommend'), findsNothing);
@@ -225,7 +248,7 @@ void main() {
   testWidgets('ONB-8 the starter pack is pre-ticked and can be changed', (
     t,
   ) async {
-    final h = await resumeAt(t, 5);
+    final h = await resumeAt(t, 6);
     expect(find.text('Starter pack'), findsWidgets);
     expect(
       find.widgetWithText(CheckboxListTile, 'Drink water after waking up'),
@@ -235,7 +258,7 @@ void main() {
   });
 
   testWidgets('ONB-18 steps fit at large text', (t) async {
-    final h = await resumeAt(t, 1);
+    final h = await resumeAt(t, 2);
     t.platformDispatcher.textScaleFactorTestValue = 2.0;
     addTearDown(t.platformDispatcher.clearTextScaleFactorTestValue);
     await t.pump();
@@ -263,6 +286,80 @@ void main() {
     expect(h.deps.settings.onboarded, isTrue);
     expect(h.deps.settings.imperial, isTrue);
     expect(find.text('Get started'), findsNothing);
+    await h.close(t);
+  });
+
+  testWidgets('ONB-22 ONB-23 About you needs a name and a chosen birthday', (
+    t,
+  ) async {
+    final h = AppHarness(onboarded: false);
+    await h.pump(t);
+    await next(t, 'Get started');
+    expect(find.text('STEP 1 OF 8'), findsOneWidget);
+    await t.tap(find.text('Continue'));
+    await t.pump();
+    expect(find.text('Your body'), findsNothing);
+    await t.enterText(find.byKey(const Key('onb-name')), 'Sam');
+    await t.pump();
+    await t.tap(find.text('Continue'));
+    await t.pump();
+    expect(find.text('Your body'), findsNothing, reason: 'no birthday yet');
+    await t.tap(find.byKey(const Key('onb-dob')));
+    await t.pump();
+    await t.pump(const Duration(milliseconds: 400));
+    await t.tap(find.byKey(const Key('dob-month-4')));
+    await t.pump();
+    await t.tap(find.byKey(const Key('dob-done')));
+    await t.pump();
+    await t.pump(const Duration(milliseconds: 400));
+    expect(find.text('1996-04-01'), findsOneWidget);
+    await next(t);
+    expect(find.text('Your body'), findsOneWidget);
+    await h.close(t);
+  });
+
+  testWidgets('ONB-24 there are nine steps ending in Ready', (t) async {
+    final h = await resumeAt(t, 8);
+    expect(find.text('STEP 8 OF 8'), findsOneWidget);
+    expect(find.text('Finish'), findsOneWidget);
+    await h.close(t);
+  });
+
+  testWidgets('ONB-25 nothing is saved before Finish, then name, birthday and '
+      'photo are', (t) async {
+    final h = AppHarness(onboarded: false);
+    h.picker.next = testJpeg();
+    await h.pump(t);
+    await next(t, 'Get started');
+    await t.enterText(find.byKey(const Key('onb-name')), 'Sam');
+    await t.tap(find.byKey(const Key('onb-photo')));
+    await t.pump();
+    await t.pump(const Duration(milliseconds: 400));
+    await t.tap(find.text('Choose from gallery'));
+    await t.pump();
+    await t.pump(const Duration(milliseconds: 400));
+    expect(h.deps.settings.name, isEmpty);
+    expect(h.deps.settings.hasAvatar, isFalse);
+    await h.close(t);
+  });
+
+  testWidgets('ONB-25 Finish saves the identity answers', (t) async {
+    final h = AppHarness(onboarded: false);
+    await h.run(t, () async {
+      await OnboardingService(h.deps).finish(
+        OnboardingDraft(
+          name: 'Sam',
+          birthDate: '1990-04-12',
+          heightCm: 175,
+          weightKg: 95,
+        ),
+        avatar: testJpeg(),
+      );
+    });
+    final s = h.deps.settings;
+    expect(s.name, 'Sam');
+    expect(s.birthDate, '1990-04-12');
+    expect(s.hasAvatar, isTrue);
     await h.close(t);
   });
 }

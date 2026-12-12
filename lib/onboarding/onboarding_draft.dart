@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import '../domain/age.dart';
 import '../settings/app_settings.dart';
 
 enum Aim { lose, maintain, gain, track }
@@ -9,6 +10,8 @@ enum Aim { lose, maintain, gain, track }
 class OnboardingDraft {
   OnboardingDraft({
     this.step = 0,
+    this.name = '',
+    this.birthDate,
     this.imperial = false,
     this.heightCm,
     this.weightKg,
@@ -31,6 +34,8 @@ class OnboardingDraft {
        reminders = reminders ?? {};
 
   int step;
+  String name;
+  String? birthDate;
   bool imperial;
   double? heightCm;
   double? weightKg;
@@ -44,6 +49,12 @@ class OnboardingDraft {
 
   static const heightRange = (50.0, 260.0);
   static const weightRange = (20.0, 500.0);
+
+  /// First name and a real date of birth are both required.
+  bool youValid(String today) =>
+      cleanName(name).isNotEmpty &&
+      birthDate != null &&
+      validBirthDate(birthDate!, today);
 
   bool get aboutValid =>
       heightCm != null &&
@@ -70,6 +81,8 @@ class OnboardingDraft {
 
   Map<String, dynamic> toJson() => {
     'step': step,
+    'name': name,
+    'birthDate': birthDate,
     'imperial': imperial,
     'heightCm': heightCm,
     'weightKg': weightKg,
@@ -99,6 +112,8 @@ class OnboardingDraft {
       });
       return OnboardingDraft(
         step: (j['step'] as num?)?.toInt() ?? 0,
+        name: cleanName(j['name'] as String? ?? ''),
+        birthDate: j['birthDate'] as String?,
         imperial: j['imperial'] as bool? ?? false,
         heightCm: (j['heightCm'] as num?)?.toDouble(),
         weightKg: (j['weightKg'] as num?)?.toDouble(),

@@ -99,7 +99,33 @@ class _HealthConnectScreenState extends State<HealthConnectScreen> {
     final read = {...s.hcRead}, wr = {...s.hcWrite};
     final target = write ? wr : read;
     on ? target.add(t) : target.remove(t);
-    if (on) {
+    await _apply(read, wr, ask: on);
+  }
+
+  /// All data types in one direction at once.
+  Future<void> _setAll({required bool write, required bool on}) async {
+    final s = deps.settings;
+    final read = {...s.hcRead}, wr = {...s.hcWrite};
+    final all = HcType.values.toSet();
+    if (write) {
+      wr
+        ..clear()
+        ..addAll(on ? all : <HcType>{});
+    } else {
+      read
+        ..clear()
+        ..addAll(on ? all : <HcType>{});
+    }
+    await _apply(read, wr, ask: on);
+  }
+
+  Future<void> _apply(
+    Set<HcType> read,
+    Set<HcType> wr, {
+    required bool ask,
+  }) async {
+    final s = deps.settings;
+    if (ask) {
       final ok = await deps.health.store.requestPermissions(read, wr);
       if (!ok) {
         if (mounted) {
@@ -115,7 +141,7 @@ class _HealthConnectScreenState extends State<HealthConnectScreen> {
     setState(() => _message = null);
     await s.setHcRead(read);
     await s.setHcWrite(wr);
-    if (on) {
+    if (ask) {
       deps.health.start();
       await _sync();
     }
@@ -206,6 +232,32 @@ class _HealthConnectScreenState extends State<HealthConnectScreen> {
                 ],
                 if (available) ...[
                   const SectionTitle('Data types'),
+                  Container(
+                    padding: const EdgeInsets.symmetric(vertical: Space.s),
+                    decoration: BoxDecoration(
+                      border: Border(
+                        bottom: BorderSide(color: context.tokens.hairline),
+                      ),
+                    ),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text('All data types', style: t.bodyLarge),
+                        _SwitchLine(
+                          label: 'Write all to Health Connect',
+                          switchKey: const Key('hc-write-all'),
+                          value: HcType.values.every(s.hcWrite.contains),
+                          onChanged: (v) => _setAll(write: true, on: v),
+                        ),
+                        _SwitchLine(
+                          label: 'Read all from Health Connect',
+                          switchKey: const Key('hc-read-all'),
+                          value: HcType.values.every(s.hcRead.contains),
+                          onChanged: (v) => _setAll(write: false, on: v),
+                        ),
+                      ],
+                    ),
+                  ),
                   for (final type in HcType.values)
                     Padding(
                       padding: const EdgeInsets.symmetric(vertical: Space.s),

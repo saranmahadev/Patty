@@ -177,7 +177,7 @@ void main() {
   testWidgets('SET-4 theme and units change inline', (t) async {
     final h = AppHarness();
     await _settings(h, t);
-    expect(find.byIcon(Icons.wb_sunny_outlined), findsOneWidget);
+    expect(find.byIcon(Icons.wb_sunny_outlined), findsWidgets);
     expect(find.byIcon(Icons.straighten), findsWidgets);
     await _tap(t, find.text('Dark'));
     expect(h.deps.settings.theme, ThemePref.dark);

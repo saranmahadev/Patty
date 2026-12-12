@@ -5,13 +5,8 @@ import 'package:patty/domain/habits.dart';
 // 2026-11-22 is a Sunday; the week is Mon 16 to Sun 22.
 const today = '2026-11-22';
 
-Habit daily(String id, {String start = '2026-11-01'}) => Habit(
-  id: id,
-  name: id,
-  icon: 'check',
-  category: 'x',
-  startDate: start,
-);
+Habit daily(String id, {String start = '2026-11-01'}) =>
+    Habit(id: id, name: id, icon: 'check', category: 'x', startDate: start);
 
 Habit weekly(String id, int n) => Habit(
   id: id,
@@ -47,14 +42,13 @@ void main() {
   });
 
   test('HW-2 a done or skipped today shows that, not the open dot', () {
-    DotKind todayDot(HabitState s) =>
-        weekSummary(
-          habits: [daily('a')],
-          days: {
-            'a': {today: s},
-          },
-          today: today,
-        ).habits.single.dots[6];
+    DotKind todayDot(HabitState s) => weekSummary(
+      habits: [daily('a')],
+      days: {
+        'a': {today: s},
+      },
+      today: today,
+    ).habits.single.dots[6];
     expect(todayDot(HabitState.done), DotKind.done);
     expect(todayDot(HabitState.skipped), DotKind.skipped);
   });

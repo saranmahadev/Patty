@@ -198,7 +198,7 @@ void main() {
     await _openHabitsTab(h, t);
     await h.run(t, () async {});
     await h.run(t, () async {});
-    expect(find.textContaining('3 days streak'), findsOneWidget);
+    expect(find.textContaining('3 day streak'), findsOneWidget);
     await h.close(t);
   });
 

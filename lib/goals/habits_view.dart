@@ -7,6 +7,7 @@ import '../design/tokens.dart';
 import '../design/widgets.dart';
 import '../domain/habit_grid.dart';
 import '../domain/habits.dart';
+import '../domain/habit_week.dart';
 import 'habit_grid_view.dart';
 import 'habits_section.dart';
 
@@ -82,6 +83,7 @@ class _HabitsViewState extends State<HabitsView> {
               today: today,
               selected: selected,
             );
+            final week = weekSummary(habits: habits, days: days, today: today);
             final t = Theme.of(context).textTheme;
             final x = context.tokens;
             Widget stat(String key, String value, String label) => Expanded(
@@ -93,32 +95,43 @@ class _HabitsViewState extends State<HabitsView> {
                 ],
               ),
             );
+            final dueNone = week.dueToday == 0;
             return Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Row(
-                  crossAxisAlignment: CrossAxisAlignment.end,
-                  children: [
-                    Text(
-                      '${stats.current}',
-                      key: const Key('stat-current'),
-                      style: t.displayMedium,
-                    ),
-                    const SizedBox(width: Space.s),
-                    Padding(
-                      padding: const EdgeInsets.only(bottom: 6),
-                      child: Text(
-                        'day streak · $name',
-                        style: t.bodyMedium?.copyWith(color: x.ink2),
-                      ),
-                    ),
-                  ],
+                _TodaySummary(week: week, dueNone: dueNone),
+                const SizedBox(height: Space.s),
+                Padding(
+                  padding: const EdgeInsets.only(left: 48 + Space.s),
+                  child: Row(
+                    children: [
+                      for (var i = 0; i < 7; i++) ...[
+                        SizedBox(
+                          width: 16,
+                          child: Text(
+                            const ['M', 'T', 'W', 'T', 'F', 'S', 'S'][i],
+                            textAlign: TextAlign.center,
+                            style: t.bodySmall?.copyWith(
+                              fontSize: 10,
+                              color: i == 6 ? x.primary : x.ink3,
+                            ),
+                          ),
+                        ),
+                        if (i < 6) const SizedBox(width: 6),
+                      ],
+                    ],
+                  ),
                 ),
-                const SizedBox(height: Space.m),
+                for (final w in week.habits.where(
+                  (w) => w.habit.startDate.compareTo(today) <= 0,
+                ))
+                  WeekHabitRow(deps: deps, week: w),
+                const SectionTitle('Year'),
                 Row(
                   children: [
-                    stat('stat-longest', '${stats.longest}', 'Longest'),
-                    stat('stat-full', '${stats.fullDays}', 'Full days'),
+                    stat('stat-current', '${stats.current}', 'Streak'),
+                    stat('stat-longest', '${stats.longest}', 'Best streak'),
+                    stat('stat-full', '${stats.fullDays}', 'Days in full'),
                     stat(
                       'stat-rate',
                       '${(stats.rate * 100).round()}%',
@@ -133,7 +146,8 @@ class _HabitsViewState extends State<HabitsView> {
                 ),
                 const SizedBox(height: Space.s),
                 Text(
-                  'A circle is a full day. Outlined: skipped. Empty: not done.',
+                  'A circle is a day with everything done. Outlined: skipped. '
+                  'Empty: not done.',
                   style: t.bodySmall,
                 ),
                 const SizedBox(height: Space.m),
@@ -160,16 +174,79 @@ class _HabitsViewState extends State<HabitsView> {
                       ),
                   ],
                 ),
-                const SectionTitle("Today's habits"),
-                for (final h in habits.where(
-                  (h) => h.startDate.compareTo(today) <= 0,
-                ))
-                  HabitRow(deps: deps, habit: h),
               ],
             );
           },
         );
       },
+    );
+  }
+}
+
+class _TodaySummary extends StatelessWidget {
+  const _TodaySummary({required this.week, required this.dueNone});
+  final WeekSummary week;
+  final bool dueNone;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = Theme.of(context).textTheme;
+    final x = context.tokens;
+    final frac = week.dueToday == 0 ? 0.0 : week.doneToday / week.dueToday;
+    final headline = dueNone
+        ? 'Nothing due today'
+        : '${week.doneToday} of ${week.dueToday} done today';
+    final line = week.planned == 0
+        ? 'Nothing planned this week yet.'
+        : 'This week: ${week.percent}% of your plan'
+              '${week.toGo > 0 ? ', ${week.toGo} to go' : ', all done'}.';
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: Space.s),
+      child: Row(
+        children: [
+          Semantics(
+            label: headline,
+            excludeSemantics: true,
+            child: SizedBox(
+              width: 76,
+              height: 76,
+              child: Stack(
+                alignment: Alignment.center,
+                children: [
+                  SizedBox.expand(
+                    child: CircularProgressIndicator(
+                      value: frac,
+                      strokeWidth: 7,
+                      strokeCap: StrokeCap.round,
+                      backgroundColor: x.hairline,
+                      color: x.primary,
+                    ),
+                  ),
+                  Text(
+                    '${week.doneToday}/${week.dueToday}',
+                    style: t.titleMedium,
+                  ),
+                ],
+              ),
+            ),
+          ),
+          const SizedBox(width: Space.m),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  headline,
+                  key: const Key('week-today'),
+                  style: t.titleLarge,
+                ),
+                const SizedBox(height: 2),
+                Text(line, style: t.bodyMedium),
+              ],
+            ),
+          ),
+        ],
+      ),
     );
   }
 }

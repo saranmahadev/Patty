@@ -82,7 +82,7 @@ void main() {
     t,
   ) async {
     final (h, _, _) = await _two(t);
-    expect(find.text('Year'), findsOneWidget);
+    expect(find.text('YEAR'), findsOneWidget);
     expect(find.text('Best streak'), findsOneWidget);
     expect(find.text('Days in full'), findsOneWidget);
     expect(find.text('Last 30 days'), findsOneWidget);
@@ -96,7 +96,7 @@ void main() {
     final h = AppHarness();
     await _openTab(h, t);
     expect(find.byKey(const Key('week-today')), findsNothing);
-    expect(find.text('Year'), findsNothing);
+    expect(find.text('YEAR'), findsNothing);
     expect(find.textContaining('A habit is a repeated action'), findsOneWidget);
     await h.close(t);
   });

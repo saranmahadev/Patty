@@ -19,7 +19,7 @@ Approved design: `specs/design/proposals/2026-12-trackers-habits-settings.html` 
 - [x] SET-1 Settings opens with a profile card: photo or initial, name, age, height, weight and BMI where known; it opens Edit profile.
 - [x] SET-2 Edit profile changes the photo (take a photo, choose from gallery, remove), the name, the date of birth (three pickers) and the height; invalid values are refused.
 - [x] SET-3 Rows are grouped under Tracking, Appearance, Privacy and security, Data, Connections and Setup and about, each row with an icon and its current value.
-- [x] SET-4 Theme (Auto, Light, Dark) and imperial units change inline in Appearance and apply at once.
+- [x] SET-4 Appearance is two icon rows: Theme with an inline Auto | Light | Dark control and Imperial units with a switch; both apply at once and every target is at least 48 px.
 - [x] SET-5 Reminders shows how many are on; Health Connect appears under Connections.
 
 ## Today

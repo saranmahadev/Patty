@@ -94,27 +94,28 @@ class SettingsScreen extends StatelessWidget {
             screen: RemindersScreen(deps: deps),
           ),
           const SectionTitle('Appearance'),
-          Wrap(
-            spacing: Space.s,
-            children: [
-              for (final (label, v) in const [
+          PattyRow(
+            title: 'Theme',
+            leading: const _IconTile(Icons.wb_sunny_outlined),
+            trailing: _Segmented<ThemePref>(
+              value: s.theme,
+              options: const [
                 ('Auto', ThemePref.system),
                 ('Light', ThemePref.light),
                 ('Dark', ThemePref.dark),
-              ])
-                QuickChip(
-                  label,
-                  selected: s.theme == v,
-                  onTap: () => s.setTheme(v),
-                ),
-            ],
+              ],
+              onChanged: s.setTheme,
+            ),
           ),
-          SwitchListTile(
-            contentPadding: EdgeInsets.zero,
-            title: const Text('Imperial units'),
-            subtitle: const Text('lb, in and fl oz instead of kg, cm and ml'),
-            value: s.imperial,
-            onChanged: s.setImperial,
+          PattyRow(
+            title: 'Imperial units',
+            subtitle: 'lb, in and fl oz',
+            leading: const _IconTile(Icons.straighten),
+            trailing: Semantics(
+              label: 'Imperial units',
+              child: Switch(value: s.imperial, onChanged: s.setImperial),
+            ),
+            onTap: () => s.setImperial(!s.imperial),
           ),
           const SectionTitle('Privacy and security'),
           _row(
@@ -278,6 +279,67 @@ class _ProfileCard extends StatelessWidget {
           ),
         );
       },
+    );
+  }
+}
+
+/// A compact segmented control for a few mutually exclusive choices.
+class _Segmented<T> extends StatelessWidget {
+  const _Segmented({
+    required this.value,
+    required this.options,
+    required this.onChanged,
+  });
+  final T value;
+  final List<(String, T)> options;
+  final ValueChanged<T> onChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.tokens;
+    return Container(
+      padding: const EdgeInsets.all(2),
+      decoration: BoxDecoration(
+        color: t.sageTint,
+        borderRadius: BorderRadius.circular(10),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          for (final (label, v) in options)
+            Semantics(
+              button: true,
+              selected: v == value,
+              label: label,
+              child: InkWell(
+                borderRadius: BorderRadius.circular(8),
+                onTap: () => onChanged(v),
+                child: Container(
+                  constraints: const BoxConstraints(
+                    minHeight: 48,
+                    minWidth: 48,
+                  ),
+                  padding: const EdgeInsets.symmetric(horizontal: 10),
+                  alignment: Alignment.center,
+                  decoration: BoxDecoration(
+                    color: v == value ? t.paper : null,
+                    borderRadius: BorderRadius.circular(8),
+                    border: v == value ? Border.all(color: t.hairline) : null,
+                  ),
+                  child: ExcludeSemantics(
+                    child: Text(
+                      label,
+                      style: Theme.of(context).textTheme.labelLarge?.copyWith(
+                        color: v == value ? t.ink : t.ink2,
+                        fontWeight: v == value ? FontWeight.w700 : null,
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+        ],
+      ),
     );
   }
 }

@@ -6,7 +6,7 @@ import '../support/repo_harness.dart';
 
 void main() {
   test(
-    'GRID-8 the grid reads one window of habit days, never the table',
+    'GRID-8 HW-7 the grid reads one window of habit days, never the table',
     () async {
       final h = RepoHarness();
       final p = PlannerRepository(h.db, newId: () => 'h1');

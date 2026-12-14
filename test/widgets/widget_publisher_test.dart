@@ -10,7 +10,17 @@ import '../support/fake_widgets.dart';
 import '../support/repo_harness.dart';
 
 const _quick = Duration(milliseconds: 5);
-Future<void> _wait() => Future<void>.delayed(const Duration(milliseconds: 60));
+
+/// Waits until [ok] holds (up to 5 s), so a slow machine cannot fail a test.
+Future<void> _until(bool Function() ok) async {
+  for (var i = 0; i < 1000 && !ok(); i++) {
+    await Future<void>.delayed(const Duration(milliseconds: 5));
+  }
+}
+
+bool _water(FakeWidgetHost f, String v) =>
+    f.published.isNotEmpty &&
+    (jsonDecode(f.published.last) as Map)['water']?['value'] == v;
 
 Map<String, dynamic> _last(FakeWidgetHost f) =>
     jsonDecode(f.published.last) as Map<String, dynamic>;
@@ -40,16 +50,16 @@ void main() {
 
   test('WGT-9 publishes at start, then after each log and setting', () async {
     p.start();
-    await _wait();
+    await _until(() => _water(host, '0'));
     expect(_last(host)['water']['value'], '0');
     final id = await h.repo.createWater(500);
-    await _wait();
+    await _until(() => _water(host, '500'));
     expect(_last(host)['water']['value'], '500');
     await h.repo.softDelete(id);
-    await _wait();
+    await _until(() => _water(host, '0'));
     expect(_last(host)['water']['value'], '0', reason: 'Trash is not counted');
     await s.setWidgetShowValues(false);
-    await _wait();
+    await _until(() => (_last(host)['show'] as bool) == false);
     expect(_last(host)['show'], false);
   });
 
@@ -62,14 +72,12 @@ void main() {
   test('WGT-10 a failing store never stops the app or a log', () async {
     host.failing = true;
     p.start();
-    await _wait();
     final id = await h.repo.createWater(250);
-    await _wait();
     await p.publishNow();
     expect(id, isNotEmpty);
     host.failing = false;
     await h.repo.createWater(250);
-    await _wait();
+    await _until(() => _water(host, '500'));
     expect(_last(host)['water']['value'], '500');
   });
 
@@ -77,14 +85,14 @@ void main() {
     await h.repo.createWater(500);
     await h.repo.createMood(4);
     p.start();
-    await _wait();
+    await _until(() => _water(host, '500'));
     expect(_last(host)['water']['value'], '500');
     await BackupService(
       h.db,
       h.repo,
       library: LibraryRepository(h.db),
     ).deleteAll();
-    await _wait();
+    await _until(() => _water(host, '0'));
     final m = _last(host);
     expect(m['water']['value'], '0');
     expect(m['mood']['last'], 'Not logged');

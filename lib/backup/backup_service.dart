@@ -561,6 +561,8 @@ class BackupService {
         await db.customStatement('DELETE FROM "$t"');
       }
     });
+    // Raw statements do not tell watching streams; widgets and screens do.
+    db.markTablesUpdated(db.allTables);
     await photos?.sweep();
     await library?.seedIfEmpty();
   }

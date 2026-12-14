@@ -12,6 +12,7 @@ import '../reminders/battery_optimizer.dart';
 import '../reminders/reminder_service.dart';
 import '../domain/log.dart';
 import '../settings/app_settings.dart';
+import '../widgets/widget_host.dart';
 
 /// Everything a screen may depend on, handed down from the top.
 class AppDeps {
@@ -29,6 +30,7 @@ class AppDeps {
     required this.photos,
     required this.picker,
     required this.health,
+    required this.widgets,
   });
 
   final AppDatabase db;
@@ -44,6 +46,7 @@ class AppDeps {
   final PhotoService photos;
   final PhotoPicker picker;
   final HealthSync health;
+  final WidgetHost widgets;
 
   int get offsetMinutes => repo.now.toLocal().timeZoneOffset.inMinutes;
 

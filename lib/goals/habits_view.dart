@@ -9,6 +9,7 @@ import '../domain/habit_grid.dart';
 import '../domain/habits.dart';
 import '../domain/habit_week.dart';
 import 'habit_grid_view.dart';
+import 'habit_month_view.dart';
 import 'habits_section.dart';
 
 /// The body of the Habits tab. All figures come from the stored days.
@@ -139,40 +140,51 @@ class _HabitsViewState extends State<HabitsView> {
                     ),
                   ],
                 ),
+                const SizedBox(height: Space.m),
+                SingleChildScrollView(
+                  scrollDirection: Axis.horizontal,
+                  child: Row(
+                    children: [
+                      KeyedSubtree(
+                        key: const Key('pick-all'),
+                        child: QuickChip(
+                          'All',
+                          selected: selected == null,
+                          onTap: () => setState(() => _selected = null),
+                        ),
+                      ),
+                      for (final h in habits) ...[
+                        const SizedBox(width: Space.s),
+                        KeyedSubtree(
+                          key: Key('pick-${h.id}'),
+                          child: QuickChip(
+                            h.name,
+                            selected: selected == h.id,
+                            onTap: () => setState(() => _selected = h.id),
+                          ),
+                        ),
+                      ],
+                    ],
+                  ),
+                ),
                 const SizedBox(height: Space.l),
+                HabitMonthView(
+                  key: ValueKey('month-$selected'),
+                  grid: grid,
+                  today: today,
+                ),
+                const SizedBox(height: Space.l),
+                const Eyebrow('Last 52 weeks'),
+                const SizedBox(height: Space.s),
                 HabitGridView(
                   grid: grid,
                   summary: gridSummary(name: name, stats: stats),
                 ),
                 const SizedBox(height: Space.s),
                 Text(
-                  'A circle is a day with everything done. Outlined: skipped. '
-                  'Empty: not done.',
+                  'A filled circle is a day with everything done. Dashed: '
+                  'skipped. Empty: not done.',
                   style: t.bodySmall,
-                ),
-                const SizedBox(height: Space.m),
-                Wrap(
-                  spacing: Space.s,
-                  runSpacing: Space.s,
-                  children: [
-                    KeyedSubtree(
-                      key: const Key('pick-all'),
-                      child: QuickChip(
-                        'All',
-                        selected: selected == null,
-                        onTap: () => setState(() => _selected = null),
-                      ),
-                    ),
-                    for (final h in habits)
-                      KeyedSubtree(
-                        key: Key('pick-${h.id}'),
-                        child: QuickChip(
-                          h.name,
-                          selected: selected == h.id,
-                          onTap: () => setState(() => _selected = h.id),
-                        ),
-                      ),
-                  ],
                 ),
               ],
             );

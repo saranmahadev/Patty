@@ -29,6 +29,7 @@ import '../reminders/battery_optimizer.dart';
 import '../reminders/reminder_scheduler.dart';
 import '../reminders/reminder_service.dart';
 import '../settings/app_settings.dart';
+import '../widgets/widget_host.dart';
 import 'deps.dart';
 
 /// Opens the encrypted database and builds everything the app depends on.
@@ -84,6 +85,7 @@ Future<AppDeps> openDeps({
     photos: photos,
     picker: SystemPhotoPicker(),
     health: HealthSync(db, repo, settings, ChannelHealthStore()),
+    widgets: ChannelWidgetHost(),
   );
 }
 

@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/root" android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="horizontal" android:padding="10dp" android:background="@drawable/widget_bg">
+        <LinearLayout android:id="@+id/q_water" android:layout_width="0dp" android:layout_height="match_parent"
+            android:layout_weight="1" android:layout_marginStart="0dp" android:orientation="vertical"
+            android:gravity="center" android:background="@drawable/widget_chip">
+            <ImageView android:layout_width="22dp" android:layout_height="22dp" android:src="@drawable/ic_w_water"
+                android:importantForAccessibility="no"/>
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:layout_marginTop="3dp" android:text="Water" android:textSize="11sp"
+                android:textColor="@color/widget_ink2" android:fontFamily="sans-serif-medium"/>
+        </LinearLayout>
+        <LinearLayout android:id="@+id/q_mood" android:layout_width="0dp" android:layout_height="match_parent"
+            android:layout_weight="1" android:layout_marginStart="8dp" android:orientation="vertical"
+            android:gravity="center" android:background="@drawable/widget_chip">
+            <ImageView android:layout_width="22dp" android:layout_height="22dp" android:src="@drawable/ic_w_mood"
+                android:importantForAccessibility="no"/>
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:layout_marginTop="3dp" android:text="Mood" android:textSize="11sp"
+                android:textColor="@color/widget_ink2" android:fontFamily="sans-serif-medium"/>
+        </LinearLayout>
+        <LinearLayout android:id="@+id/q_walk" android:layout_width="0dp" android:layout_height="match_parent"
+            android:layout_weight="1" android:layout_marginStart="8dp" android:orientation="vertical"
+            android:gravity="center" android:background="@drawable/widget_chip">
+            <ImageView android:layout_width="22dp" android:layout_height="22dp" android:src="@drawable/ic_w_walk"
+                android:importantForAccessibility="no"/>
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:layout_marginTop="3dp" android:text="Walk" android:textSize="11sp"
+                android:textColor="@color/widget_ink2" android:fontFamily="sans-serif-medium"/>
+        </LinearLayout>
+        <LinearLayout android:id="@+id/q_weigh" android:layout_width="0dp" android:layout_height="match_parent"
+            android:layout_weight="1" android:layout_marginStart="8dp" android:orientation="vertical"
+            android:gravity="center" android:background="@drawable/widget_chip">
+            <ImageView android:layout_width="22dp" android:layout_height="22dp" android:src="@drawable/ic_w_weigh"
+                android:importantForAccessibility="no"/>
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:layout_marginTop="3dp" android:text="Weigh" android:textSize="11sp"
+                android:textColor="@color/widget_ink2" android:fontFamily="sans-serif-medium"/>
+        </LinearLayout>
+</LinearLayout>

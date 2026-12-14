@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Same values as PattyTokens.standard; test WGT-14 keeps them equal. -->
+<resources>
+    <color name="widget_ground">#FFFAF7F0</color>
+    <color name="widget_paper">#FFF1EDE1</color>
+    <color name="widget_hairline">#FFE2DCCB</color>
+    <color name="widget_ink">#FF1A1F19</color>
+    <color name="widget_ink2">#FF4F564D</color>
+    <color name="widget_ink3">#FF686E64</color>
+    <color name="widget_primary">#FF1F4D3A</color>
+    <color name="widget_on_primary">#FFFAF7F0</color>
+    <color name="widget_sage">#FFA9BBA3</color>
+    <color name="widget_sage_tint">#FFE3EADB</color>
+</resources>

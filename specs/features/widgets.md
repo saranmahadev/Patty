@@ -20,7 +20,7 @@ Settings > "Show numbers on widgets", on by default.
 - [ ] WGT-8 An unknown action logs nothing
 - [ ] WGT-9 The snapshot is published at start, after each log change and after a setting change, and matches the database each time (Trash included)
 - [ ] WGT-10 A failing widget store never stops the app or a log
-- [ ] WGT-11 Delete all data leaves a snapshot with no values
+- [ ] WGT-11 Delete all data leaves a snapshot with zero totals and "Not logged"
 - [ ] WGT-12 A widget route opens its capture sheet from the shell; an unknown route does nothing; a waiting route is taken once
 - [ ] WGT-13 The manifest declares the four providers and the action receiver (not exported), and adds no permission and no INTERNET
 - [ ] WGT-14 The widget colour resources equal the light and dark `PattyTokens`

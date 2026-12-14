@@ -35,6 +35,8 @@ State is held with Flutter built-ins (`StreamBuilder` over Drift streams, `Liste
 | androidx.health.connect:connect-client (Android, Kotlin) | the optional Health Connect exchange (Phase 12). Used only from `HealthConnectChannel.kt`; it needs no network and is inert until the user switches a type on |
 | kotlinx-coroutines-android (Android) | the suspend calls of the Health Connect client |
 
+| RemoteViews and `AppWidgetProvider` (Android framework, Kotlin) | the four home screen widgets (Phase 13). No package: `WidgetChannel.kt`, `Widgets.kt` and `WidgetActionReceiver.kt` draw a snapshot string written by Dart. See `decisions/0008-home-widgets.md` |
+
 Dev: flutter_lints, fake_async.
 
 Not used on purpose: state-management frameworks, analytics, networking, Firebase.

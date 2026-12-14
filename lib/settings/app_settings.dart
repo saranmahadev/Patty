@@ -119,6 +119,7 @@ class AppSettings extends ChangeNotifier {
   int? _quietStart; // minutes after midnight; both null = off
   int? _quietEnd;
   bool _skipIfLogged = true;
+  bool _widgetShowValues = true;
   Set<HcType> _hcRead = {}, _hcWrite = {};
   final Map<String, String> _hcRules = {};
   int? _hcLastSyncMs;
@@ -159,6 +160,9 @@ class AppSettings extends ChangeNotifier {
   int? get quietStart => _quietStart;
   int? get quietEnd => _quietEnd;
   bool get skipIfLogged => _skipIfLogged;
+
+  /// Whether the home screen widgets show today's numbers.
+  bool get widgetShowValues => _widgetShowValues;
 
   /// Health Connect: what Patty may read and write. Everything starts off.
   Set<HcType> get hcRead => Set.unmodifiable(_hcRead);
@@ -240,6 +244,7 @@ class AppSettings extends ChangeNotifier {
       _quietEnd = null;
     }
     _skipIfLogged = j['skipIfLogged'] as bool? ?? true;
+    _widgetShowValues = j['widgetShowValues'] as bool? ?? true;
     Set<HcType> hcSet(Object? v) => {
       for (final e in (v as List?) ?? const [])
         ...HcType.values.where((t) => t.name == e),
@@ -283,6 +288,7 @@ class AppSettings extends ChangeNotifier {
     'quietStart': _quietStart,
     'quietEnd': _quietEnd,
     'skipIfLogged': _skipIfLogged,
+    'widgetShowValues': _widgetShowValues,
     'hcRead': _hcRead.map((e) => e.name).toList(),
     'hcWrite': _hcWrite.map((e) => e.name).toList(),
     'hcRules': _hcRules,
@@ -338,6 +344,11 @@ class AppSettings extends ChangeNotifier {
 
   Future<void> setWaterTargetMl(int v) async {
     _waterTargetMl = v;
+    await _save();
+  }
+
+  Future<void> setWidgetShowValues(bool v) async {
+    _widgetShowValues = v;
     await _save();
   }
 
@@ -484,6 +495,7 @@ class AppSettings extends ChangeNotifier {
     _quietStart = null;
     _quietEnd = null;
     _skipIfLogged = true;
+    _widgetShowValues = true;
     _skippedDay.clear();
     _hcRead = {};
     _hcWrite = {};

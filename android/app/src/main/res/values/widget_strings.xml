@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_quick_label">Patty quick log</string>
+    <string name="widget_quick_desc">Log water in one tap; open mood, walk and weight.</string>
+    <string name="widget_water_label">Patty water</string>
+    <string name="widget_water_desc">Today\'s water and a one-tap serving.</string>
+    <string name="widget_mood_label">Patty mood</string>
+    <string name="widget_mood_desc">Log how you feel in one tap.</string>
+    <string name="widget_today_label">Patty today</string>
+    <string name="widget_today_desc">Water, energy, sleep and active minutes.</string>
+</resources>

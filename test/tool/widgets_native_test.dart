@@ -34,10 +34,7 @@ void main() {
       RegExp('android.appwidget.action.APPWIDGET_UPDATE').allMatches(xml),
       hasLength(4),
     );
-    expect(
-      RegExp('android.appwidget.provider').allMatches(xml),
-      hasLength(4),
-    );
+    expect(RegExp('android.appwidget.provider').allMatches(xml), hasLength(4));
     final action = RegExp(
       r'<receiver[^>]*android:name="\.WidgetActionReceiver"[^>]*>',
     ).firstMatch(xml)!.group(0)!;
@@ -56,16 +53,25 @@ void main() {
     final xml = _manifest();
     expect(findForbiddenPermissions(xml), isEmpty);
     expect(xml, isNot(contains('android.permission.INTERNET')));
-    final declared = RegExp(
-      r'<uses-permission[^>]*android:name="([^"]+)"',
-    ).allMatches(xml).map((m) => m.group(1)!);
-    expect(declared.toSet().difference(allowedPermissions.keys.toSet()), isEmpty);
+    final declared = RegExp(r'<uses-permission[^>]*android:name="([^"]+)"')
+        .allMatches(xml)
+        .map((m) => m.group(1)!);
+    expect(
+      declared.toSet().difference(allowedPermissions.keys.toSet()),
+      isEmpty,
+    );
   });
 
   test('WGT-14 widget colours equal the light and dark tokens', () {
     for (final (path, t) in [
-      ('android/app/src/main/res/values/widget_colors.xml', PattyTokens.standard),
-      ('android/app/src/main/res/values-night/widget_colors.xml', PattyTokens.dark),
+      (
+        'android/app/src/main/res/values/widget_colors.xml',
+        PattyTokens.standard,
+      ),
+      (
+        'android/app/src/main/res/values-night/widget_colors.xml',
+        PattyTokens.dark,
+      ),
     ]) {
       final c = _colors(path);
       expect(c['widget_ground'], _hex(t.ground), reason: path);

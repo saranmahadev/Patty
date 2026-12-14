@@ -13,6 +13,7 @@ import io.flutter.plugin.common.MethodChannel
 
 class MainActivity : FlutterFragmentActivity() {
     private var health: HealthConnectChannel? = null
+    private var widgets: MethodChannel? = null
 
     // Registered before the activity starts, as the result API requires.
     private val healthPermissions: ActivityResultLauncher<Set<String>> =
@@ -26,6 +27,11 @@ class MainActivity : FlutterFragmentActivity() {
             MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "patty/health")
                 .setMethodCallHandler(it)
         }
+        widgets = MethodChannel(flutterEngine.dartExecutor.binaryMessenger, Widgets.CHANNEL).also {
+            it.setMethodCallHandler(WidgetChannel(applicationContext))
+        }
+        // A widget tap that started the app leaves its route for Dart to take.
+        intent?.getStringExtra(Widgets.EXTRA_ROUTE)?.let { Widgets.pendingRoute = it }
         MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "patty/battery")
             .setMethodCallHandler { call, result ->
                 when (call.method) {
@@ -48,6 +54,12 @@ class MainActivity : FlutterFragmentActivity() {
                     else -> result.notImplemented()
                 }
             }
+    }
+
+    // The app was already open when a widget was tapped.
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        intent.getStringExtra(Widgets.EXTRA_ROUTE)?.let { widgets?.invokeMethod("route", it) }
     }
 
     private fun isExempt(): Boolean {

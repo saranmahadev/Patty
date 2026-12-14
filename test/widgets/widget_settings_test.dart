@@ -1,7 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:material_ui/material_ui.dart';
+import 'package:material_ui/material_ui.dart' show SwitchListTile;
 import 'package:patty/settings/app_settings.dart';
-import 'package:patty/settings/settings_screen.dart';
 
 import '../support/app_harness.dart';
 
@@ -20,9 +19,11 @@ void main() {
 
   testWidgets('WGT-5 Settings has the switch', (t) async {
     final h = AppHarness();
-    await h.pumpScreen(t, SettingsScreen(deps: h.deps));
+    await h.pump(t);
+    await t.tap(find.text('Settings'));
+    await t.pump(const Duration(milliseconds: 300));
     final row = find.text('Show numbers on widgets');
-    await t.scrollUntilVisible(row, 200);
+    await t.ensureVisible(row);
     expect(row, findsOneWidget);
     expect(h.deps.settings.widgetShowValues, isTrue);
     await t.tap(find.widgetWithText(SwitchListTile, 'Show numbers on widgets'));

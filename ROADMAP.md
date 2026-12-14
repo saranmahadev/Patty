@@ -135,6 +135,15 @@ Legend: `[x]` done, `[ ]` todo.
 - [x] Backup, CSV, delete all, disconnect
 - [ ] Device pass on Android 14 or newer and on Android 13 with the app installed
 
+## Phase 13: Home screen widgets
+**Exit gate:** Quick log, Water, Mood and Today widgets draw from the app's own data; water and mood log with the app closed. Decision: `specs/decisions/0008-home-widgets.md`; criteria: `specs/features/widgets.md`. A Fasting widget and timer were designed and dropped by the owner.
+
+- [x] Snapshot of today's totals made in Dart, with units and targets; "Show numbers on widgets" switch
+- [x] Publisher keeps it current (start, log changes, settings, resume) and survives store errors
+- [x] One-tap water and mood in a short-lived background engine; Walk, Weigh and Mood open their sheet through a route
+- [x] Four Android providers, layouts, light and dark colours equal to the tokens, no new permission
+- [ ] Device pass: add the widgets, tap every button with the app closed, light and dark
+
 ## Not planned
 - AI features (deferred by the owner; see `specs/decisions/0006-no-ai-for-now.md`)
 

@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:material_ui/material_ui.dart';
 
 import '../app/deps.dart';
@@ -5,7 +7,9 @@ import '../goals/habits_screen.dart';
 import '../history/history_screen.dart';
 import '../progress/progress_screen.dart';
 import '../settings/settings_screen.dart';
+import '../today/capture_sheet.dart';
 import '../today/today_screen.dart';
+import '../widgets/widget_routes.dart';
 
 const _tabs = [
   ('Today', Icons.wb_sunny_outlined),
@@ -26,6 +30,30 @@ class AppShell extends StatefulWidget {
 
 class _AppShellState extends State<AppShell> {
   int _i = 0;
+  StreamSubscription<String>? _routes;
+
+  @override
+  void initState() {
+    super.initState();
+    // A widget tap may have started the app, or may arrive while it is open.
+    widget.deps.widgets.takeRoute().then(_route);
+    _routes = widget.deps.widgets.routes.listen(_route);
+  }
+
+  @override
+  void dispose() {
+    _routes?.cancel();
+    super.dispose();
+  }
+
+  void _route(String? route) {
+    final type = WidgetRoutes.parse(route ?? '');
+    if (type == null || !mounted) return;
+    setState(() => _i = 0);
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) captures[type]!(context, widget.deps);
+    });
+  }
 
   Widget _page(int i) => switch (i) {
     0 => TodayScreen(deps: widget.deps),

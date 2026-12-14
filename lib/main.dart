@@ -9,6 +9,7 @@ import 'app/patty_app.dart';
 import 'reminders/reminder_actions.dart';
 import 'reminders/reminder_background.dart';
 import 'reminders/reminder_scheduler.dart';
+import 'widgets/widget_publisher.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -38,9 +39,20 @@ Future<void> _startOptional(AppDeps deps) async {
   try {
     auto.start();
   } catch (_) {}
+  final widgets = WidgetPublisher(
+    repo: deps.repo,
+    settings: deps.settings,
+    host: deps.widgets,
+    today: () => deps.today,
+    nowLocal: () => deps.nowLocal,
+  );
+  try {
+    widgets.start();
+  } catch (_) {}
   AppLifecycleListener(
     onResume: () async {
       try {
+        await widgets.publishNow();
         await auto.syncDay(deps.today);
         await deps.reminders.resume();
         await deps.health.syncNow();

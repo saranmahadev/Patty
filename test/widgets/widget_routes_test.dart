@@ -3,6 +3,12 @@ import 'package:patty/widgets/widget_routes.dart';
 
 import '../support/app_harness.dart';
 
+Future<void> _settle(WidgetTester t) async {
+  await t.pump();
+  await t.pump();
+  await t.pump(const Duration(milliseconds: 400));
+}
+
 void main() {
   test('WGT-12 only known routes parse', () {
     expect(WidgetRoutes.parse('capture:mood')?.name, 'mood');
@@ -31,10 +37,10 @@ void main() {
     final h = AppHarness();
     await h.pump(t);
     h.widgets.send('capture:nope');
-    await t.pump(const Duration(milliseconds: 400));
+    await _settle(t);
     expect(find.text('HOW ARE YOU?'), findsNothing);
     h.widgets.send('capture:mood');
-    await t.pump(const Duration(milliseconds: 400));
+    await _settle(t);
     expect(find.text('HOW ARE YOU?'), findsOneWidget);
     await h.close(t);
   });

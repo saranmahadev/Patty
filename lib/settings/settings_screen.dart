@@ -149,6 +149,16 @@ class SettingsScreen extends StatelessWidget {
             subtitle: 'Share logs with other health apps',
             screen: HealthConnectScreen(deps: deps),
           ),
+          const SectionTitle('Home screen'),
+          SwitchListTile(
+            contentPadding: EdgeInsets.zero,
+            title: const Text('Show numbers on widgets'),
+            subtitle: const Text(
+              'Today\'s totals on the home screen. Off shows buttons only.',
+            ),
+            value: deps.settings.widgetShowValues,
+            onChanged: deps.settings.setWidgetShowValues,
+          ),
           const SectionTitle('Setup and about'),
           _row(
             context,

@@ -10,7 +10,13 @@ abstract class KeyStore {
 
   Future<String> getOrCreateKey() async {
     final existing = await read();
-    if (existing != null && existing.length == 64) return existing;
+    if (existing != null) {
+      // Replacing a damaged key would make the database unreadable for good.
+      if (!RegExp(r'^[0-9a-f]{64}$').hasMatch(existing)) {
+        throw StateError('stored database key is damaged');
+      }
+      return existing;
+    }
     final key = generateKey();
     await write(key);
     return key;

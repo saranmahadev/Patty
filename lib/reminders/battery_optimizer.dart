@@ -1,13 +1,14 @@
 import 'package:flutter/services.dart';
 
 /// Whether Android lets Patty run in the background, behind a seam so tests
-/// use a fake. Asking opens the system dialog directly; the user decides.
+/// use a fake. Patty can only open the phone's settings; the user decides.
 abstract class BatteryOptimizer {
   /// True when Patty is already exempt from battery optimisation.
   Future<bool> isExempt();
 
-  /// Opens the system dialog. Call [isExempt] afterwards for the outcome.
-  Future<void> requestExemption();
+  /// Opens the phone's battery optimisation list. Call [isExempt] when the
+  /// app comes back for the outcome.
+  Future<void> openBatterySettings();
 
   /// Opens Patty's page in the phone's settings, where maker-specific
   /// background and auto-start lists can be reached.
@@ -29,11 +30,11 @@ class SystemBatteryOptimizer implements BatteryOptimizer {
   }
 
   @override
-  Future<void> requestExemption() async {
+  Future<void> openBatterySettings() async {
     try {
-      await _channel.invokeMethod<void>('requestExemption');
+      await _channel.invokeMethod<void>('openBatterySettings');
     } on PlatformException {
-      // The system dialog was unavailable; the status row says so.
+      // Nothing to open; the status row still says so.
     } on MissingPluginException {
       // Not running on Android.
     }

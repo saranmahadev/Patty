@@ -1,8 +1,6 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
     <!-- Reminders only, off by default. No exact-alarm permission. -->
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
-    <!-- Lets the user allow background running so reminders arrive on time. -->
-    <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS"/>
     <!-- Health Connect: only the data types Patty exchanges. Off until the user
          switches a type on. Mood is not shared. -->
     <uses-permission android:name="android.permission.health.READ_WEIGHT"/>
@@ -19,8 +17,12 @@
     <uses-permission android:name="android.permission.health.WRITE_DISTANCE"/>
     <uses-permission android:name="android.permission.health.READ_NUTRITION"/>
     <uses-permission android:name="android.permission.health.WRITE_NUTRITION"/>
+    <!-- The data leaves the phone only in a backup the person makes. A copy
+         made by Android could not be opened: the key stays in the Keystore. -->
     <application
         android:label="Patty"
+        android:allowBackup="false"
+        android:dataExtractionRules="@xml/data_extraction_rules"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
         <activity

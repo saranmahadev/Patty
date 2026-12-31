@@ -1,5 +1,6 @@
 package dev.patty.patty
 
+import android.content.ActivityNotFoundException
 import android.content.Intent
 import android.net.Uri
 import android.os.Build
@@ -32,18 +33,25 @@ class MainActivity : FlutterFragmentActivity() {
         }
         // A widget tap that started the app leaves its route for Dart to take.
         intent?.getStringExtra(Widgets.EXTRA_ROUTE)?.let { Widgets.pendingRoute = it }
+        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "patty/links")
+            .setMethodCallHandler { call, result ->
+                // The browser opens it; Patty has no network permission.
+                if (call.method == "openPrivacyPolicy") {
+                    result.success(open(privacyPolicyIntent()))
+                } else {
+                    result.notImplemented()
+                }
+            }
         MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "patty/battery")
             .setMethodCallHandler { call, result ->
                 when (call.method) {
                     "isExempt" -> result.success(isExempt())
-                    "requestExemption" -> {
-                        // Opens the system dialog straight away; the user decides.
-                        if (!isExempt() && Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
-                            val intent = Intent(Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS)
-                                .setData(Uri.parse("package:$packageName"))
-                            startActivity(intent)
-                        }
-                        result.success(null)
+                    "openBatterySettings" -> {
+                        // The phone's own list. Google Play keeps the direct
+                        // request for apps that cannot work without it.
+                        result.success(
+                            open(Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS)),
+                        )
                     }
                     "openAppSettings" -> {
                         val intent = Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS)
@@ -54,6 +62,13 @@ class MainActivity : FlutterFragmentActivity() {
                     else -> result.notImplemented()
                 }
             }
+    }
+
+    private fun open(intent: Intent): Boolean = try {
+        startActivity(intent)
+        true
+    } catch (_: ActivityNotFoundException) {
+        false
     }
 
     // The app was already open when a widget was tapped.

@@ -1,12 +1,20 @@
 package dev.patty.patty
 
 import android.app.Activity
+import android.content.ActivityNotFoundException
+import android.content.Intent
+import android.net.Uri
 import android.os.Bundle
 import android.view.Gravity
 import android.widget.Button
 import android.widget.LinearLayout
 import android.widget.ScrollView
 import android.widget.TextView
+
+// The page is in site/privacy.html.
+const val PRIVACY_POLICY = "https://patty.saranmahadev.in/privacy.html"
+
+fun privacyPolicyIntent() = Intent(Intent.ACTION_VIEW, Uri.parse(PRIVACY_POLICY))
 
 /** Health Connect shows this before its permission dialog and from its own settings. */
 class PermissionsRationaleActivity : Activity() {
@@ -32,6 +40,17 @@ class PermissionsRationaleActivity : Activity() {
                 "Patty does not share this data with anyone, and mood is never sent."
             textSize = 16f
             setPadding(0, pad / 2, 0, pad)
+        })
+        column.addView(Button(this).apply {
+            text = "Privacy policy"
+            gravity = Gravity.CENTER
+            setOnClickListener {
+                try {
+                    startActivity(privacyPolicyIntent())
+                } catch (_: ActivityNotFoundException) {
+                    text = PRIVACY_POLICY
+                }
+            }
         })
         column.addView(Button(this).apply {
             text = "Close"

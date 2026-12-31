@@ -1,5 +1,5 @@
 name: patty
-description: "A new Flutter project."
+description: "Offline-first personal health tracker."
 publish_to: 'none'
 version: 1.0.0+1
 
@@ -47,6 +47,9 @@ hooks:
 
 flutter:
   uses-material-design: true
+  assets:
+    # The typefaces' licence, shown in About.
+    - assets/fonts/OFL.txt
   fonts:
     - family: Manrope
       fonts:

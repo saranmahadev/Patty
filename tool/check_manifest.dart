@@ -7,8 +7,6 @@ const allowedPermissions = <String, String>{
       'optional reminders (off by default)',
   'android.permission.RECEIVE_BOOT_COMPLETED':
       'restore scheduled reminders after reboot',
-  'android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS':
-      'optional: ask to run in the background so reminders arrive on time',
   'android.permission.SCHEDULE_EXACT_ALARM': 'none; must stay absent',
   'android.permission.health.READ_WEIGHT':
       'bring in weight from Health Connect (optional, off by default)',
@@ -52,6 +50,8 @@ Set<String> declaredHealthPermissions(String manifestXml) => RegExp(
 
 /// Permissions that must never appear in Patty's release manifest.
 const forbiddenPermissions = [
+  // Google Play allows it only for apps that cannot work without it.
+  'android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS',
   'android.permission.INTERNET',
   'android.permission.ACCESS_NETWORK_STATE',
   'android.permission.ACCESS_FINE_LOCATION',

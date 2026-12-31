@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Patty: a private health journal</title>
+<meta name="description" content="Patty is a free, open-source health tracker for Android: body, nutrition, water, sleep, workouts and mood in one private record. No account, no cloud, no internet permission.">
+<meta property="og:title" content="Patty: a private health journal">
+<meta property="og:description" content="Body, nutrition, water, sleep, workouts and mood in one record that stays on your phone.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://patty.saranmahadev.in/">
+<meta property="og:image" content="https://patty.saranmahadev.in/media/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://patty.saranmahadev.in/">
+<link rel="icon" href="icons/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#top"><img src="icons/apple-touch-icon.png" alt="" width="40" height="40">Patty</a>
+  <nav aria-label="Sections"><a href="#six">Six trackers</a><a href="#screens">Screens</a><a href="#kind">Principles</a><a href="#privacy">Privacy</a></nav>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="copy">
+      <h1>Log. Track. Improve.</h1>
+      <p class="lede">Patty keeps six parts of your health in one private record. A glass of water takes one tap. What it adds up to is there when you want to look.</p>
+      <p class="soon">Coming to Google Play for Android 8 and later. Free and open source.</p>
+    </div>
+    <div class="water">
+      <svg viewBox="0 0 300 380" role="img" aria-labelledby="glass-title"><title id="glass-title">A glass that fills as you add water</title>
+        <defs><clipPath id="inside"><path d="M32 22H268L236 358H64Z"/></clipPath></defs>
+        <g clip-path="url(#inside)"><rect class="air" width="300" height="380"/><rect class="fill" id="fill" y="22" width="300" height="358"/></g>
+        <path class="rim" d="M24 14H276L242 366H58Z"/>
+      </svg>
+      <div>
+        <h2>Water today</h2>
+        <p class="figure"><output id="ml">1.2</output> L</p>
+        <p id="left" aria-live="polite">60% of 2 L, 800 ml to go</p>
+        <div class="adds"><button type="button" data-ml="150">+ 150 ml</button><button type="button" data-ml="250">+ 250 ml</button><button type="button" data-ml="500">+ 500 ml</button><button type="button" id="undo" disabled>Undo</button></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="six" class="band">
+    <h2>Six trackers. One daily record.</h2>
+    <table>
+      <thead><tr><th scope="col">Tracker</th><th scope="col">What you log</th><th scope="col">What you see</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Body</th><td>Weight, measurements, body fat, photos</td><td>Your journey to a goal, a 7-day average, change over time</td></tr>
+        <tr><th scope="row">Nutrition</th><td>Food, meals and your own recipes</td><td>Calories, protein, carbs, fat and fibre against your targets</td></tr>
+        <tr><th scope="row">Water</th><td>One tap for a glass</td><td>What is left today, and your steady days</td></tr>
+        <tr><th scope="row">Sleep</th><td>When you went to bed, when you woke</td><td>Hours, quality and how regular your bedtime is</td></tr>
+        <tr><th scope="row">Workout</th><td>A walk in two taps, or every set you lift</td><td>Your week, pace and volume</td></tr>
+        <tr><th scope="row">Mood</th><td>One of five faces, energy, stress, a short note</td><td>A month of shades</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="screens" class="band paper">
+    <h2>Quiet screens, large figures.</h2>
+    <p>Shown with made-up logs, in your device’s light or dark setting.</p>
+    <div class="shots" tabindex="0" role="group" aria-label="Screenshots, scroll sideways">
+      <figure><div class="phone"><picture><source srcset="screens/today_dark.webp" media="(prefers-color-scheme: dark)"><img src="screens/today_light.webp" alt="Today: water, calories, sleep and activity, the active goal and the day’s logs" width="780" height="1688" loading="lazy"></picture></div><figcaption>Today, at a glance</figcaption></figure>
+      <figure><div class="phone"><picture><source srcset="screens/body_dark.webp" media="(prefers-color-scheme: dark)"><img src="screens/body_light.webp" alt="Body: progress to a goal weight and a weight chart" width="780" height="1688" loading="lazy"></picture></div><figcaption>Body, over any period</figcaption></figure>
+      <figure><div class="phone"><picture><source srcset="screens/habits_dark.webp" media="(prefers-color-scheme: dark)"><img src="screens/habits_light.webp" alt="Habits: three habits with their week as seven dots" width="780" height="1688" loading="lazy"></picture></div><figcaption>Habits that tick themselves</figcaption></figure>
+      <figure><div class="phone"><picture><source srcset="screens/sleep_dark.webp" media="(prefers-color-scheme: dark)"><img src="screens/sleep_light.webp" alt="Sleep: last night on a 24-hour dial" width="780" height="1688" loading="lazy"></picture></div><figcaption>Last night, on a dial</figcaption></figure>
+    </div>
+  </section>
+
+  <section id="kind" class="band kind">
+    <h2>It measures. It does not judge.</h2>
+    <div>
+      <h3>No health score</h3><p>Your body is not a number out of a hundred. Patty shows what you logged and how it has changed.</p>
+      <h3>Patterns, not causes</h3><p>Insights compare your own logs and say how much data they rest on. With too little, they say that instead.</p>
+      <h3>Room for a day off</h3><p>Skip a habit and the streak survives. A missed day never erases what came before it.</p>
+      <h3>Goals that keep themselves</h3><p>Log a walk and the goal it belongs to moves. There is nothing to update by hand.</p>
+    </div>
+  </section>
+
+  <section id="privacy" class="band private">
+    <div>
+      <h2>Health data belongs to one person.</h2>
+      <p class="lede">Patty does not ask Android for internet access, so it cannot send your records anywhere.</p>
+      <a class="button" href="privacy.html">Read the privacy policy</a>
+    </div>
+    <ul>
+      <li><b>Encrypted on your phone</b>, photos included, with a key kept in its secure storage.</li>
+      <li><b>No account</b>, no ads, no analytics, no subscription.</li>
+      <li><b>Health Connect is optional.</b> It is off until you choose which records to share, and mood is never one of them.</li>
+      <li><b>Open source.</b> <a href="https://github.com/saranmahadev/Patty">Read the code</a>, under the MIT licence.</li>
+    </ul>
+  </section>
+</main>
+
+<footer>
+  <p class="care"><b>Patty is not a medical device</b> and does not diagnose, treat, cure or prevent any medical condition. For medical advice, diagnosis or treatment, ask a doctor or another qualified health professional.</p>
+  <p><a href="privacy.html">Privacy policy</a><a href="https://github.com/saranmahadev/Patty/issues">Get help</a><a href="https://saranmahadev.in">Saran Mahadev</a></p>
+  <p class="fine">Typefaces: Manrope and Inter, SIL Open Font License. This site loads nothing from other servers and sets no cookies.</p>
+</footer>
+<script src="site.js"></script>
+</body>
+</html>

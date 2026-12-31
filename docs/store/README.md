@@ -15,7 +15,8 @@ The app and the listing link to `https://patty.saranmahadev.in/privacy.html`, so
 
 1. DNS for `saranmahadev.in`: a `CNAME` record, `patty` to `saranmahadev.github.io`. It now points to an older Patty site on Firebase, so replace that record and remove the domain from the Firebase project.
 2. Repository Settings, Pages: Source "GitHub Actions", Custom domain `patty.saranmahadev.in`, then Enforce HTTPS when the certificate is ready.
-3. Merge to `main`, which runs the **Site** workflow.
+3. Repository Settings, General: make `main` the default branch. It is still `claude/health-tracker-design-ku0kwb`, and Pages only deploys from the default branch unless its environment says otherwise.
+4. Merge to `main`, which runs the **Site** workflow.
 
 With GitHub Actions as the source, GitHub reads the domain from Settings; `site/CNAME` only records it.
 

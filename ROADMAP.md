@@ -82,7 +82,7 @@ Legend: `[x]` done, `[ ]` todo.
 - [x] Optional Health Connect: decided out of 1.0 (`specs/decisions/0004-health-connect.md`); Settings explains why
 
 ## Release 1.0 (beta)
-**Status:** `v1.0.0-rc.1` is published as a debug-signed beta. Nothing ships again until the owner says so.
+**Status:** 1.0.0 released, signed with the release key.
 
 - [x] MIT licence
 - [x] GitHub Actions builds and publishes the APK

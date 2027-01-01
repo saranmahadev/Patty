@@ -18,6 +18,6 @@ The app and the listing link to `https://patty.saranmahadev.in/privacy.html`, so
 3. In this repository's Settings, Secrets and variables, Actions: add the secret `FIREBASE_SERVICE_ACCOUNT` (a JSON key of `github-deployer@stride-11129.iam.gserviceaccount.com`).
 4. Merge to `main`. The **Site** workflow deploys on every change to `site/`.
 
-## The bundle for Play
+## Releasing
 
-Once the signing secrets are set (README, Signing), the **Release** workflow also keeps `app-release.aab` as the artifact `patty-play-bundle`. Upload that file in Play Console and keep Play App Signing on. The build number is the workflow run number, so it rises by itself.
+Raise `version:` in `pubspec.yaml` (and the number after `+`), add a `## x.y.z` entry at the top of `CHANGELOG.md`, and merge to `main`. The **Release** workflow publishes `patty.apk` on GitHub, which the site's download button picks up, and keeps the Play bundle as the artifact `patty-play-bundle`. The **Site** workflow rebuilds the changelog page.

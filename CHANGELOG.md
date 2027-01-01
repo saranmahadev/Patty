@@ -1,6 +1,20 @@
 # Changelog
 
-## Unreleased
+## 1.0.0
+
+The first release of Patty.
+
+- Body, nutrition, water, sleep, workouts and mood in one daily record.
+- Goals that move when you log, habits with room for a day off, charts and insights.
+- Optional Health Connect, off until you turn it on.
+- Home screen widgets, reminders, backups and an app lock.
+- No account, no internet permission. Patty is not a medical device.
+
+## Before 1.0.0
+
+Development history, kept for reference.
+
+### Toward 1.0.0
 - The app ID is now `in.saranmahadev.patty`. An earlier install counts as a different app: back up in it, install the new one and restore. The site is hosted on Firebase.
 - Fix: Android no longer copies Patty's data to Google's cloud backup or to a new phone, where it could not be opened. Use Settings, Backup to move it.
 - Fix: if the data cannot be opened, Patty says so instead of staying blank, and never replaces a damaged key.

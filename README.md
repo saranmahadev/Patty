@@ -58,7 +58,7 @@ flutter build apk --debug
 
 ## Download
 
-Beta builds are on the [Releases](../../releases) page as `patty-<version>.apk`. They are signed with a debug key until the signing secrets are set, so Android will ask you to allow installing from your browser or files app.
+[Download the APK](https://github.com/saranmahadev/Patty/releases/latest/download/patty.apk).
 
 ## Signing
 
@@ -74,12 +74,7 @@ Put `storeFile=release.jks`, `storePassword`, `keyAlias` and `keyPassword` in `a
 
 ## Releases
 
-Merging to `main` builds the release APK in GitHub Actions and publishes it. Nothing is committed back to the repository.
-
-- The base version is `version:` in `pubspec.yaml` (for example `1.0.0`).
-- Each merge becomes the next pre-release of that base: `v1.0.0-rc.1`, `v1.0.0-rc.2`, ...
-- Run the **Release** workflow by hand with *stable* ticked to publish `v1.0.0` itself. After that, the next merge starts `v1.0.1-rc.1` automatically.
-- The release job refuses to publish if format, analysis, tests, the spec check, the manifest check or the permission check fail.
+Raise `version:` in `pubspec.yaml`, add a `## x.y.z` entry to `CHANGELOG.md` and merge to `main`. The **Release** workflow checks, builds, signs and publishes `patty.apk`, and keeps the Play bundle.
 
 ## Working on Patty
 

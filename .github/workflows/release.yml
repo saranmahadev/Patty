@@ -1,153 +1,93 @@
 name: Release
-
-# A merge to main publishes the next pre-release of the base version.
-# Run by hand with "stable" ticked to publish the plain version.
+# Publishes the version in pubspec.yaml as a GitHub Release, once: when
+# pubspec.yaml changes on main, or by hand. The site's download button
+# always points at the newest release.
 on:
   push:
     branches: [main]
+    paths: [pubspec.yaml]
   workflow_dispatch:
-    inputs:
-      stable:
-        description: Publish the stable version instead of the next rc
-        type: boolean
-        default: false
-
 permissions:
   contents: write
-
 concurrency:
   group: release
   cancel-in-progress: false
-
 jobs:
   release:
     runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0 # tags are needed to pick the next version
-
+      - name: Read the version and its changelog entry
+        id: v
+        run: |
+          set -euo pipefail
+          version=$(sed -n 's/^version: *\([0-9]*\.[0-9]*\.[0-9]*\).*/\1/p' pubspec.yaml)
+          [ -n "$version" ]
+          if gh release view "v$version" >/dev/null 2>&1; then
+            echo "v$version is already released"; exit 0
+          fi
+          awk -v v="$version" '$0 ~ "^## " v "( |$)" {on=1; next} on && /^## / {exit} on' CHANGELOG.md > "$RUNNER_TEMP/notes.md"
+          grep -q '[^[:space:]]' "$RUNNER_TEMP/notes.md" || { echo "::error::CHANGELOG.md has no entry for $version"; exit 1; }
+          echo "new=$version" >> "$GITHUB_OUTPUT"
       - uses: actions/setup-java@v4
+        if: steps.v.outputs.new
         with:
           distribution: temurin
           java-version: 21
-
       - uses: subosito/flutter-action@v2
+        if: steps.v.outputs.new
         with:
           channel: stable
           flutter-version: 3.50.2
           cache: true
-
-      - run: flutter pub get
-      - run: dart run build_runner build --delete-conflicting-outputs
-      - run: dart format --set-exit-if-changed lib test tool
-      - run: flutter analyze
-      - run: flutter test
-      - run: dart run tool/check_manifest.dart
-      - run: scripts/spec_check.sh
-
-      - name: Work out the version
-        id: v
-        env:
-          STABLE: ${{ inputs.stable }}
-        run: |
-          set -euo pipefail
-          git fetch --tags --force
-          base=$(sed -n 's/^version: *\([0-9]*\.[0-9]*\.[0-9]*\).*/\1/p' pubspec.yaml)
-          # A stable tag already exists for this base: move to the next patch.
-          while git rev-parse -q --verify "refs/tags/v$base" >/dev/null && [ "$STABLE" != "true" ]; do
-            major=${base%%.*}; rest=${base#*.}; minor=${rest%%.*}; patch=${rest#*.}
-            base="$major.$minor.$((patch + 1))"
-          done
-          if [ "$STABLE" = "true" ]; then
-            name="$base"
-            pre=false
-          else
-            n=$(git tag -l "v$base-rc.*" | wc -l)
-            name="$base-rc.$((n + 1))"
-            pre=true
-          fi
-          echo "name=$name" >> "$GITHUB_OUTPUT"
-          echo "tag=v$name" >> "$GITHUB_OUTPUT"
-          echo "pre=$pre" >> "$GITHUB_OUTPUT"
-          echo "Releasing $name"
-
-      - name: Unpack the signing key, if there is one
-        id: key
+      - name: Require the signing key
+        if: steps.v.outputs.new
         env:
           KEYSTORE: ${{ secrets.KEYSTORE_BASE64 }}
           STORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
           KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
           KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
         run: |
-          if [ -n "$KEYSTORE" ]; then
-            echo "$KEYSTORE" | base64 -d > android/release.jks
-            printf 'storeFile=release.jks\nstorePassword=%s\nkeyAlias=%s\nkeyPassword=%s\n' \
-              "$STORE_PASSWORD" "$KEY_ALIAS" "$KEY_PASSWORD" > android/key.properties
-            echo "signed=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "::warning::No signing key: this APK is debug-signed and no Play bundle is made."
-          fi
-
-      - name: Build the release APK
-        run: >
-          flutter build apk --release
-          --build-name=${{ steps.v.outputs.name }}
-          --build-number=${{ github.run_number }}
-          --dart-define=PATTY_VERSION=${{ steps.v.outputs.name }}
-
-      - name: Check the APK permissions
-        run: scripts/check_apk_permissions.sh build/app/outputs/flutter-apk/app-release.apk
-
-      - name: Build the bundle for Google Play
-        if: steps.key.outputs.signed == 'true'
-        run: >
-          flutter build appbundle --release
-          --build-name=${{ steps.v.outputs.name }}
-          --build-number=${{ github.run_number }}
-          --dart-define=PATTY_VERSION=${{ steps.v.outputs.name }}
-
+          [ -n "$KEYSTORE" ] || { echo "Set the signing secrets (see README)"; exit 1; }
+          echo "$KEYSTORE" | base64 -d > android/release.jks
+          printf 'storeFile=release.jks\nstorePassword=%s\nkeyAlias=%s\nkeyPassword=%s\n' \
+            "$STORE_PASSWORD" "$KEY_ALIAS" "$KEY_PASSWORD" > android/key.properties
+      - run: flutter pub get
+        if: steps.v.outputs.new
+      - run: dart run build_runner build --delete-conflicting-outputs
+        if: steps.v.outputs.new
+      - run: dart format --set-exit-if-changed lib test tool
+        if: steps.v.outputs.new
+      - run: flutter analyze
+        if: steps.v.outputs.new
+      - run: flutter test
+        if: steps.v.outputs.new
+      - run: dart run tool/check_manifest.dart
+        if: steps.v.outputs.new
+      - run: scripts/spec_check.sh
+        if: steps.v.outputs.new
+      - run: flutter build apk --release --build-number=${{ github.run_number }} --dart-define=PATTY_VERSION=${{ steps.v.outputs.new }}
+        if: steps.v.outputs.new
+      - run: scripts/check_apk_permissions.sh build/app/outputs/flutter-apk/app-release.apk
+        if: steps.v.outputs.new
+      - run: flutter build appbundle --release --build-number=${{ github.run_number }} --dart-define=PATTY_VERSION=${{ steps.v.outputs.new }}
+        if: steps.v.outputs.new
       - name: Keep the bundle for Play Console
-        if: steps.key.outputs.signed == 'true'
+        if: steps.v.outputs.new
         uses: actions/upload-artifact@v4
         with:
           name: patty-play-bundle
           path: build/app/outputs/bundle/release/app-release.aab
           if-no-files-found: error
-
-      - name: Name the file and checksum it
-        run: |
-          cp build/app/outputs/flutter-apk/app-release.apk "patty-${{ steps.v.outputs.name }}.apk"
-          sha256sum "patty-${{ steps.v.outputs.name }}.apk" > "patty-${{ steps.v.outputs.name }}.apk.sha256"
-
       - name: Publish the release
+        if: steps.v.outputs.new
         env:
-          GH_TOKEN: ${{ github.token }}
-          SIGNED: ${{ steps.key.outputs.signed }}
+          VERSION: ${{ steps.v.outputs.new }}
         run: |
           set -euo pipefail
-          name="${{ steps.v.outputs.name }}"
-          flags=""
-          [ "${{ steps.v.outputs.pre }}" = "true" ] && flags="--prerelease"
-          if [ "$SIGNED" = "true" ]; then
-            signing="this build is signed with the Patty release key. If you have an earlier beta, back up in the app, uninstall it, install this one and restore."
-          else
-            signing="this build is signed with a debug key while testing on real devices. When release signing arrives, you will need to uninstall once and install the new build."
-          fi
-          cat > notes.md <<EOF
-          Patty $name
-
-          Offline-first health tracker for Android. No account, no network permission.
-
-          **Install:** download \`patty-$name.apk\`, open it on your phone and allow installing from your browser or files app.
-
-          **Signing:** $signing
-
-          SHA-256 is in \`patty-$name.apk.sha256\`.
-          EOF
-          gh release create "v$name" $flags \
-            --target "$GITHUB_SHA" \
-            --title "Patty $name" \
-            --notes-file notes.md \
-            --generate-notes \
-            "patty-$name.apk" "patty-$name.apk.sha256"
+          cp build/app/outputs/flutter-apk/app-release.apk patty.apk
+          sha256sum patty.apk > patty.apk.sha256
+          gh release create "v$VERSION" patty.apk patty.apk.sha256 \
+            --target "$GITHUB_SHA" --title "Patty $VERSION" --notes-file "$RUNNER_TEMP/notes.md"

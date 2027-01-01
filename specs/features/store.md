@@ -11,3 +11,4 @@ What Google Play needs besides the app: a privacy policy linked from the app and
 - [x] STORE-7 Data that cannot be opened is reported on a screen, and a damaged key is never replaced
 - [x] STORE-8 The battery status is read again when the person comes back from the phone's settings
 - [?] STORE-9 The policy and the battery settings open on a real phone
+- [x] STORE-10 The app ID is in.saranmahadev.patty, and everything that names the app uses it

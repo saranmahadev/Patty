@@ -11,7 +11,7 @@ class FakeHealthStore implements HealthStore {
   final deleted = <String>[];
 
   @override
-  String get ownPackage => 'dev.patty.patty';
+  String get ownPackage => 'in.saranmahadev.patty';
 
   @override
   Future<HcAvailability> availability() async => avail;

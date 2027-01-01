@@ -13,6 +13,7 @@ val keys = Properties().apply {
 }
 
 android {
+    // The Kotlin package keeps its name; only the app ID is in.saranmahadev.patty.
     namespace = "dev.patty.patty"
     compileSdk = flutter.compileSdkVersion
     ndkVersion = flutter.ndkVersion
@@ -30,7 +31,7 @@ android {
 
     defaultConfig {
         // Fixed once published on Google Play.
-        applicationId = "dev.patty.patty"
+        applicationId = "in.saranmahadev.patty"
         // You can update the following values to match your application needs.
         // For more information, see: https://flutter.dev/to/review-gradle-config.
         // Health Connect needs Android 8 or newer.

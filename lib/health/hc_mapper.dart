@@ -4,7 +4,7 @@ import 'hc_models.dart';
 
 /// Pure conversion between Patty logs and Health Connect records.
 class HcMapper {
-  static const package = 'dev.patty.patty';
+  static const package = 'in.saranmahadev.patty';
 
   /// The Health Connect type a log type is exchanged as (null: not exchanged).
   static HcType? typeOf(LogType t) => switch (t) {

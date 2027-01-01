@@ -2,7 +2,7 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 
-/// The site (site/, published to GitHub Pages) and the images and texts for
+/// The site (site/, published to Firebase Hosting) and the images and texts for
 /// Google Play (docs/store/).
 void main() {
   const host = 'patty.saranmahadev.in';
@@ -37,9 +37,14 @@ void main() {
   });
 
   test('STORE-3 the site is published at its own address', () {
-    expect(read('site/CNAME').trim(), host);
+    final hosting = read('firebase.json');
+    expect(hosting, contains('"site": "patty-saranmahadev"'));
+    expect(hosting, contains('"public": "site"'));
     expect(pages['index.html'], contains('href="https://$host/"'));
-    expect(read('.github/workflows/pages.yml'), contains('path: site'));
+    expect(
+      read('.github/workflows/site.yml'),
+      contains('action-hosting-deploy'),
+    );
   });
 
   test('STORE-2 the app, the site and the listing name one policy', () {

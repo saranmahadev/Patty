@@ -19,9 +19,10 @@ p { margin: 16px 0 0; max-width: 60ch; } .lede { font-size: clamp(18px, 1.6vw, 2
 .brand { display: inline-flex; align-items: center; gap: 12px; min-height: 44px; font: 800 22px/1 Manrope, sans-serif; letter-spacing: -.03em; text-decoration: none; } .brand img { border-radius: 10px; }
 nav { display: flex; gap: 26px; } nav a { text-decoration: none; padding-block: 10px; font-weight: 500; font-size: 16px; } nav a:hover { text-decoration: underline; }
 
-.hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); padding-right: 0; }
-.hero .copy { align-self: center; padding: 72px 48px 72px 0; } .soon { font-weight: 600; }
-.water { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 36px; align-items: end; background: var(--tint); padding: 72px max(28px, calc((100vw - 1180px) / 2)) 56px 44px; min-height: min(680px, 84svh); }
+/* Two true halves. Each keeps its content by the centre line, so neither is squeezed on a wide screen. */
+.hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); padding-inline: 0; }
+.hero .copy { align-self: center; padding: 72px 48px 72px max(20px, calc(50vw - 590px)); } .soon { font-weight: 600; }
+.water { display: grid; grid-template-columns: minmax(0, 280px) minmax(0, 250px); justify-content: start; gap: 36px; align-items: end; background: var(--tint); padding: 72px 20px 56px 44px; min-height: min(680px, 84svh); }
 .water svg { width: 100%; align-self: end; } .water h2 { font: 500 17px/1.4 Inter, sans-serif; letter-spacing: 0; color: var(--ink2); }
 .air { fill: var(--ground); } .fill { fill: var(--green); transform: translateY(134px); transition: transform .45s cubic-bezier(.3, 1.2, .5, 1); } .rim { fill: none; stroke: var(--ink); stroke-width: 6; stroke-linejoin: round; }
 .figure { margin: 0; font: 800 34px/1 Manrope, sans-serif; letter-spacing: -.04em; } .figure output { font-size: clamp(64px, 7.4vw, 104px); }
@@ -44,7 +45,7 @@ footer { padding-block: 48px 56px; } footer a { display: inline-block; margin-ri
 article { max-width: 760px; margin: 0 auto; padding: 56px 20px 80px; } article h1 { font-size: clamp(40px, 5.4vw, 62px); } article h2 { font-size: 26px; letter-spacing: -.03em; line-height: 1.2; margin-top: 40px; max-width: none; } article ul { padding-left: 22px; } article li { margin-top: 8px; max-width: 68ch; }
 .short { background: var(--tint); border-radius: 8px; padding: 22px 26px; font-weight: 550; max-width: none; }
 
-@media (max-width: 960px) { .hero { grid-template-columns: minmax(0, 1fr); padding-right: 20px; } .hero .copy { padding: 52px 0; } .water { margin-inline: -20px; padding: 44px 20px; min-height: 0; align-items: center; } .kind, .private { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 960px) { .hero { grid-template-columns: minmax(0, 1fr); } .hero .copy { padding: 52px 20px; } .water { justify-content: center; padding: 44px 20px; min-height: 0; align-items: center; } .kind, .private { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 640px) {
   .top nav { display: none; } .water { gap: 20px; } .adds { grid-template-columns: 1fr; }
   thead { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; } tr { display: block; padding-block: 18px; border-bottom: 1px solid var(--line); } tbody th, td, td:last-child { display: block; width: auto; padding: 0; border: 0; } td { margin-top: 6px; }

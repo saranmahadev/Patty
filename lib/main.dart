@@ -5,6 +5,8 @@ import 'package:flutter/widgets.dart';
 import 'goals/habit_auto.dart';
 import 'app/bootstrap.dart';
 import 'app/deps.dart';
+import 'app/licences.dart';
+import 'app/open_failed.dart';
 import 'app/patty_app.dart';
 import 'reminders/reminder_actions.dart';
 import 'reminders/reminder_background.dart';
@@ -13,7 +15,15 @@ import 'widgets/widget_publisher.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  final deps = await openDeps(onBackground: reminderBackgroundEntry);
+  registerAppLicences();
+  final AppDeps deps;
+  try {
+    deps = await openDeps(onBackground: reminderBackgroundEntry);
+  } catch (_) {
+    // The error may name paths or keys, so it is not shown.
+    runApp(const OpenFailed());
+    return;
+  }
   // Nothing optional may stop the first screen: reminders and Health Connect
   // start after it, and a failure there is ignored.
   runApp(PattyApp(deps: deps));

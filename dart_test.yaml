@@ -1,0 +1,5 @@
+tags:
+  # Draws the store and site screenshots. Run by hand:
+  # SHOTS=build/shots flutter test --run-skipped --tags shots test/store/shots_test.dart
+  shots:
+    skip: "Writes pictures; run by hand."

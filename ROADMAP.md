@@ -82,7 +82,7 @@ Legend: `[x]` done, `[ ]` todo.
 - [x] Optional Health Connect: decided out of 1.0 (`specs/decisions/0004-health-connect.md`); Settings explains why
 
 ## Release 1.0 (beta)
-**Status:** `v1.0.0-rc.1` is published as a debug-signed beta. Nothing ships again until the owner says so.
+**Status:** 1.0.0 released, signed with the release key.
 
 - [x] MIT licence
 - [x] GitHub Actions builds and publishes the APK
@@ -105,7 +105,7 @@ Legend: `[x]` done, `[ ]` todo.
 - [x] Skip a reminder when the thing is already logged today (schedule a few days ahead and re-plan on log or app open; no exact alarms)
 - [x] Notification actions that log without opening the app (for example Log 250 ml, one-tap mood)
 - [x] One notification channel per reminder type
-- [x] Battery: status row, direct "allow background" dialog (`REQUEST_IGNORE_BATTERY_OPTIMIZATIONS`, added to the permission allow-list with its reason), guide for maker-specific auto-start pages, test reminder in one minute
+- [x] Battery: status row, a way to the phone's battery settings (the direct request was dropped for Google Play), guide for maker-specific auto-start pages, test reminder in one minute
 - [ ] Device pass for delivery (cannot be verified in the container)
 
 ## Checkpoint: device testing and signing
@@ -165,3 +165,8 @@ Legend: `[x]` done, `[ ]` todo.
 - [x] Trackers hub with icon-only Insights and a signature layout per tracker (TRK-1..9)
 - [ ] Device pass: PRO-5, TRK-10, HW-8
 - [ ] Later: Body tabs (Weight, Measures, Photos), Nutrition meal sections with a day switcher, Sleep 7-night bars
+
+## Google Play
+- [x] Listing, images, site and privacy policy ([`docs/store`](docs/store/README.md)); no battery permission; nothing copied by Android
+- [ ] Owner: signing key and secrets, Firebase site and domain
+- [ ] Owner: Play Console forms, Health Connect among them, then the closed test

@@ -28,7 +28,7 @@ class ChannelHealthStore implements HealthStore {
   final MethodChannel _c;
 
   @override
-  String get ownPackage => 'dev.patty.patty';
+  String get ownPackage => 'in.saranmahadev.patty';
 
   @override
   Future<HcAvailability> availability() async {

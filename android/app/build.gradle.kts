@@ -1,10 +1,19 @@
+import java.util.Properties
+
 plugins {
     id("com.android.application")
     // The Flutter Gradle Plugin must be applied after the Android and Kotlin Gradle plugins.
     id("dev.flutter.flutter-gradle-plugin")
 }
 
+// Release signing, from android/key.properties. It is never committed.
+val keyFile = rootProject.file("key.properties")
+val keys = Properties().apply {
+    if (keyFile.exists()) keyFile.inputStream().use { load(it) }
+}
+
 android {
+    // The Kotlin package keeps its name; only the app ID is in.saranmahadev.patty.
     namespace = "dev.patty.patty"
     compileSdk = flutter.compileSdkVersion
     ndkVersion = flutter.ndkVersion
@@ -21,8 +30,8 @@ android {
     }
 
     defaultConfig {
-        // TODO: Specify your own unique Application ID (https://developer.android.com/studio/build/application-id.html).
-        applicationId = "dev.patty.patty"
+        // Fixed once published on Google Play.
+        applicationId = "in.saranmahadev.patty"
         // You can update the following values to match your application needs.
         // For more information, see: https://flutter.dev/to/review-gradle-config.
         // Health Connect needs Android 8 or newer.
@@ -36,11 +45,23 @@ android {
         versionName = flutter.versionName
     }
 
+    signingConfigs {
+        if (keyFile.exists()) {
+            create("release") {
+                storeFile = rootProject.file(keys.getProperty("storeFile"))
+                storePassword = keys.getProperty("storePassword")
+                keyAlias = keys.getProperty("keyAlias")
+                keyPassword = keys.getProperty("keyPassword")
+            }
+        }
+    }
+
     buildTypes {
         release {
-            // TODO: Add your own signing config for the release build.
-            // Signing with the debug keys for now, so `flutter run --release` works.
-            signingConfig = signingConfigs.getByName("debug")
+            // Without a key the APK is debug-signed: fine to try, not to ship.
+            signingConfig = signingConfigs.getByName(
+                if (keyFile.exists()) "release" else "debug",
+            )
         }
     }
 }

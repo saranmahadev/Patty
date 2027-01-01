@@ -205,7 +205,7 @@ void main() {
     await h.close(t);
   });
 
-  testWidgets('ONB-12 choosing reminders offers the battery dialog directly', (
+  testWidgets('ONB-12 choosing reminders offers the battery settings', (
     t,
   ) async {
     final h = await resumeAt(t, 7);
@@ -214,7 +214,7 @@ void main() {
     await h.run(t, () async {});
     expect(find.text('Keep reminders reliable'), findsOneWidget);
     expect(find.textContaining('Not allowed yet'), findsOneWidget);
-    await t.tap(find.text('Allow'));
+    await t.tap(find.text('Open settings'));
     await t.pump();
     await h.run(t, () async {});
     expect(h.battery.requests, 1);

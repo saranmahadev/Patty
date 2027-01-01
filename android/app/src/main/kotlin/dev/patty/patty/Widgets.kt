@@ -16,7 +16,7 @@ import java.time.LocalDate
  */
 object Widgets {
     const val CHANNEL = "patty/widgets"
-    const val ACTION_LOG = "dev.patty.patty.WIDGET_LOG"
+    const val ACTION_LOG = "in.saranmahadev.patty.WIDGET_LOG"
     const val EXTRA_ROUTE = "patty_route"
     private const val PREFS = "patty_widgets"
     private const val KEY = "snapshot"

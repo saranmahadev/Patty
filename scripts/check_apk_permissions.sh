@@ -7,7 +7,7 @@ aapt2="$(ls "${ANDROID_HOME:-/opt/android}"/build-tools/*/aapt2 2>/dev/null | ta
 perms="$("$aapt2" dump permissions "$apk" | sed -n "s/^uses-permission: name='\(.*\)'.*/\1/p")"
 echo "$perms"
 bad=0
-for p in INTERNET ACCESS_NETWORK_STATE ACCESS_FINE_LOCATION ACCESS_COARSE_LOCATION READ_CONTACTS READ_SMS READ_CALL_LOG CAMERA RECORD_AUDIO SCHEDULE_EXACT_ALARM USE_EXACT_ALARM; do
+for p in INTERNET ACCESS_NETWORK_STATE ACCESS_FINE_LOCATION ACCESS_COARSE_LOCATION READ_CONTACTS READ_SMS READ_CALL_LOG CAMERA RECORD_AUDIO SCHEDULE_EXACT_ALARM USE_EXACT_ALARM REQUEST_IGNORE_BATTERY_OPTIMIZATIONS; do
   if echo "$perms" | grep -q "\.$p\$"; then echo "FORBIDDEN: $p"; bad=1; fi
 done
 for p in $(echo "$perms" | grep "permission.health\."); do

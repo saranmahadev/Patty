@@ -1,0 +1,23 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Patty feature graphic</title>
+<!-- 1024 x 500, drawn by render.cjs. The app's tokens, typefaces and screens. -->
+<style>
+  @font-face { font-family: Manrope; font-weight: 200 800; src: url(../../site/fonts/manrope.woff2); }
+  @font-face { font-family: Inter; font-weight: 100 900; src: url(../../site/fonts/inter.woff2); }
+  * { box-sizing: border-box; margin: 0; }
+  body { width: 1024px; height: 500px; overflow: hidden; position: relative; color: #1a1f19; background: #faf7f0; }
+  /* The mark's orbit, large. */
+  .orbit { position: absolute; left: 474px; top: -100px; width: 700px; height: 700px; }
+  .copy { position: absolute; left: 72px; top: 0; height: 500px; width: 470px; display: flex; flex-direction: column; justify-content: center; }
+  .copy img { width: 84px; height: 84px; border-radius: 20px; border: 1px solid #e2dccb; }
+  h1 { font: 800 62px/1.02 Manrope, sans-serif; letter-spacing: -.045em; margin: 24px 0 16px; color: #1f4d3a; }
+  p { font: 500 21px/1.42 Inter, sans-serif; color: #4f564d; }
+  .phone { position: absolute; width: 276px; border: 7px solid #1a1f19; border-radius: 34px; overflow: hidden; background: #1a1f19; }
+  .phone img { display: block; width: 100%; border-radius: 27px; }
+  .front { left: 590px; top: 54px; } .back { left: 806px; top: 122px; }
+</style>
+<svg class="orbit" viewBox="0 0 108 108" aria-hidden="true"><circle cx="54" cy="54" r="46" fill="#1f4d3a"/><g fill="#a9bba3"><circle cx="54" cy="29" r="4.6"/><circle cx="75.65" cy="41.5" r="4.6"/><circle cx="75.65" cy="66.5" r="4.6"/><circle cx="54" cy="79" r="4.6"/><circle cx="32.35" cy="66.5" r="4.6"/><circle cx="32.35" cy="41.5" r="4.6"/></g></svg>
+<div class="copy"><img src="icon.svg" alt=""><h1>Log. Track.<br>Improve.</h1><p>A private health journal<br>that stays on your phone.</p></div>
+<div class="phone back"><img src="../../docs/store/screenshots/02_body_light.png" alt=""></div>
+<div class="phone front"><img src="../../docs/store/screenshots/01_today_light.png" alt=""></div>

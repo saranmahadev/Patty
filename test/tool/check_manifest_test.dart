@@ -28,13 +28,13 @@ void main() {
         .readAsStringSync();
     expect(xml, isNot(contains('android.permission.INTERNET')));
     expect(xml, isNot(contains('android.permission.CAMERA')));
+    // Google Play refuses the direct request from an app like this one.
+    expect(xml, isNot(contains('REQUEST_IGNORE_BATTERY_OPTIMIZATIONS')));
     expect(
-      xml,
-      contains('android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS'),
-    );
-    expect(
-      allowedPermissions.keys,
-      contains('android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS'),
+      findForbiddenPermissions(
+        '<uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS"/>',
+      ),
+      hasLength(1),
     );
   });
 

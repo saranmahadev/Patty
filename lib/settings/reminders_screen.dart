@@ -41,10 +41,20 @@ class _RemindersScreenState extends State<RemindersScreen> {
   ReminderService get svc => deps.reminders;
   AppSettings get settings => deps.settings;
 
+  // The person decides in the phone's settings and comes back.
+  late final _back = AppLifecycleListener(onResume: _refreshBattery);
+
   @override
   void initState() {
     super.initState();
+    _back;
     _refreshBattery();
+  }
+
+  @override
+  void dispose() {
+    _back.dispose();
+    super.dispose();
   }
 
   Future<void> _refreshBattery() async {
@@ -129,7 +139,7 @@ class _RemindersScreenState extends State<RemindersScreen> {
   }
 
   Future<void> _allow() async {
-    await deps.battery.requestExemption();
+    await deps.battery.openBatterySettings();
     await _refreshBattery();
   }
 
@@ -286,12 +296,13 @@ class _RemindersScreenState extends State<RemindersScreen> {
                   subtitle: _exempt
                       ? 'Allowed. Patty can run in the background.'
                       : 'Not allowed yet. Some phones delay reminders to '
-                            'save battery.',
+                            'save battery. Find Patty in the list and '
+                            'choose “Don’t optimise”.',
                   trailing: _exempt
                       ? null
                       : TextButton(
                           onPressed: _allow,
-                          child: const Text('Allow'),
+                          child: const Text('Open settings'),
                         ),
                 ),
                 PattyRow(

@@ -56,9 +56,16 @@ class _OnboardingFlowState extends State<OnboardingFlow> {
         if (mounted && b != null) setState(() => _avatar = b);
       });
     }
-    deps.battery.isExempt().then((v) {
-      if (mounted) setState(() => _exempt = v);
-    });
+    _back;
+    _refreshBattery();
+  }
+
+  // The person decides in the phone's settings and comes back.
+  late final _back = AppLifecycleListener(onResume: _refreshBattery);
+
+  Future<void> _refreshBattery() async {
+    final v = await deps.battery.isExempt();
+    if (mounted) setState(() => _exempt = v);
   }
 
   OnboardingDraft _fromSettings() {
@@ -80,6 +87,7 @@ class _OnboardingFlowState extends State<OnboardingFlow> {
 
   @override
   void dispose() {
+    _back.dispose();
     _height.dispose();
     _weight.dispose();
     _target.dispose();
@@ -229,9 +237,8 @@ class _OnboardingFlowState extends State<OnboardingFlow> {
   }
 
   Future<void> _allowBackground() async {
-    await deps.battery.requestExemption();
-    final v = await deps.battery.isExempt();
-    if (mounted) setState(() => _exempt = v);
+    await deps.battery.openBatterySettings();
+    await _refreshBattery();
   }
 
   Future<void> _pickTime(Reminder r) async {
@@ -753,12 +760,13 @@ class _OnboardingFlowState extends State<OnboardingFlow> {
           subtitle: _exempt
               ? 'Allowed. Patty can run in the background.'
               : 'Not allowed yet. Some phones delay reminders to save '
-                    'battery.',
+                    'battery. Find Patty in the list and choose '
+                    '“Don’t optimise”.',
           trailing: _exempt
               ? null
               : TextButton(
                   onPressed: _allowBackground,
-                  child: const Text('Allow'),
+                  child: const Text('Open settings'),
                 ),
         ),
       ],

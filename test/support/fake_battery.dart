@@ -14,7 +14,7 @@ class FakeBattery implements BatteryOptimizer {
   Future<void> openAppSettings() async => settingsOpened++;
 
   @override
-  Future<void> requestExemption() async {
+  Future<void> openBatterySettings() async {
     requests++;
     if (grantsOnRequest) exempt = true;
   }

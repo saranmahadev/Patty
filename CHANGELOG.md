@@ -1,6 +1,26 @@
 # Changelog
 
-## Unreleased
+## 1.0.0
+
+The first release of Patty.
+
+- Body, nutrition, water, sleep, workouts and mood in one daily record.
+- Goals that move when you log, habits with room for a day off, charts and insights.
+- Optional Health Connect, off until you turn it on.
+- Home screen widgets, reminders, backups and an app lock.
+- No account, no internet permission. Patty is not a medical device.
+
+## Before 1.0.0
+
+Development history, kept for reference.
+
+### Toward 1.0.0
+- The app ID is now `in.saranmahadev.patty`. An earlier install counts as a different app: back up in it, install the new one and restore. The site is hosted on Firebase.
+- Fix: Android no longer copies Patty's data to Google's cloud backup or to a new phone, where it could not be opened. Use Settings, Backup to move it.
+- Fix: if the data cannot be opened, Patty says so instead of staying blank, and never replaces a damaged key.
+- Reminders: "Keep reminders reliable" opens the phone's battery settings, and the direct battery permission is gone, as Google Play asks. The status updates when you come back.
+- About: privacy policy, open-source licences and a note that Patty is not a medical device. The Health Connect screen links to the policy too.
+- Releases are signed with a release key when one is configured. A site and the Google Play listing, images and bundle build.
 - Phase 13: home screen widgets (Quick log 4x1, Water 2x2, Mood 2x2, Today 4x2). Water and mood log from the widget with the app closed; Walk, Weigh and Mood open their sheet. Numbers can be switched off in Settings (Show numbers on widgets). No new permission.
 - Habits: a habit tied to a tracker is done as soon as you log it that day, so its ring changes by itself (never undone by deleting the log). The Year section now has a month calendar of day circles with arrows, a visible 52-week grid and a single scrolling row of habit chips.
 - Profile: first name, date of birth (three pickers) and an optional photo in onboarding (now nine steps) and in a profile card on Settings with Edit profile; Today greets you by name. Settings rows are grouped by type with icons and current values.

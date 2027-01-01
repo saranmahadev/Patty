@@ -73,12 +73,12 @@ void main() {
     await h.close(t);
   });
 
-  testWidgets('REM-21 reliability: status, direct dialog, phone settings, '
+  testWidgets('REM-21 reliability: status, battery list, phone settings, '
       'banner', (t) async {
     final h = await open(t);
     expect(find.text('Keep reminders reliable'), findsOneWidget);
     expect(find.textContaining('may be late'), findsOneWidget);
-    await t.tap(find.text('Allow'));
+    await t.tap(find.text('Open settings'));
     await t.pump();
     await h.run(t, () async {});
     expect(h.battery.requests, 1);

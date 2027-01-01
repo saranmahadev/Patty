@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- The app ID is now `in.saranmahadev.patty`. An earlier install counts as a different app: back up in it, install the new one and restore. The site is hosted on Firebase.
 - Fix: Android no longer copies Patty's data to Google's cloud backup or to a new phone, where it could not be opened. Use Settings, Backup to move it.
 - Fix: if the data cannot be opened, Patty says so instead of staying blank, and never replaces a damaged key.
 - Reminders: "Keep reminders reliable" opens the phone's battery settings, and the direct battery permission is gone, as Google Play asks. The status updates when you come back.

@@ -168,5 +168,5 @@ Legend: `[x]` done, `[ ]` todo.
 
 ## Google Play
 - [x] Listing, images, site and privacy policy ([`docs/store`](docs/store/README.md)); no battery permission; nothing copied by Android
-- [ ] Owner: signing key and secrets, DNS and Pages, final application id
+- [ ] Owner: signing key and secrets, Firebase site and domain
 - [ ] Owner: Play Console forms, Health Connect among them, then the closed test

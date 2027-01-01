@@ -13,12 +13,10 @@
 
 The app and the listing link to `https://patty.saranmahadev.in/privacy.html`, so this comes before the first upload to Play.
 
-1. DNS for `saranmahadev.in`: a `CNAME` record, `patty` to `saranmahadev.github.io`. It now points to an older Patty site on Firebase, so replace that record and remove the domain from the Firebase project.
-2. Repository Settings, Pages: Source "GitHub Actions", Custom domain `patty.saranmahadev.in`, then Enforce HTTPS when the certificate is ready.
-3. Repository Settings, General: make `main` the default branch. It is still `claude/health-tracker-design-ku0kwb`, and Pages only deploys from the default branch unless its environment says otherwise.
-4. Merge to `main`, which runs the **Site** workflow.
-
-With GitHub Actions as the source, GitHub reads the domain from Settings; `site/CNAME` only records it.
+1. In your Firebase project, Hosting, add a site named `patty-saranmahadev`. If the name is taken, pick another and put it in `firebase.json`.
+2. On that site, add the custom domain `patty.saranmahadev.in` and create the DNS records Firebase shows.
+3. In this repository's Settings, Secrets and variables, Actions: add the variable `FIREBASE_PROJECT_ID` and the secret `FIREBASE_SERVICE_ACCOUNT` (a service account JSON key with the Firebase Hosting Admin role).
+4. Merge to `main`. The **Site** workflow deploys on every change to `site/`.
 
 ## The bundle for Play
 

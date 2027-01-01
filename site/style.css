@@ -51,3 +51,6 @@ article { max-width: 760px; margin: 0 auto; padding: 56px 20px 80px; } article h
   thead { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; } tr { display: block; padding-block: 18px; border-bottom: 1px solid var(--line); } tbody th, td, td:last-child { display: block; width: auto; padding: 0; border: 0; } td { margin-top: 6px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .fill { transition: none; } }
+
+.hero .button { background: var(--green); color: var(--on); }
+.howto { font-size: 15px; color: var(--ink2); }
